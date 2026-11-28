@@ -130,9 +130,30 @@ async function typeTile(t, w, h) {
   const leading = 1.08;
   const maxW = Math.max(...boxes.map((b) => b.r - b.l)); // at 100 px
   const hasSub = !!t.sub;
-  const subSize = Math.max(11, Math.min(15, w * 0.022));
-  const subSpace = hasSub ? subSize * 3.2 : 0;
-  const availW = w * (left ? 0.78 : 0.8), availH = Math.max(40, h - subSpace) * 0.62;
+  const availW = w * (left ? 0.78 : 0.8);
+  // the subline (a tagline) is set in mono: it wraps to two lines, then gets a little smaller, so it never runs past the tile
+  let subSize = Math.max(11, Math.min(15, w * 0.022));
+  const subW = (n, sz) => n * (sz * 0.6 + 1.5);
+  let subLines = [];
+  if (hasSub) {
+    const text = String(t.sub).slice(0, 120).toUpperCase();
+    const wrapAt = (sz) => {
+      const max = Math.max(8, Math.floor(availW / (sz * 0.6 + 1.5))), out = [];
+      let line = '';
+      for (const word of text.split(/\s+/)) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && next.length > max) { out.push(line); line = word; } else line = next;
+      }
+      out.push(line);
+      return out;
+    };
+    subLines = wrapAt(subSize);
+    while (subLines.length > 2 && subSize > 9) subLines = wrapAt(--subSize);
+    if (subLines.length > 2) { subLines = subLines.slice(0, 2); subLines[1] = `${subLines[1].replace(/[\s,.;:]+$/, '')}…`; }
+    while (subSize > 8 && Math.max(...subLines.map((l) => subW(l.length, subSize))) > availW) subSize -= 0.5;
+  }
+  const subSpace = hasSub ? subSize * (3.2 + (subLines.length - 1) * 1.5) : 0;
+  const availH = Math.max(40, h - subSpace) * 0.62;
   const blockAt100 = (lines.length - 1) * 100 * leading + boxes[0].t + boxes[boxes.length - 1].b;
   const fit = Math.min((availW / maxW) * 100, (availH / blockAt100) * 100);
   const size = clampN(t.size, 8, 900, Math.max(8, fit));
@@ -150,7 +171,9 @@ async function typeTile(t, w, h) {
   if (hasSub) {
     const sy = (h - total) / 2 + blockH + subSize * 2.1;
     const anchor = left ? 'start' : 'middle';
-    out += `<text x="${left ? w * 0.1 : w / 2}" y="${sy.toFixed(2)}" text-anchor="${anchor}" font-family="${FONTS.mono}" font-size="${subSize}" letter-spacing="1.5" fill="${fg}" opacity=".72">${esc(String(t.sub).slice(0, 120).toUpperCase())}</text>`;
+    subLines.forEach((line, i) => {
+      out += `<text x="${left ? w * 0.1 : w / 2}" y="${(sy + i * subSize * 1.5).toFixed(2)}" text-anchor="${anchor}" font-family="${FONTS.mono}" font-size="${subSize.toFixed(1)}" letter-spacing="1.5" fill="${fg}" opacity=".72">${esc(line)}</text>`;
+    });
   }
   return out;
 }
