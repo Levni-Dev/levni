@@ -32,6 +32,14 @@ try {
 } catch { /* no git history: no dates */ }
 const human = (n) => n.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
+// Guard: the in-browser engine loads drawings from /props-data/ shards (src/lib/props-data.ts). Globbing
+// library/props/*.json in site code bundles every drawing as its own JS file (~1,700 files), so the build stops.
+{
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+  const hits = walk('./src').filter((f) => /\.(astro|ts|mjs|js)$/.test(f) && /import\.meta\.glob\([^)]*library\/props\/\*\.json/.test(readFileSync(f, 'utf8')));
+  if (hits.length) throw new Error(`Load drawings with loadProp() from src/lib/props-data.ts, not import.meta.glob of library/props: ${hits.join(', ')}`);
+}
+
 // Static site for Cloudflare Pages: build command `npm run build`, output directory `dist`, root directory `site`.
 export default defineConfig({
   site: 'https://levni.dev',
