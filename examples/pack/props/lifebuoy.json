@@ -1,0 +1,7 @@
+{ "name": "lifebuoy", "category": "places", "tags": ["lifebuoy", "life ring", "can simidi", "ferry", "safety"], "author": "Levni studio",
+  "variants": [{ "note": "a lifebuoy with four coral bands", "paths": [
+    { "d": "M50 14 A36 36 0 1 0 50.01 14 Z M50 32 A18 18 0 1 1 49.99 32 Z", "fill": "paper", "stroke": "ink" },
+    { "d": "M44 15 L56 15 L54 31 L46 31 Z", "fill": "coral", "stroke": "none" },
+    { "d": "M44 85 L56 85 L54 69 L46 69 Z", "fill": "coral", "stroke": "none" },
+    { "d": "M15 44 L15 56 L31 54 L31 46 Z", "fill": "coral", "stroke": "none" },
+    { "d": "M85 44 L85 56 L69 54 L69 46 Z", "fill": "coral", "stroke": "none" } ] }] }

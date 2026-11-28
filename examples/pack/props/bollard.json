@@ -1,0 +1,6 @@
+{ "name": "bollard", "category": "places", "tags": ["bollard", "pier", "mooring", "babalık", "harbour"], "author": "Levni studio",
+  "variants": [{ "note": "a mooring bollard with a coiled rope", "paths": [
+    { "d": "M32 30 Q50 22 68 30 L66 40 Q50 46 34 40 Z", "fill": "ink", "stroke": "ink" },
+    { "d": "M38 40 L38 78 Q50 84 62 78 L62 40", "fill": "blue", "stroke": "ink" },
+    { "d": "M24 80 Q50 92 76 80 L76 86 Q50 96 24 86 Z", "fill": "tone", "stroke": "ink" },
+    { "d": "M36 54 Q50 60 64 54 M36 62 Q50 68 64 62", "fill": "none", "stroke": "mustard" } ] }] }
