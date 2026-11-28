@@ -173,6 +173,21 @@ const rail: [string, string][] = [['templates', 'Templates'], ['drawings', 'Draw
     </section>
   </div>
 
+{!embed && (
+  <script is:inline>
+    // first paint before the engine arrives: a first-time visitor (no share link, no saved work) sees the starter
+    // scene at once, drawn ahead of time (public/img/editor-start.webp), in a stage sized the way layoutStage() sizes it;
+    // the engine then draws the same scene into the same frame
+    (function () {
+      try { if (/(^|[#&])s=/.test(location.hash) || /remix=/.test(location.search) || localStorage.getItem('levni-editor')) return; } catch (e) {}
+      var st = document.getElementById('stage'), sc = document.getElementById('scroll'), im = document.getElementById('img');
+      if (!st || !sc || !im) return;
+      var pad = window.innerWidth < 760 ? 24 : 64, k = Math.max(0.05, Math.min((sc.clientWidth - pad) / 1200, (sc.clientHeight - pad) / 673));
+      st.style.width = Math.round(1200 * k) + 'px'; st.style.height = Math.round(673 * k) + 'px';
+      im.src = '/img/editor-start.webp';
+    })();
+  </script>
+)}
 <script type="application/json" id="lv-gallery" set:html={JSON.stringify(tplGroups)}></script>
 <script>
   import { compose, critique, registerProps, registerFont, registerFile, fontsFor, toBlob, COLORS, STYLES, stampPng, readStamp, remix } from '../../../src/browser.mjs';
@@ -181,7 +196,7 @@ const rail: [string, string][] = [['templates', 'Templates'], ['drawings', 'Draw
   import { SPEC, SHAPES, SHAPE_CATS, type Field } from '../lib/element-spec';
 
   // ---------- assets, loaded on demand ----------
-  const propFiles = import.meta.glob('../../../library/props/*.json', { import: 'default' });
+  import { loadProp } from '../lib/props-data';
   const exampleFiles = import.meta.glob('../../../examples/*.json', { import: 'default' });
   const assetUrls = import.meta.glob('../../../examples/*.svg', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
   const fontUrls = import.meta.glob('../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
@@ -209,7 +224,7 @@ const rail: [string, string][] = [['templates', 'Templates'], ['drawings', 'Draw
     const want = { names: new Set<string>(), srcs: new Set<string>() };
     collect(s, want);
     const files = [...want.names].map(fileFor).filter((n): n is string => !!n && !loaded.props.has(n));
-    const got = await Promise.all(files.map(async (n) => { const l = propFiles[`../../../library/props/${n}.json`]; return l ? ([n, await l()] as const) : null; }));
+    const got = await Promise.all(files.map(async (n) => { const p = await loadProp(n); return p ? ([n, p] as const) : null; }));
     const add = got.filter(Boolean) as (readonly [string, object])[];
     if (add.length) { registerProps(add.map(([, p]) => p)); add.forEach(([n]) => loaded.props.add(n)); }
     await Promise.all([...want.srcs].filter((p) => !loaded.files.has(p)).map(async (p) => {
@@ -499,7 +514,8 @@ const rail: [string, string][] = [['templates', 'Templates'], ['drawings', 'Draw
     });
     const add = Object.assign(document.createElement('button'), { type: 'button', className: 'lv-page-add', textContent: '+ Page', title: 'Add an empty page of the same size' });
     add.addEventListener('click', () => pageAct('add'));
-    pagesEl.replaceChildren(...items, add);
+    const addItem = document.createElement('div'); addItem.setAttribute('role', 'listitem'); addItem.className = 'lv-page-add-item'; addItem.append(add); // a list holds list items only
+    pagesEl.replaceChildren(...items, addItem);
   }
 
   // ---------- selection on the canvas ----------
@@ -1895,7 +1911,7 @@ const rail: [string, string][] = [['templates', 'Templates'], ['drawings', 'Draw
   .lv-grow { flex: 1; }
   .lv .lv-check { height: 34px; padding: 0 12px; border-radius: 0; border: 1.5px solid var(--lime); background: var(--lime); color: var(--indigo); font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
   .lv-check::before { content: '✓ '; }
-  .lv .lv-check.warn { border-color: var(--red); background: var(--red); color: #fff; }
+  .lv .lv-check.warn { border-color: var(--coral-deep); background: var(--coral-deep); color: #fff; }
   .lv-check.warn::before { content: '! '; }
   .lv-share { height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 0; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
   .lv-share:hover { border-color: var(--ink); }
@@ -2147,6 +2163,7 @@ const rail: [string, string][] = [['templates', 'Templates'], ['drawings', 'Draw
   .lv-brandf-inks input { width: 40px; height: 32px; padding: 0; border: 2px solid #fff; background: none; cursor: pointer; }
   .lv-brandf-go { padding: 10px 12px; border: 0; background: var(--lime); color: var(--indigo); font: 700 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
   .lv-brandf-go:disabled { opacity: .6; cursor: progress; }
+  .lv-page-add-item { display: flex; align-items: flex-end; flex: none; }
   .lv-pages { display: flex; align-items: flex-end; gap: 10px; padding: 8px 14px; overflow-x: auto; background: var(--paper); border-top: 1px solid var(--line); scrollbar-width: thin; }
   .lv-page { flex: none; display: grid; justify-items: center; gap: 3px; }
   .lv-page-b { display: grid; justify-items: center; gap: 3px; padding: 3px; border: 0; background: transparent; cursor: pointer; }

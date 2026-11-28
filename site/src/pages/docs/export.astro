@@ -9,8 +9,8 @@ const parts = sections.map((s) => render(s.md, { title: s.title, id: s.id }));
 const toc = [{ id: 'cli', text: 'From the command line', level: 2 as const }, ...parts.flatMap((p) => p.toc)];
 ---
 <Docs
-  title="Levni export extras: frames, sprite sheets, MP4, transparent PNG and tiles"
-  description="Take Levni scenes into other tools: numbered PNG frames with a manifest, a sprite sheet and atlas JSON, MP4 through ffmpeg, a transparent PNG, a seamless tile, and recipes for Remotion, three.js and Blender."
+  title="Levni export: frames, sprite sheets, MP4, transparent PNG, tiles"
+  description="Take Levni scenes into other tools: PNG frames, sprite sheets with an atlas, MP4, transparent PNG, seamless tiles, and recipes for Remotion, three.js and Blender."
   toc={toc}
 >
   <p class="eyebrow">Animate and export</p>

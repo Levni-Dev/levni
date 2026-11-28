@@ -2,7 +2,7 @@
 // preview, downloads, clipboard and the URL-hash state that makes a link reproduce the picture.
 import { compose, registerProps, registerFont, fontsFor, propsFor, toBlob } from '../../../../src/browser.mjs';
 
-const propFiles = import.meta.glob('../../../../library/props/*.json', { import: 'default' });
+import { loadProp } from '../../lib/props-data';
 const fontUrls = import.meta.glob('../../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 const FONT_FILES: Record<string, string> = { grotesk: 'SpaceGrotesk-Variable.ttf', black: 'ArchivoBlack-Regular.ttf', mono: 'JetBrainsMono-Variable.ttf', pixel: 'DepartureMono-Regular.otf' };
 
@@ -17,9 +17,9 @@ async function ensureFonts(names: string[]) {
 }
 export async function ensureProp(name: string) {
   if (loadedProps.has(name)) return true;
-  const load = propFiles[`../../../../library/props/${name}.json`];
-  if (!load) return false;
-  registerProps((await load()) as object);
+  const p = await loadProp(name);
+  if (!p) return false;
+  registerProps(p as object);
   loadedProps.add(name);
   return true;
 }

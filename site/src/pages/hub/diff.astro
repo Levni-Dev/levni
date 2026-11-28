@@ -3,7 +3,7 @@
 // marked; under it, what changed field by field, and the remix chain. Paste JSON, a Pen or editor link, or drop a PNG.
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Levni diff: see what changed between two versions of a design" description="Compare two versions of a Levni design: side by side, as an overlay with a slider, or with every changed pixel marked, plus a list of the fields that changed and the remix chain. Free, in your browser.">
+<Base title="Levni diff: see what changed between two versions of a design" description="Compare two versions of a Levni design side by side, as an overlay or with changed pixels marked, plus the fields that changed. Free, in your browser.">
   <div class="wrap hd">
     <header class="brand-hero">
       <p class="eyebrow">Levni Hub</p>
@@ -45,7 +45,7 @@ import Base from '../../layouts/Base.astro';
   import { compose, registerProps, registerFont, fontsFor, propsFor, toCanvas, readStamp, sceneDiff } from '../../../../src/browser.mjs';
   import gallery from '../../data/gallery.json';
 
-  const propFiles = import.meta.glob('../../../../library/props/*.json', { import: 'default' });
+  import { loadProp } from '../../lib/props-data';
   const fontUrls = import.meta.glob('../../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
   const FONT_FILES: Record<string, string> = { grotesk: 'SpaceGrotesk-Variable.ttf', black: 'ArchivoBlack-Regular.ttf', mono: 'JetBrainsMono-Variable.ttf', pixel: 'DepartureMono-Regular.otf' };
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -53,7 +53,7 @@ import Base from '../../layouts/Base.astro';
   const fonts = new Set<string>(), props = new Set<string>();
   const ensure = async (sc: any) => {
     await Promise.all(fontsFor(sc).filter((n: string) => !fonts.has(n)).map(async (n: string) => { const u = Object.entries(fontUrls).find(([k]) => k.endsWith(FONT_FILES[n]))?.[1]; if (u) { registerFont(n, await (await fetch(u)).arrayBuffer()); fonts.add(n); } }));
-    await Promise.all(propsFor(sc).filter((n: string) => !props.has(n)).map(async (n: string) => { const l = propFiles[`../../../../library/props/${n}.json`]; if (l) { registerProps(await l() as object); props.add(n); } }));
+    await Promise.all(propsFor(sc).filter((n: string) => !props.has(n)).map(async (n: string) => { const p = await loadProp(n); if (p) { registerProps(p as object); props.add(n); } }));
   };
   const unb64u = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
   const b64u = (b: Uint8Array) => btoa(Array.from(b, (x) => String.fromCharCode(x)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

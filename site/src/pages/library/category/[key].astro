@@ -16,7 +16,11 @@ const n = items.length;
 const url = `${SITE.url}/library/category/${key}/`;
 const examples = items.filter((p) => !p.name.startsWith('pixel-')).slice(0, 6).map((p) => human(p.name).toLowerCase());
 const title = `${n} free ${label.toLowerCase()} illustrations`;
-const description = `${n} free ${label.toLowerCase()} drawings in one hand-inked style${examples.length ? `: ${examples.join(', ')} and more` : ''}. SVG downloads, recolour, dots, ASCII and 3D. CC BY 4.0.`;
+const description = (() => {
+  const base = `${n} free ${label.toLowerCase()} illustrations in one hand-inked style, as SVG. CC BY 4.0.`;
+  const ex = examples.slice(0, 4).join(', ');
+  return ex && base.length + ex.length + 14 <= 158 ? `${base} Includes ${ex}.` : base;
+})();
 const others = Object.entries(CATS).map(([k, l]) => ({ k, l, c: PROPS.filter((p) => p.category === k).length })).filter((o) => o.c && o.k !== key);
 const jsonld = [
   { '@type': 'CollectionPage', name: title, url, description, isPartOf: { '@type': 'WebSite', url: `${SITE.url}/` } },

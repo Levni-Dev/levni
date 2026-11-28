@@ -77,7 +77,7 @@ const jsonld = [
 <script>
   import { compose, registerProps, registerFont, fontsFor, toBlob, animateBlob, stampPng, youStats, youScene, youTerms, pickMark, FALLBACK_MARKS } from '../../../src/browser.mjs';
 
-  const propFiles = import.meta.glob('../../../library/props/*.json', { import: 'default' });
+  import { loadProp } from '../lib/props-data';
   const fontUrls = import.meta.glob('../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
   const FONT_FILES: Record<string, string> = { grotesk: 'SpaceGrotesk-Variable.ttf', black: 'ArchivoBlack-Regular.ttf', mono: 'JetBrainsMono-Variable.ttf', pixel: 'DepartureMono-Regular.otf' };
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -93,9 +93,9 @@ const jsonld = [
   }));
   const ensureProp = async (name: string) => {
     if (props.has(name)) return true;
-    const load = propFiles[`../../../library/props/${name}.json`];
-    if (!load) return false;
-    registerProps(await load() as object); props.add(name); return true;
+    const p = await loadProp(name);
+    if (!p) return false;
+    registerProps(p as object); props.add(name); return true;
   };
   const getIndex = async () => index.length ? index : (index = (await (await fetch('/props-index.json')).json()).map(([name, , tags, variants, aliases]: any) => ({ name, tags, variants, aliases })));
 

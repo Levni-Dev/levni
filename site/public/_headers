@@ -12,3 +12,7 @@
 /gallery/index.html
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
+/props-data/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=2592000

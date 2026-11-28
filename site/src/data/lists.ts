@@ -21,7 +21,7 @@ export const LISTS: FomoList[] = [
     repo: 'Levni-Dev/awesome-open-design',
     title: 'Awesome Open Design',
     short: 'Open design tools, icon sets, illustrations, fonts, colour and creative code',
-    description: 'A curated list of open-source design tools and openly licensed design resources: editors, icon sets, illustrations, fonts, colour tools and creative code. Free, no FOMO.',
+    description: 'A curated list of open-source design tools and openly licensed resources: editors, icon sets, illustrations, fonts, colour tools and creative code.',
     intro: 'Every week a new design tool launches with a waitlist and a credit card form. You do not need it. Most of what a designer needs is already open, free and runs on your own machine. This list is that shelf.',
     entries: openDesign.entries as ListEntry[],
   },

@@ -1,0 +1,68 @@
+---
+// /about/: what Levni is, who makes it, why, how it is made and paid for. AboutPage + the maker as a Person.
+import Base from '../layouts/Base.astro';
+import TrustLinks from '../components/TrustLinks.astro';
+import { SITE } from '../site';
+import { MAKER, PUBLISHER, role } from '../data/people';
+import { RELEASES } from '../data/changelog';
+
+const first = RELEASES[RELEASES.length - 1], latest = RELEASES[0];
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const description = `Levni is an open-source design engine and a free library of ${SITE.props.toLocaleString('en')} hand-inked drawings, made by Bora Gökçe at Ortak Alan.`;
+const jsonld = [
+  { '@type': 'AboutPage', name: 'About Levni', url: `${SITE.url}/about/`, description, about: { '@id': `${SITE.url}/#levni` }, mainEntity: { '@id': `${SITE.url}/#levni` } },
+];
+---
+<Base title="About Levni" description={description} jsonld={jsonld}>
+  <section class="wrap brand-hero no-art">
+    <p class="eyebrow">About</p>
+    <h1>A design commons, drawn by people.</h1>
+    <p class="lede">Levni is an open-source design engine and an open library of hand-inked drawings. You describe a picture in a few lines of JSON, and Levni draws it on your own machine: no image model, no API key, nothing to pay.</p>
+  </section>
+
+  <article class="wrap ab">
+    <section>
+      <h2>What it is</h2>
+      <p>Two things that work together. The <a href="/docs/">engine</a> turns a short JSON scene into covers, icons, charts, brand boards, posters and loops, with an <a href="/mcp/">MCP server</a> so Claude, Codex or Cursor can use it. The <a href="/library/">Folio</a> is the library it draws from: {SITE.props.toLocaleString('en')} drawings, {SITE.variants.toLocaleString('en')} variants, every one with <a href="/library/coffee-cup/">its own page</a>.</p>
+      <p>The code is MIT. The drawings are CC BY 4.0: use them anywhere, commercial work included, with the credit “drawings by Ortak Alan”.</p>
+    </section>
+
+    <section>
+      <h2>Who makes it</h2>
+      <p><a href="/authors/bora/">{MAKER.name}</a>, {role(MAKER)}, writes the engine, directs the Folio and edits this site. Levni is published by <a href={PUBLISHER.url}>{PUBLISHER.name}</a>, a Turkish publication that draws its own article covers with it. Drawings also come from contributors, and each one keeps its author’s name. <a href="/team/">Who makes Levni</a>.</p>
+    </section>
+
+    <section>
+      <h2>Why it exists</h2>
+      <p>Every other layer of the web went open: the code, the fonts, the icons. The pictures did not. Making one small cover now means a credit card, an API key and a model in a good mood. Levni is the other bet: a design commons in JSON you can read, diff and keep. We use AI every day; we do not rent our taste from it. <a href="/manifesto/">The manifesto</a>.</p>
+    </section>
+
+    <section>
+      <h2>How it is made</h2>
+      <p>Drawings are written as vector paths, checked by a command before they enter the Folio, and credited to whoever made them. Some are drawn with AI help and say so on their page. Brand logos are never drawn. The rules, the review and how to report a mistake are on <a href="/how-we-draw/">how we draw</a>.</p>
+    </section>
+
+    <section>
+      <h2>How it is paid for</h2>
+      <p>Levni has no Pro tier and will not get one; nothing is locked. It is made and published by Ortak Alan. If you want to help, a star, a drawing or a mention does more than money would: <a href="/support/">keep it open</a>.</p>
+    </section>
+
+    <section>
+      <h2>So far</h2>
+      <p>The first release, {first.version}, came out on {fmt(first.date)}. The latest, {latest.version} ({fmt(latest.date)}): {latest.title.charAt(0).toLowerCase() + latest.title.slice(1)}. Every change is in the <a href="/changelog/">changelog</a> and on <a href={SITE.github}>GitHub</a>.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Questions, drawing requests and bug reports go to <a href={`${SITE.github}/issues`}>GitHub issues</a>. Everything else: <a href="/contact/">contact</a>.</p>
+    </section>
+  </article>
+  <TrustLinks current="/about/" />
+</Base>
+
+<style>
+  .ab { max-width: 760px; }
+  .ab section { margin-top: 32px; }
+  .ab h2 { margin: 0 0 8px; }
+  .ab p { margin: 0 0 12px; }
+</style>

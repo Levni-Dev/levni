@@ -17,7 +17,12 @@ const words = englishTags(prop).filter((t) => t.toLowerCase() !== name.replace(/
 const rel = related(prop);
 const url = `${SITE.url}/library/${name}/`;
 const pageTitle = `${title} illustration: free SVG`;
-const description = `Free ${title.toLowerCase()} drawing${n > 1 ? ` in ${n} variants` : ''}${words.length ? ` (${words.join(', ')})` : ''}, hand-inked in the Levni style. Download the SVG, recolour it, draw it as dots, ASCII or 3D, or place it from JSON. CC BY 4.0.`;
+// ~150 characters, so search results show it whole: what it is, the variants, the formats, the licence
+const description = (() => {
+  const base = `Free ${title.toLowerCase()} illustration${n > 1 ? `, ${n} variants` : ''}: download the SVG, recolour it, or draw it as dots, ASCII or 3D. Hand-inked, CC BY 4.0.`;
+  const tags = words.length ? ` Also: ${words.slice(0, 3).join(', ')}.` : '';
+  return base.length + tags.length <= 158 ? base + tags : base;
+})();
 const credit = 'drawings by Ortak Alan';
 const dates = datesOf(name);
 const faq = faqOf(prop, rel);

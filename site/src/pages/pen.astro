@@ -17,7 +17,7 @@ const jsonld = [
 ];
 const shotIds = SHOTS.map((s) => s.id);
 ---
-<Base title="Levni Pen: a live playground for design in JSON" description="Write a Levni scene on the left, see the hand-inked drawing on the right as you type. Scrub its motion, share it in a link, fork it with your name in the remix chain. Free, in your browser." jsonld={jsonld}>
+<Base title="Levni Pen: a live playground for design in JSON" description="Write a Levni scene and see the hand-inked drawing as you type. Scrub its motion, share it as a link, fork it with your name in the remix chain. Free." jsonld={jsonld}>
   <div class="pn">
     <div class="pn-bar">
       <a class="pn-logo" href="/pen/">Levni Pen</a>
@@ -71,7 +71,7 @@ const shotIds = SHOTS.map((s) => s.id);
 <script>
   import { compose, critique, registerProps, registerFont, fontsFor, propsFor, toBlob, animateBlob, stampPng, remix, shotScene } from '../../../src/browser.mjs';
 
-  const propFiles = import.meta.glob('../../../library/props/*.json', { import: 'default' });
+  import { loadProp } from '../lib/props-data';
   const exampleFiles = import.meta.glob('../../../examples/*.json', { import: 'default' });
   const fontUrls = import.meta.glob('../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
   const FONT_FILES: Record<string, string> = { grotesk: 'SpaceGrotesk-Variable.ttf', black: 'ArchivoBlack-Regular.ttf', mono: 'JetBrainsMono-Variable.ttf', pixel: 'DepartureMono-Regular.otf' };
@@ -87,9 +87,9 @@ const shotIds = SHOTS.map((s) => s.id);
     }));
     const missing: string[] = [];
     await Promise.all(propsFor(sc).filter((n: string) => !props.has(n)).map(async (n: string) => {
-      const load = propFiles[`../../../library/props/${n}.json`];
-      if (!load) { missing.push(n); return; }
-      registerProps(await load() as object); props.add(n);
+      const p = await loadProp(n);
+      if (!p) { missing.push(n); return; }
+      registerProps(p as object); props.add(n);
     }));
     return missing;
   };
