@@ -8,6 +8,7 @@
 //   levni shot <name> <out> [--title …]   (levni shot --list)
 //   levni reel <reel.json> <out.mp4>
 //   levni route <words> [--colors '#E8522F,#1E1466'] [--kind font] [--sheet out.png]   (Design Router)
+//   levni add @owner/repo[@ref] | ./pack   ·   levni packs [--verify]   ·   levni remove @owner/repo   (Folio registry)
 //   levni zine <zine.json> <out-dir>   (pages, zine.pdf, fold.pdf)
 //   levni desk [dir] [--port 4747]   (local panel for a folder of scenes)
 //   levni open | remix <image.png> …
@@ -50,6 +51,8 @@ const USAGE = `levni: hand-inked illustrations from JSON scenes
       A README banner for a GitHub repo (read from the GitHub API, GITHUB_TOKEN if set): moving unless --still or .png.
   levni reel <reel.json> <out.mp4|out.gif|out.webp>
   levni route <words> [--colors #hex,#hex] [--kind font] [--sheet out.png] [--json]   search drawings, icons, fonts, palettes, patterns, motion and shots
+  levni add @owner/repo[@tag] | ./pack-folder   install a drawing pack (Folio registry), pinned in levni.lock.json
+  levni packs [--verify]   ·   levni remove @owner/repo
   levni zine <zine.json> <out-dir>   a zine: page images, zine.pdf and an 8-page fold-up on one A4 sheet
   levni desk [dir] [--port 4747] [--no-open]   a local panel: every scene in the folder, drawn and watched
       Shots or scenes one after another with transitions (cut, fade, wipe, slide, push, iris): { format, fps,
@@ -283,6 +286,23 @@ async function main() {
       });
     }
     console.log(bad ? `${bad} thing(s) to fix` : 'all ok');
+  } else if (cmd === 'add' && positional[0] && (positional[0].startsWith('@') || existsSync(join(positional[0], 'levni-pack.json')))) {
+    // Folio registry: a pack from GitHub (@owner/repo) or a pack folder
+    const { addPack } = await import('../src/registry.mjs');
+    const r = await addPack(positional[0]);
+    console.log(`added ${r.id}${r.meta.version ? ` ${r.meta.version}` : ''}${r.meta.commit ? ` (${r.meta.commit.slice(0, 7)})` : ''}: ${r.props.length} drawing(s), ${r.meta.license || 'no licence given'}`);
+    for (const n of r.props) console.log(`  "name": "${n}"`);
+    for (const x of r.skipped) console.log(`  skipped ${x.name}: ${x.errors.join('; ')}`);
+    console.log('pinned in levni.lock.json');
+  } else if (cmd === 'packs') {
+    const { listPacks, verifyPacks } = await import('../src/registry.mjs');
+    const list = listPacks();
+    if (!list.length) console.log('no packs installed: levni add @owner/repo');
+    for (const p of list) console.log(`${p.id}${p.version ? ` ${p.version}` : ''}  ${p.props} drawing(s)  ${p.license || ''}  ${p.from}${p.commit ? `@${p.commit.slice(0, 7)}` : ''}${p.locked ? '' : '  (not locked)'}`);
+    if (flag('verify')) { const bad = verifyPacks(); console.log(bad.length ? bad.map((b) => `- ${b.id} ${b.file || ''}: ${b.problem}`).join('\n') : 'verify: every file matches levni.lock.json'); if (bad.length) process.exitCode = 1; }
+  } else if (cmd === 'remove') {
+    const { removePack } = await import('../src/registry.mjs');
+    console.log(`removed ${removePack(positional[0] || '')}`);
   } else if (cmd === 'add') {
     const [file] = positional;
     if (!file) throw new Error('usage: levni add <file> [--dir <props folder>] [--sheet out.png]');

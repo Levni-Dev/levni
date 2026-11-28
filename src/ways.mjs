@@ -37,6 +37,7 @@ export const WAYS = [
   { id: 'agent', title: 'Levni in your agent', tags: ['mcp', 'agent', 'claude', 'codex', 'cursor', 'ai agent', 'automation'], does: 'All of this as MCP tools in Claude, Codex or Cursor.', site: '/mcp/', cli: 'claude mcp add levni -- npx -y @levni/levni mcp' },
   { id: 'skills', title: 'Art direction skills', tags: ['skill', 'skills', 'art direction', 'taste', 'design rules', 'claude skill'], does: 'Skills that teach an agent Levni’s taste, motion and shots.', site: 'https://github.com/Levni-Dev/levni-skills' },
   { id: 'spaces', title: 'Small tools by the community', tags: ['spaces', 'space', 'mini tool', 'sticker maker', 'name sticker', 'drawing of the day', 'word poster', 'make a tool', 'community tool'], does: 'Small browser tools made with the engine, one file each, added by pull request: a name sticker, a drawing of the day, a word poster.', site: '/spaces/' },
+  { id: 'registry', title: 'Install a drawing pack', tags: ['pack', 'packs', 'registry', 'install drawings', 'npm', 'add drawings', 'publish drawings', 'share drawings'], does: 'Drawing packs from GitHub, installed into your project, pinned to a commit and hashed; scenes use them as @owner/repo:name.', site: '/registry/', cli: 'npx @levni/levni add @owner/repo' },
   { id: 'contribute', title: 'Draw for the Folio', tags: ['contribute', 'draw', 'add drawing', 'wanted', 'commons', 'open source'], does: 'Add a drawing to the open library; your name stays on it.', site: '/commons/' },
 ];
 
