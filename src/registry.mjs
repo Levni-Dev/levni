@@ -66,15 +66,30 @@ export async function fetchPack(spec, { fetch: f = globalThis.fetch } = {}) {
     try { ref = (await getJson(`${api}/releases/latest`, f)).tag_name; } catch { ref = (await getJson(api, f)).default_branch; }
   }
   const commit = (await getJson(`${api}/commits/${encodeURIComponent(ref)}`, f)).sha;
+  const files = new Map();
+  const rel = (path) => { const inPack = s.sub ? (path.startsWith(`${s.sub}/`) ? path.slice(s.sub.length + 1) : null) : path; return inPack && packFile(posix.normalize(inPack)) ? inPack : null; };
+  // the file list first, then only the pack's own files: a pack in a big repo never downloads the whole repo
+  const tree = await getJson(`${api}/git/trees/${commit}?recursive=1`, f);
+  if (!tree.truncated) {
+    const want = (tree.tree || []).filter((t) => t.type === 'blob' && rel(t.path) && (t.size ?? 0) <= MAX_FILE).slice(0, MAX_PROPS + 1);
+    for (let i = 0; i < want.length; i += 8) {
+      await Promise.all(want.slice(i, i + 8).map(async (t) => {
+        const r = await f(`https://raw.githubusercontent.com/${s.owner}/${s.repo}/${commit}/${t.path.split('/').map(encodeURIComponent).join('/')}`, { headers: { 'user-agent': 'levni-registry' } });
+        if (!r.ok) throw new Error(`could not download ${t.path} (${r.status})`);
+        const buf = Buffer.from(await r.arrayBuffer());
+        if (buf.length <= MAX_FILE) files.set(rel(t.path), buf);
+      }));
+    }
+    return { files, commit, ref };
+  }
+  // a repo too big to list: the archive, read as it is
   const r = await f(`https://codeload.github.com/${s.owner}/${s.repo}/tar.gz/${commit}`, { headers: { 'user-agent': 'levni-registry' } });
   if (!r.ok) throw new Error(`could not download ${s.owner}/${s.repo} at ${commit.slice(0, 7)} (${r.status})`);
   const gz = Buffer.from(await r.arrayBuffer());
-  if (gz.length > MAX_TAR) throw new Error('pack archive is larger than 25 MB');
-  const files = new Map();
+  if (gz.length > MAX_TAR) throw new Error('pack archive is larger than 25 MB: put the pack in its own repository');
   for (const { path, data } of untar(gunzipSync(gz, { maxOutputLength: MAX_TAR * 4 }))) {
-    const rel = path.split('/').slice(1).join('/'); // drop the "<repo>-<sha>/" folder
-    const inPack = s.sub ? (rel.startsWith(`${s.sub}/`) ? rel.slice(s.sub.length + 1) : null) : rel;
-    if (inPack && packFile(posix.normalize(inPack)) && data.length <= MAX_FILE) files.set(inPack, data);
+    const k = rel(path.split('/').slice(1).join('/')); // drop the "<repo>-<sha>/" folder
+    if (k && data.length <= MAX_FILE) files.set(k, data);
   }
   return { files, commit, ref };
 }

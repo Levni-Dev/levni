@@ -1,0 +1,148 @@
+---
+// Folio registry: drawing packs on GitHub, installed with levni add, pinned and hashed (src/registry.mjs).
+// The list of packs is read live in the browser from GitHub repositories with the topic "levni-pack".
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+
+const gh = SITE.github;
+const example = { id: '@Levni-Dev/levni/examples/pack', name: 'Istanbul pier', text: 'A tea saucer, a bollard and a lifebuoy: the example pack.', drawings: ['tea-saucer', 'bollard', 'lifebuoy'], src: `${gh}/tree/main/examples/pack` };
+const trust = [
+  ['JSON only', 'Only levni-pack.json and props/*.json are read. Nothing in a pack runs: no scripts, no install hooks.'],
+  ['Checked first', 'Every drawing passes the Folio’s schema check and a test draw before it is written. A failing drawing is skipped with the reason.'],
+  ['Pinned', 'The tag or branch you ask for is resolved to a commit and read at that commit. A later push cannot change your copy.'],
+  ['Hashed', 'levni.lock.json keeps a sha256 of every file. levni packs --verify says what changed, went missing or was added.'],
+  ['Scoped', 'A pack’s drawings are always @owner/repo:name, so a pack never replaces a Folio drawing or another pack’s.'],
+  ['Only GitHub', 'No server, no account, no upload. The registry is GitHub repositories with the topic levni-pack.'],
+];
+const faq = [
+  { q: 'Is this npm for drawings?', a: 'In spirit. A pack is a GitHub repository; levni add installs it into your project, levni.lock.json pins it, and scenes use its drawings by a scoped name. There is no central server to trust or pay for.' },
+  { q: 'Who owns a scope?', a: 'The GitHub account in @owner/repo. Nobody else can publish under it.' },
+  { q: 'What licence should a pack use?', a: 'The Folio is CC BY 4.0 and we suggest the same, so anyone can use your drawings with your name on them. The licence is shown when the pack is installed and kept in the lock file.' },
+  { q: 'Can a pack hold fonts or colour styles?', a: 'Not yet: packs hold drawings for now. Style packs and fonts are planned.' },
+];
+---
+<Base title="Folio registry: drawing packs for Levni, from GitHub" description="Install drawing packs into a Levni project with one command: levni add @owner/repo. JSON only, checked before written, pinned to a commit with a sha256 for every file. Publish your own pack with a GitHub topic.">
+  <div class="wrap rg">
+    <header class="brand-hero">
+      <p class="eyebrow">Folio registry</p>
+      <h1>Drawing packs, installed like code.</h1>
+      <p class="lede">Anyone can publish a pack of drawings on GitHub. One command puts it in your project, pinned to a commit, every file hashed, and your scenes use it by name. No server, no account, nothing that runs.</p>
+    </header>
+
+    <section class="rg-install" aria-labelledby="rg-i">
+      <h2 id="rg-i" class="sr">Install</h2>
+      <div class="rg-cmd"><pre><code id="rg-cmd">npx @levni/levni add {example.id}</code></pre><button type="button" class="rg-btn" id="rg-copy">Copy</button></div>
+      <p class="rg-then">Then in a scene: <code>{'{ "type": "prop", "name": "@levni-dev/levni/examples/pack:lifebuoy", … }'}</code></p>
+    </section>
+
+    <section class="rg-sec" aria-labelledby="rg-p">
+      <div class="rg-head"><h2 id="rg-p">Packs</h2><a href="https://github.com/topics/levni-pack">All on GitHub →</a></div>
+      <ul class="rg-grid" id="rg-list" data-skip={example.id.toLowerCase()}>
+        <li class="rg-card rg-example">
+          <div class="rg-thumbs">{example.drawings.map((d) => <img src={`/registry/${d}.webp`} width="240" height="240" alt={d.replace(/-/g, ' ')} loading="lazy" decoding="async" />)}</div>
+          <div class="rg-body">
+            <p class="rg-k">Example pack</p>
+            <h3>{example.name}</h3>
+            <p>{example.text}</p>
+            <code class="rg-snip">levni add {example.id}</code>
+            <p class="rg-links"><a href={example.src}>Source</a> <span>CC BY 4.0</span></p>
+          </div>
+        </li>
+        <li class="rg-empty" id="rg-empty">Looking for packs on GitHub…</li>
+      </ul>
+    </section>
+
+    <section class="rg-sec rg-make" aria-labelledby="rg-m">
+      <div>
+        <h2 id="rg-m">Publish a pack</h2>
+        <ol>
+          <li>A folder with <code>levni-pack.json</code>: name, version, description, licence, author.</li>
+          <li>Drawings in <code>props/</code>, one file each, named after the drawing, in the Folio format.</li>
+          <li>Test it: <code>npx @levni/levni add ./my-pack</code>, then draw a scene with <code>@local/…</code>.</li>
+          <li>Push it to GitHub, add the topic <code>levni-pack</code>, tag a release. It shows up here.</li>
+        </ol>
+        <p><a href="/docs/registry/">Registry guide →</a> · <a href={`${gh}/tree/main/examples/pack`}>The example pack →</a> · <a href="/commons/">What the Folio still needs →</a></p>
+      </div>
+      <pre class="rg-json"><code>{`{
+  "name": "Istanbul pier",
+  "version": "1.0.0",
+  "description": "Three drawings from a ferry pier",
+  "license": "CC BY 4.0",
+  "author": "Your name"
+}`}</code></pre>
+    </section>
+
+    <section class="rg-sec" aria-labelledby="rg-t">
+      <h2 id="rg-t">Why it is safe to install</h2>
+      <ul class="rg-trust">{trust.map(([h, t]) => <li><b>{h}</b><span>{t}</span></li>)}</ul>
+    </section>
+
+    <section class="rg-sec rg-about">
+      <h2>Questions</h2>
+      <dl>{faq.map(({ q, a }) => (<><dt>{q}</dt><dd>{a}</dd></>))}</dl>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const list = document.getElementById('rg-list')!, empty = document.getElementById('rg-empty')!;
+  const skip = list.dataset.skip;
+  const esc = (s: string) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  document.getElementById('rg-copy')!.addEventListener('click', async (e) => {
+    await navigator.clipboard.writeText(document.getElementById('rg-cmd')!.textContent || '');
+    const b = e.currentTarget as HTMLElement; b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1300);
+  });
+  (async () => {
+    try {
+      const r = await fetch('https://api.github.com/search/repositories?q=topic:levni-pack&sort=stars&per_page=30', { headers: { accept: 'application/vnd.github+json' } });
+      if (!r.ok) throw new Error(String(r.status));
+      const repos = (await r.json()).items.filter((x: any) => `@${x.full_name}`.toLowerCase() !== skip);
+      if (!repos.length) { empty.innerHTML = 'No community packs yet. Be the first: <a href="/docs/registry/">publish a pack</a> and add the topic <code>levni-pack</code>.'; return; }
+      empty.remove();
+      for (const x of repos) {
+        const li = document.createElement('li'); li.className = 'rg-card';
+        li.innerHTML = `<div class="rg-body"><p class="rg-k">by @${esc(x.owner?.login)}</p><h3>${esc(x.name)}</h3><p>${esc(x.description || '')}</p><code class="rg-snip">levni add @${esc(x.full_name)}</code><p class="rg-links"><a href="${esc(x.html_url)}">Source</a> <span>★ ${x.stargazers_count}${x.license?.spdx_id ? ` · ${esc(x.license.spdx_id)}` : ''}</span></p></div>`;
+        list.append(li);
+      }
+    } catch { empty.textContent = 'Could not reach GitHub right now. Packs are repositories with the topic levni-pack.'; }
+  })();
+</script>
+
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rg-cmd { display: flex; gap: 0; max-width: 860px; box-shadow: 0 0 0 2px var(--ink); background: var(--indigo-deep); }
+  .rg-cmd pre { margin: 0; flex: 1; min-width: 0; padding: 16px 18px; background: transparent; border: 0; color: #fff; font: 16px/1.4 var(--mono); overflow-x: auto; }
+  .rg-btn { font: 600 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 0 20px; border: 0; background: var(--lime); color: var(--ink); cursor: pointer; }
+  .rg-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .rg-then { color: var(--ink-soft); margin: 12px 0 clamp(36px, 5vw, 56px); overflow-wrap: anywhere; }
+  .rg-sec { margin: 0 0 clamp(44px, 6vw, 72px); }
+  .rg-sec > h2, .rg-head h2 { margin: 0 0 14px; }
+  .rg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .rg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+  .rg-grid :global(.rg-card) { background: #fff; box-shadow: 0 0 0 1px var(--rule); display: flex; flex-direction: column; }
+  .rg-grid :global(.rg-example) { box-shadow: 0 0 0 2px var(--indigo); }
+  .rg-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
+  .rg-thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .rg-grid :global(.rg-body) { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .rg-grid :global(.rg-body p) { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .rg-grid :global(.rg-k) { font: 600 11px/1 var(--mono) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text, #C2410C) !important; }
+  .rg-grid :global(h3) { margin: 0; font-size: 1.25rem; }
+  .rg-grid :global(.rg-snip) { display: block; font: 12px/1.45 var(--mono); background: var(--paper); padding: 8px; overflow-wrap: anywhere; margin-top: 4px; }
+  .rg-grid :global(.rg-links) { margin-top: auto !important; padding-top: 8px; display: flex; gap: 12px; align-items: baseline; font: 600 12px/1.3 var(--mono) !important; }
+  .rg-grid :global(.rg-empty) { background: var(--paper); box-shadow: inset 0 0 0 1.5px #B9B3D9; padding: 18px 20px; color: var(--ink-soft); display: block; align-self: start; }
+  .rg-make { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
+  .rg-make h2 { margin: 0 0 12px; }
+  .rg-make ol { margin: 0 0 16px; padding-left: 22px; display: grid; gap: 8px; }
+  .rg-json { margin: 0; padding: 18px; background: var(--indigo-deep); color: #fff; font: 14px/1.55 var(--mono); overflow-x: auto; }
+  .rg-trust { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .rg-trust li { background: #fff; box-shadow: 0 0 0 1px var(--rule); padding: 16px 18px; display: grid; gap: 6px; }
+  .rg-trust b { font-size: 1.1rem; }
+  .rg-trust span { color: var(--ink-soft); font-size: 15px; }
+  .rg-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(20px, 4vw, 56px); }
+  .rg-about h2 { margin: 0; }
+  .rg-about dl { margin: 0; }
+  .rg-about dt { font-weight: 700; margin-top: 14px; }
+  .rg-about dt:first-child { margin-top: 0; }
+  .rg-about dd { margin: 6px 0 0; color: var(--ink-soft); }
+  @media (max-width: 760px) { .rg-make, .rg-about { grid-template-columns: minmax(0, 1fr); } .rg-cmd pre { font-size: 13px; } }
+</style>

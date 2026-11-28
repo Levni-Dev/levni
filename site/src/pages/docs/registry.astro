@@ -1,0 +1,23 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { readDoc, render, resetIds } from '../../components/docs/md';
+
+resetIds();
+const { intro, sections } = readDoc('registry.md');
+const fig = '';
+const head = render(intro.replace(/^!\[[^\]]*\]\([^)]*\)\n+/m, 'FIGUREHERE\n\n'));
+head.html = head.html.replace('<p>FIGUREHERE</p>', fig);
+const parts = sections.map((s) => render(s.md, { title: s.title, id: s.id }));
+const toc = parts.flatMap((p) => p.toc);
+---
+<Docs
+  title="Folio registry: drawing packs for Levni"
+  description="levni add installs drawing packs from GitHub into your project, pinned to a commit with a sha256 for every file; scenes use them by scoped names. How to install, verify and publish a pack."
+  toc={toc}
+>
+  <p class="eyebrow">Animate and export</p>
+  <h1>Folio registry</h1>
+  <p class="callout"><strong>New in Levni 0.6.0</strong> <code>levni add @owner/repo</code> needs 0.6.0 or newer.</p>
+  <Fragment set:html={head.html} />
+  {parts.map((p) => <Fragment set:html={p.html} />)}
+</Docs>

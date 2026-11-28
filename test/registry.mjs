@@ -41,19 +41,29 @@ const archive = tar({
 assert.deepEqual(untar(archive).map((f) => f.path), ['pier-abc/README.md', 'pier-abc/levni-pack.json', 'pier-abc/props/bollard.json', 'pier-abc/props/Bad Name.json', 'pier-abc/scripts/run.js']);
 
 const calls = [];
+let truncated = true; // first the archive path, then the file-list path
+const blobs = { 'README.md': '# not part of the pack', 'levni-pack.json': JSON.stringify(pack), 'props/bollard.json': prop, 'props/Bad Name.json': '{}', 'scripts/run.js': 'process.exit(1)' };
 const fakeFetch = async (url) => {
   calls.push(url);
   const json = (o, status = 200) => ({ ok: status < 400, status, json: async () => o });
   if (url.endsWith('/releases/latest')) return json({ tag_name: 'v1.0.0' });
   if (url.includes('/commits/')) return json({ sha: 'c0ffee'.padEnd(40, '0') });
+  if (url.includes('/git/trees/')) return json({ truncated, tree: Object.entries(blobs).map(([path, b]) => ({ path, type: 'blob', size: b.length })) });
+  if (url.startsWith('https://raw.githubusercontent.com/')) { const path = decodeURIComponent(url.split('/').slice(6).join('/')); return { ok: path in blobs, status: path in blobs ? 200 : 404, arrayBuffer: async () => Buffer.from(blobs[path]) }; }
   if (url.startsWith('https://codeload.github.com/')) return { ok: true, status: 200, arrayBuffer: async () => gzipSync(archive) };
   return json({}, 404);
 };
 const got = await fetchPack('@someone/pier', { fetch: fakeFetch });
 assert.equal(got.ref, 'v1.0.0', 'the newest release tag by default');
 assert.deepEqual([...got.files.keys()].sort(), ['levni-pack.json', 'props/bollard.json'], 'only the pack files: no README, no scripts, no bad names');
-assert.ok(calls.every((u) => /^https:\/\/(api\.github\.com|codeload\.github\.com)\//.test(u)), 'only GitHub is contacted');
+assert.ok(calls.every((u) => /^https:\/\/(api\.github\.com|codeload\.github\.com|raw\.githubusercontent\.com)\//.test(u)), 'only GitHub is contacted');
 assert.ok(calls.at(-1).endsWith('c0ffee'.padEnd(40, '0')), 'the archive is fetched by commit, not by a moving branch');
+// the usual path: the file list, then only the pack's files, by commit
+truncated = false; calls.length = 0;
+const listed = await fetchPack('@someone/pier', { fetch: fakeFetch });
+assert.deepEqual([...listed.files.keys()].sort(), ['levni-pack.json', 'props/bollard.json']);
+assert.ok(!calls.some((u) => u.includes('codeload')), 'no archive when the file list is complete');
+assert.ok(calls.filter((u) => u.includes('raw.githubusercontent.com')).every((u) => u.includes('c0ffee')), 'files are read at the pinned commit');
 
 // install into a throwaway project
 const proj = mkdtempSync(join(tmpdir(), 'levni-registry-'));
