@@ -53,8 +53,10 @@ const src = `${SITE.github}/tree/main/site/src/spaces/${slug}`;
   .sp-root :global(.sp-btn.ghost) { background: #fff; color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
   .sp-root :global(.sp-btn[disabled]) { opacity: .7; cursor: progress; }
   .sp-root :global(.sp-chips) { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
-  .sp-root :global(.sp-chip) { font: 600 12px/1 var(--mono); padding: 9px 11px; border: 0; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--rule); cursor: pointer; text-transform: capitalize; }
+  .sp-root :global(.sp-chip) { font: 600 12px/1 var(--mono); padding: 11px 12px; min-height: 36px; border: 0; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--rule); cursor: pointer; text-transform: capitalize; }
   .sp-root :global(.sp-chip[aria-pressed='true']) { box-shadow: 0 0 0 2px var(--indigo); background: var(--paper); }
+  .sp-root :global(.sp-note) { margin: -6px 0 12px; min-height: 1.3em; color: var(--ink-soft); font-size: 15px; }
+  .sp-root :global(.sp-note:empty) { display: none; }
   .sp-root :global(.sp-big) { font-size: 1.3rem; align-self: center; }
   .sp-root :global(.sp-out) { margin: 0 0 14px; background: #fff; padding: 10px; box-shadow: 0 0 0 1px var(--rule); max-width: 560px; }
   .sp-root :global(.sp-out.sp-tall) { max-width: 440px; }

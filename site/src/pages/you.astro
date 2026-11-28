@@ -175,7 +175,7 @@ const jsonld = [
     const btn = e.currentTarget as HTMLButtonElement; if (!scene || btn.disabled) return;
     const label = btn.textContent; btn.disabled = true;
     try {
-      const gif = await animateBlob(scene, { frames: 36, fps: 12, width: 720, onProgress: (d: number, n: number) => (btn.textContent = `Drawing ${d}/${n}`) });
+      const gif = await animateBlob(scene, { frames: 36, fps: 12, width: 720, start: 0.7, onProgress: (d: number, n: number) => (btn.textContent = `Drawing ${d}/${n}`) });
       img.src = URL.createObjectURL(gif);
       save(gif, `${stats.login}-levni.gif`);
       say(`Animated card saved: 36 frames, 720 px, ${Math.round(gif.size / 1024)} KB.`);

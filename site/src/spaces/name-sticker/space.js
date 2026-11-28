@@ -7,6 +7,7 @@ export function mount(root, api) {
     <label class="sp-field"><span>Drawing</span><input id="ns-q" value="cat" placeholder="cat, kahve, guitar…" /></label>
     <label class="sp-field"><span>Look</span><select id="ns-look">${Object.keys(LOOKS).map((k) => `<option>${k}</option>`).join('')}</select></label></div>
     <div class="sp-chips" id="ns-marks"></div>
+    <p class="sp-note" id="ns-note" role="status" aria-live="polite"></p>
     <figure class="sp-out"><img id="ns-img" alt="" width="800" height="800" /></figure>
     <p class="sp-row"><button class="sp-btn" id="ns-png">Download PNG</button></p>`;
   const $ = (id) => root.querySelector(`#${id}`);
@@ -23,7 +24,11 @@ export function mount(root, api) {
   };
   const draw = async () => { const u = await api.url(scene()); if (url) URL.revokeObjectURL(url); url = u; $('ns-img').src = u; $('ns-img').alt = `A round sticker: ${mark.replace(/-/g, ' ')} and the name ${$('ns-name').value}`; };
   const chips = () => { $('ns-marks').replaceChildren(...marks.map((m) => { const b = document.createElement('button'); b.className = 'sp-chip'; b.type = 'button'; b.textContent = m.replace(/-/g, ' '); b.setAttribute('aria-pressed', String(m === mark)); b.onclick = () => { mark = m; chips(); draw(); }; return b; })); };
-  const search = async () => { const found = await api.find($('ns-q').value.trim() || 'star'); if (found.length) { marks = found; mark = found[0]; chips(); } draw(); };
+  const search = async () => {
+    const q = $('ns-q').value.trim() || 'star', found = await api.find(q);
+    $('ns-note').textContent = found.length ? '' : `No drawing for “${q}” yet. Try another word, in English or Turkish.`;
+    if (found.length) { marks = found; mark = found[0]; chips(); draw(); }
+  };
   $('ns-name').addEventListener('input', () => { clearTimeout(t); t = setTimeout(draw, 150); });
   $('ns-q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(search, 250); });
   $('ns-look').addEventListener('change', draw);

@@ -31,6 +31,7 @@ import Base from '../../layouts/Base.astro';
       <div class="hd-view" data-v="slide" hidden>
         <div class="hd-slide" id="hd-slide"><img id="hd-sa" alt="Before" /><div class="hd-top" id="hd-top"><img id="hd-sb" alt="After" /></div></div>
         <input type="range" id="hd-pos" min="0" max="100" value="50" aria-label="Before and after" />
+        <p class="hd-ends"><span>← Before</span><span>After →</span></p>
       </div>
       <div class="hd-view" data-v="px" hidden><canvas id="hd-px"></canvas><p class="hd-small" id="hd-pxn"></p></div>
       <div class="hd-cols">
@@ -82,8 +83,12 @@ import Base from '../../layouts/Base.astro';
   const fmt = (v: unknown) => v === undefined ? '—' : typeof v === 'object' ? JSON.stringify(v).slice(0, 60) : String(v);
   let A: any = null, B: any = null;
   async function run() {
-    try { A = await read($<HTMLTextAreaElement>('hd-a').value); B = await read($<HTMLTextAreaElement>('hd-b').value); }
-    catch (e) { say(`Could not read one of the boxes: ${(e as Error).message}`); return; }
+    for (const [k, label] of [['a', 'Before'], ['b', 'After']] as const) {
+      const v = $<HTMLTextAreaElement>(`hd-${k}`).value.trim();
+      if (!v) { say(`${label} is empty: paste a scene, a Pen link, or drop a Levni PNG on it.`); $(`hd-${k}`).focus(); return; }
+      try { const sc = await read(v); if (k === 'a') A = sc; else B = sc; }
+      catch (e) { say(`${label} could not be read: ${(e as Error).message}`); $(`hd-${k}`).focus(); return; }
+    }
     say('Drawing both…');
     await ensure(A); await ensure(B);
     // compare the finished pictures: motion and camera are dropped, so entrances show their settled state
@@ -110,7 +115,8 @@ import Base from '../../layouts/Base.astro';
     for (const c of d.scene) rows.push(Object.assign(document.createElement('li'), { className: 'ch', textContent: `scene ${c.key}: ${fmt(c.from)} → ${fmt(c.to)}` }));
     for (const r of d.elements.filter((x: any) => x.status !== 'same')) {
       const li = document.createElement('li'); li.className = r.status === 'added' ? 'ad' : r.status === 'removed' ? 'rm' : 'ch';
-      li.textContent = `${r.status} ${r.type}${r.label ? ` ${r.label}` : ''}${r.changes.length ? `: ${r.changes.map((c: any) => `${c.key} ${fmt(c.from)} → ${fmt(c.to)}`).join(', ')}` : ''}`;
+      const named = r.changes.some((c: any) => c.key === 'name' || c.key === 'text'); // the change already says which one
+      li.textContent = `${r.status} ${r.type}${r.label && !named ? ` ${r.label}` : ''}${r.changes.length ? `: ${r.changes.map((c: any) => `${c.key} ${fmt(c.from)} → ${fmt(c.to)}`).join(', ')}` : ''}`;
       rows.push(li);
     }
     if (!rows.length) rows.push(Object.assign(document.createElement('li'), { textContent: 'The two scenes are the same.' }));
@@ -167,6 +173,7 @@ import Base from '../../layouts/Base.astro';
   .hd-top { position: absolute; inset: 8px; clip-path: inset(0 0 0 50%); }
   .hd-top img { width: 100%; height: auto; }
   #hd-pos { width: 100%; margin-top: 10px; accent-color: var(--indigo); }
+  .hd-ends { display: flex; justify-content: space-between; margin: 4px 0 0; font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
   .hd-small { color: var(--ink-soft); font-size: 14px; }
   .hd-cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; margin: 28px 0 64px; }
   .hd-cols h2 { font-size: 1.3rem; margin: 0 0 10px; }

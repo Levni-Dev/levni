@@ -50,7 +50,7 @@ const variants = props.reduce((a, p) => a + (p.variants?.length || 0), 0);
 const themes = THEMES.map((t) => {
   const missing = t.words.filter((w) => !has(w));
   const present = t.words.filter((w) => has(w)).map((w) => ({ word: w, name: drawingFor(w) })).filter((x, i, all) => x.name && all.findIndex((y) => y.name === x.name) === i); // one tile per drawing
-  return { ...t, words: undefined, missing, present, total: t.words.length };
+  return { ...t, words: undefined, missing, present, total: present.length + missing.length }; // one tile per drawing, so the count matches the tiles
 });
 
 let usage = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')).usage : null;

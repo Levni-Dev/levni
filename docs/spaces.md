@@ -55,7 +55,7 @@ Fonts and drawings a scene uses are loaded for you. Scenes are ordinary [Levni s
 
 ## The shared kit
 
-The space page styles these classes, so a space can look at home without CSS of its own: `sp-row` (a row of controls), `sp-field` (a label wrapping an input or select), `sp-label`, `sp-btn` (and `sp-btn ghost`), `sp-chips` with `sp-chip` buttons (`aria-pressed="true"` for the chosen one), `sp-out` (a framed picture; add `sp-tall` for portrait), `sp-big`.
+The space page styles these classes, so a space can look at home without CSS of its own: `sp-row` (a row of controls), `sp-field` (a label wrapping an input or select), `sp-label`, `sp-btn` (and `sp-btn ghost`), `sp-chips` with `sp-chip` buttons (`aria-pressed="true"` for the chosen one), `sp-out` (a framed picture; add `sp-tall` for portrait), `sp-note` (a quiet line for hints and empty results; hidden while empty), `sp-big`.
 
 ## Rules
 
