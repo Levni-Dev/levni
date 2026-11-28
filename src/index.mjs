@@ -33,6 +33,8 @@ export { startDesk, listScenes } from './desk.mjs';
 export { catalog, route, routeScene, inksFrom, describe, ROUTE_KINDS, FONT_LIST, PALETTE_LIST, PATTERN_LIST } from './router.mjs';
 export { routeDesign, designCatalog } from './route.mjs';
 export { WAYS, GAPS } from './ways.mjs';
+export { addPack, fetchPack, installPack, removePack, listPacks, verifyPacks, parseSpec } from './registry.mjs';
+export { installedPacks, packPropName } from './packs.mjs';
 export { renderZine, zineScenes, jpegPdf, ZINE_PAGE, ZINE_KINDS } from './zine.mjs';
 export { sceneDiff } from './diff.mjs';
 export { youStats, youScene, youTerms, YOU_THEMES, YOU_LOOKS } from './you.mjs';

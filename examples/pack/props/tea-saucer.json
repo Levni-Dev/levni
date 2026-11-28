@@ -1,0 +1,5 @@
+{ "name": "tea-saucer", "category": "food", "tags": ["saucer", "tea", "çay tabağı", "plate"], "author": "Levni studio",
+  "variants": [{ "note": "a small saucer seen from the side, coral rim", "paths": [
+    { "d": "M10 58 Q50 76 90 58 Q86 70 50 74 Q14 70 10 58 Z", "fill": "paper", "stroke": "ink" },
+    { "d": "M14 60 Q50 72 86 60", "fill": "none", "stroke": "coral" },
+    { "d": "M34 58 Q50 64 66 58 Q60 62 50 63 Q40 62 34 58 Z", "fill": "tone-coral", "stroke": "none" } ] }] }

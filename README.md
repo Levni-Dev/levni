@@ -241,6 +241,7 @@ The assistant shows you the preview and applies after you say yes. Drafts only: 
 | `levni animate <scene.json> <out.gif\|out.webp\|out.mp4>` | draw a scene as a loop: clouds drift, flags wave, gradients breathe, 3D spins, and any element with `motion` moves (`--frames`, `--fps`, `--boil`, `--width`, `--strip`, `--frames-dir`, `--sprite`) ([docs](docs/animate.md), [export](docs/export.md)) |
 | `levni brand <brand.json\|url> <out-dir>` | a whole brand kit in one folder (`--posters 8`, `--only a,b`) ([docs](docs/brandkit.md)) |
 | `levni reel <reel.json> <out.mp4>` | shots or scenes joined with transitions ([docs](docs/reel.md)) |
+| `levni add @owner/repo` · `levni packs --verify` | Folio registry: install a drawing pack from GitHub, pinned and hashed ([docs](docs/registry.md)) |
 | `levni route <words> [--colors #hex,#hex]` | Design Router: drawings, icons, fonts, palettes, patterns, motion and shots in one search, with licences ([docs](docs/router.md)) |
 | `levni zine <zine.json> <out-dir>` | a small magazine: pages, PDF and an 8-page fold-up on one A4 sheet ([docs](docs/zine.md)) |
 | `levni desk [dir]` | a local panel: every scene in the folder drawn, watched and exported ([docs](docs/desk.md)) |

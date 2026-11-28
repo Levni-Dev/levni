@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { installedPacks, packPropName } from './packs.mjs';
 
 export const LIBRARY_DIR = fileURLToPath(new URL('../library/props/', import.meta.url));
 const dirs = [LIBRARY_DIR, ...(process.env.LEVNI_PROPS ? process.env.LEVNI_PROPS.split(delimiter).filter(Boolean) : [])];
@@ -27,6 +28,13 @@ export function loadProps() {
   for (const dir of dirs) if (existsSync(dir)) for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
     const p = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     cache[p.name] = p;
+  }
+  // installed packs (levni add @owner/repo): their drawings are named "@owner/repo:drawing", so they never replace the Folio's
+  for (const { id, dir } of installedPacks()) {
+    const pd = join(dir, 'props');
+    if (existsSync(pd)) for (const f of readdirSync(pd).filter((n) => n.endsWith('.json')).sort()) {
+      try { const p = JSON.parse(readFileSync(join(pd, f), 'utf8')); const key = packPropName(id, p.name); cache[key] = { ...p, name: key, pack: id }; } catch { /* skipped */ }
+    }
   }
   return cache;
 }
