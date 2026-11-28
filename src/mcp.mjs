@@ -189,7 +189,7 @@ export const TOOLS = [
   },
   {
     name: 'route_design',
-    description: 'Design Router: one search over everything open that Levni draws with: Folio drawings, Tabler icons, the four OFL fonts, palettes, pattern generators, motion presets and shots. Each result has its licence, its credit and a snippet to paste into a scene. Words like "font", "palette", "pattern", "motion", "icon" or "shot" narrow the kind. With `colors`, the preview sheet is drawn in your colours and you get the ink map to put in the scene\'s `style`.',
+    description: 'Design Router: ask for a design job or a thing. It answers with the Levni tool for the job (site page, CLI command or MCP tool), the drawings, icons, fonts, palettes, patterns, motion and shots to use, and, when Levni does not do it, says so and names open tools that do (from Levni-Dev\'s lists). Each result has its licence, its credit and a snippet to paste into a scene. Words like "font", "palette", "pattern", "motion", "icon" or "shot" narrow the kind. With `colors`, the preview sheet is drawn in your colours and you get the ink map to put in the scene\'s `style`.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -289,13 +289,16 @@ async function call(name, args = {}) {
     const { inksFrom } = await import('./router.mjs');
     const r = routeDesign(String(args.query || ''), { kinds: args.kinds, limit: Math.min(24, Number(args.limit) || 8), colors: args.colors });
     if (!r.results.length) return [text(`Nothing for "${args.query}". Try a plainer word (cat, coffee, rocket), a kind word (font, palette, pattern, motion), or list_props.`)];
-    const out = [text(r.results.map((x, i) => `${i + 1}. [${x.kind}] ${x.id}${x.name && x.name !== x.id ? ` (${x.name})` : ''} · ${x.license} · ${x.credit}\n   ${JSON.stringify(x.snippet)}`).join('\n') + `\n\nfound: ${Object.entries(r.counts).map(([k, n]) => `${n} ${k}`).join(', ')}`)];
+    const { describe } = await import('./router.mjs');
+    const out = [text(r.results.map((x, i) => `${i + 1}. ${describe(x)}`).join('\n') + `\n\nfound: ${Object.entries(r.counts).map(([k, n]) => `${n} ${k}`).join(', ')}`)];
     const inks = inksFrom(args.colors);
     if (inks) out.push(text(`your inks, for the scene's "style": ${JSON.stringify(inks)}`));
     if (args.preview !== false) {
-      const tiles = await Promise.all(r.results.slice(0, 12).map(async (x) => sharp(await rasterize((await compose(x.scene)).svg)).resize(240, 150).png().toBuffer()));
+      const tiles = await Promise.all(r.results.filter((x) => x.scene).slice(0, 12).map(async (x) => sharp(await rasterize((await compose(x.scene)).svg)).resize(240, 150).png().toBuffer()));
+      if (tiles.length) {
       const cols = Math.min(4, tiles.length), rows = Math.ceil(tiles.length / cols);
       out.push(image(await sharp({ create: { width: cols * 246, height: rows * 156, channels: 3, background: '#DCD8CC' } }).composite(tiles.map((input, i) => ({ input, left: (i % cols) * 246, top: Math.floor(i / cols) * 156 }))).png().toBuffer()));
+      }
     }
     return out;
   }
