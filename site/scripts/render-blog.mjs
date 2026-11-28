@@ -46,6 +46,8 @@ for (const slug of readdirSync(root).filter((d) => !d.startsWith('.'))) {
     if (spec.lens) png = await lensRaster(png, spec.lens, spec.t ?? 0);
     const { width, height } = await sharp(png).metadata();
     await sharp(png).resize(height >= width ? Math.min(640, width) : 1200).webp({ quality: 82, effort: 6 }).toFile(out);
+    // a 720 px copy for phones and 1x screens (scripts/blog-images.mjs puts it in srcset)
+    if (width > height && name !== 'cover') await sharp(png).resize(720).webp({ quality: 80, effort: 6 }).toFile(out.replace(/\.webp$/, '-720.webp'));
     if (name === 'cover') {
       await sharp(png).resize(1200, 630, { fit: 'cover', position: 'top' }).png({ compressionLevel: 9, palette: true, quality: 90 }).toFile(here(`public/blog/${slug}/og.png`));
     }

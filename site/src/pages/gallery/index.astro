@@ -51,10 +51,15 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
 const thumb = (i: Item) => i.src || `/g/${i.group}/${i.id}-s.webp`;
 const heroImg = (i: Item) => i.src || `/g/${i.group}/${i.id}.webp`;
 const large = (i: Item) => i.big || (i.src ? i.src : `/g/${i.group}/${i.id}.webp`);
+// the hero strip shows each image at a fixed height (302 px, 232 px under 900 px, 180 px on phones): offer the
+// thumbnail and the large file and let the browser pick, instead of always loading the large one
+const bigW = (i: Item) => (i.w > i.h * 1.2 ? 1200 : i.w >= i.h ? 800 : 720); // the large widths render-gallery.mjs writes
+const heroSet = (i: Item) => (i.src ? undefined : `/g/${i.group}/${i.id}-s.webp ${i.tw}w, /g/${i.group}/${i.id}.webp ${bigW(i)}w`);
+const heroSizes = (i: Item) => { const at = (h: number) => `${Math.round((h * i.w) / i.h)}px`; return `(max-width: 520px) ${at(180)}, (max-width: 900px) ${at(232)}, ${at(302)}`; };
 const json = (i: Item) => (i.code ? undefined : `/g/${i.group}/${i.id}.json`);
 const shape = (i: Item) => (i.tile ? 'tile' : i.w > i.h * 1.2 ? 'wide' : i.w >= i.h ? 'square' : 'tall');
 ---
-<Base og="/og/gallery.png" title="Gallery" description={`${total} images drawn by Levni from a JSON scene: looping animations, branding posters, brand boards, seals and stickers, brand assets (dither, mesh gradients), etched terrain, pixel icons, isometric little worlds, hand-inked charts, riso and miniature covers, 3D icons, every social format and soft 3D covers. Open any one to copy its scene.`}>
+<Base og="/og/gallery.png" title="Gallery" description={`${total} images drawn by Levni from JSON scenes: loops, posters, brand boards, stickers, dither, 3D and charts. Open any one to copy its scene.`}>
   <div class="wrap head brand-hero no-art">
     <div class="head-text">
       <p class="eyebrow">Gallery · every image drawn by Levni</p>
@@ -68,7 +73,7 @@ const shape = (i: Item) => (i.tile ? 'tile' : i.w > i.h * 1.2 ? 'wide' : i.w >= 
             {hero.map((i, n) => (
               <li class={n >= 6 ? 'extra' : undefined}>
                 <a class="item" href={large(i)} data-big={large(i)} data-json={json(i)} data-code={i.code} data-w={i.w} data-h={i.h} data-dup={dup ? '' : undefined} tabindex={dup ? -1 : undefined}>
-                  <img src={heroImg(i)} width={i.w} height={i.h} alt={dup ? '' : i.alt} loading="lazy" decoding="async" style={`aspect-ratio:${i.w}/${i.h}`} />
+                  <img src={heroImg(i)} srcset={heroSet(i)} sizes={heroSet(i) ? heroSizes(i) : undefined} width={i.w} height={i.h} alt={dup ? '' : i.alt} loading="lazy" decoding="async" style={`aspect-ratio:${i.w}/${i.h}`} />
                   <span class="cap sr">{i.title}</span>
                 </a>
               </li>
@@ -289,7 +294,7 @@ const shape = (i: Item) => (i.tile ? 'tile' : i.w > i.h * 1.2 ? 'wide' : i.w >= 
   }
   .tabs a:hover { border-color: var(--ink); color: var(--ink); }
   .tabs a[aria-current] { background: var(--indigo); border-color: var(--ink); color: var(--paper-2); }
-  .tabs small { font-family: var(--mono); font-size: 0.74rem; opacity: 0.75; }
+  .tabs small { font-family: var(--mono); font-size: 0.74rem; }
 
   /* hero showcase: a slow reel of the strongest images; the track is a fixed height, so nothing shifts as images load */
   .show { position: relative; min-width: 0; height: 330px; overflow: hidden; border: 1px solid var(--rule); background: var(--paper-2); box-shadow: none; }

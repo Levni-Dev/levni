@@ -89,7 +89,7 @@ const jsonld = [
   import { compose, registerProps, registerFont, fontsFor, toBlob, animateBlob, bannerScene, pickMark, repoTerms, FALLBACK_MARKS } from '../../../src/browser.mjs';
 
   // Folio drawings and fonts, loaded on demand (one small chunk per drawing)
-  const propFiles = import.meta.glob('../../../library/props/*.json', { import: 'default' });
+  import { loadProp } from '../lib/props-data';
   const fontUrls = import.meta.glob('../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
   const FONT_FILES: Record<string, string> = { grotesk: 'SpaceGrotesk-Variable.ttf', black: 'ArchivoBlack-Regular.ttf', mono: 'JetBrainsMono-Variable.ttf', pixel: 'DepartureMono-Regular.otf' };
   const LANG: Record<string, string> = { JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5', Go: '#00ADD8', Rust: '#dea584', Java: '#b07219', 'C++': '#f34b7d', C: '#555555', 'C#': '#178600', Ruby: '#701516', PHP: '#4F5D95', Swift: '#F05138', Kotlin: '#A97BFF', Dart: '#00B4AB', Shell: '#89e051', HTML: '#e34c26', CSS: '#663399', Vue: '#41b883', Svelte: '#ff3e00', Astro: '#ff5a03', Lua: '#000080', Elixir: '#6e4a7e', Zig: '#ec915c', 'Jupyter Notebook': '#DA5B0B', MDX: '#fcb32c' };
@@ -117,9 +117,9 @@ const jsonld = [
   }
   async function ensureProp(name: string) {
     if (loadedProps.has(name)) return true;
-    const load = propFiles[`../../../library/props/${name}.json`];
-    if (!load) return false;
-    registerProps(await load() as object);
+    const p = await loadProp(name);
+    if (!p) return false;
+    registerProps(p as object);
     loadedProps.add(name);
     return true;
   }

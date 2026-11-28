@@ -1,0 +1,48 @@
+---
+// /privacy/: what levni.dev collects. Keep in step with functions/api/join.ts (the crew list) and the analytics in use.
+// Cloudflare Web Analytics is switched on in the Pages dashboard: Cloudflare injects its beacon, so it is not in this repo.
+import Base from '../layouts/Base.astro';
+import TrustLinks from '../components/TrustLinks.astro';
+import { SITE } from '../site';
+
+const description = 'What levni.dev collects: no accounts, no ads, no tracking cookies. Anonymous visit counts, and your email only if you join the crew list.';
+---
+<Base title="Privacy" description={description}>
+  <section class="wrap brand-hero no-art">
+    <p class="eyebrow">Privacy</p>
+    <h1>What we keep about you.</h1>
+    <p class="lede">Very little. There are no accounts, no ads and no tracking cookies on levni.dev.</p>
+  </section>
+
+  <article class="wrap pv">
+    <section>
+      <h2>Visits</h2>
+      <p>levni.dev is served by Cloudflare. We count visits with Cloudflare Web Analytics, which records pages and countries in aggregate and does not set cookies or build a profile of you.</p>
+    </section>
+    <section>
+      <h2>The editor and the free tools</h2>
+      <p>The <a href="/editor/">editor</a>, the <a href="/pen/">Pen</a> and the free makers draw in your browser. Your designs are not sent to us; the editor keeps your last scene in your browser’s own storage so it is there when you come back. Tools that read a GitHub repository or account, such as the <a href="/banner/">banner maker</a>, ask GitHub’s public API for it from your browser.</p>
+    </section>
+    <section>
+      <h2>The crew list</h2>
+      <p>If you <a href="/join/">join the crew</a>, we store your email, the name, link and roles you chose to give, where you signed up, and when. They are kept in our own Cloudflare database, with no IP address and no browser details, and used only to write to you about Levni and the Folio. You can leave at any time with the <a href="/join/">leave form</a>: it removes your name, link and roles and stops the letters.</p>
+    </section>
+    <section>
+      <h2>Using Levni itself</h2>
+      <p>The Levni engine, the CLI and the MCP server run on your machine and send nothing to us.</p>
+    </section>
+    <section>
+      <h2>Questions</h2>
+      <p>Ask on <a href={`${SITE.github}/issues`}>GitHub</a> or through <a href="/contact/">contact</a>.</p>
+    </section>
+  </article>
+  <TrustLinks current="/privacy/" />
+</Base>
+
+<style>
+  .pv { max-width: 760px; }
+  .pv section { margin-top: 28px; }
+  .pv h2 { margin: 0 0 8px; }
+  .pv p { margin: 0 0 12px; }
+  .pv a { color: var(--accent-text); }
+</style>

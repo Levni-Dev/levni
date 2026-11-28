@@ -189,17 +189,6 @@ const faq = [
 
 const jsonld = [
   {
-    '@type': 'SoftwareApplication',
-    name: 'Levni',
-    applicationCategory: 'DesignApplication',
-    operatingSystem: 'macOS, Linux, Windows (Node.js 20+)',
-    description: SITE.description,
-    url: `${SITE.url}/`,
-    license: 'https://opensource.org/licenses/MIT',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    publisher: { '@id': `${SITE.ortakAlan}/#organization` },
-  },
-  {
     '@type': 'FAQPage',
     mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
@@ -232,7 +221,7 @@ const star = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
         <div class="dotgrid" aria-hidden="true">{Array.from({ length: 21 }, (_, n) => <i style={`background:${['#E8522F','#F28C38','#F7C744','#58C4F6','#E66BF0','#F3C2F5','#F7C744'][(n * 5 + (n >> 2)) % 7]}`} />)}</div>
         <div class="screen" role="img" aria-label="A tulip drawn live in ASCII characters, the way Levni's glyph fill draws">
           <div class="bar"><span>LEVNI / GLYPHFILL · <span id="ascii-mode">"mode": "char"</span></span><span><b>●</b> <span id="ascii-state">live</span></span></div>
-          <button type="button" class="glyph-btn" id="ascii-next" aria-label="Change the glyphs of the ASCII drawing">change glyphs ↻</button>
+          <button type="button" class="glyph-btn" id="ascii-next" aria-label="change glyphs of the ASCII drawing">change glyphs ↻</button>
           <pre id="ascii" aria-hidden="true"></pre>
         </div>
         <div class="block" aria-hidden="true"><Logo size={200} tone="lime" class="block-mark" /></div>
@@ -915,7 +904,7 @@ npx @levni/levni board brand.json board.png`}</code></pre>
   .tools dd { margin: 0; color: var(--ink-soft); }
   .term { background: var(--indigo); color: #e9ecf4; padding: 10px; border-radius: 0; box-shadow: 0 30px 60px -30px rgba(20, 24, 31, 0.55); }
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; }
-  .tabs button { font: inherit; font-size: 0.9rem; color: #b9c0cf; background: none; border: 0; padding: 8px 12px; border-radius: 0; cursor: pointer; }
+  .tabs button { font: inherit; font-size: 0.9rem; color: #d4d9e3; background: none; border: 0; padding: 8px 12px; border-radius: 0; cursor: pointer; }
   .tabs button:hover { color: #fff; }
   .tabs button[aria-selected='true'] { background: rgba(255, 255, 255, 0.12); color: #fff; }
   .panel { background: #1d222c; border-radius: 0; margin-top: 6px; }
@@ -923,7 +912,7 @@ npx @levni/levni board brand.json board.png`}</code></pre>
   .copy { font: inherit; font-family: var(--sans, inherit); font-size: 0.82rem; color: #fff; background: var(--accent); border: 0; border-radius: 0; padding: 5px 12px; cursor: pointer; }
   .copy:hover { background: #2f6fe0; }
   .panel pre { background: none; border: 0; color: #e9ecf4; margin: 0; font-size: 0.86rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .term-note { margin: 12px 8px 6px; font-size: 0.92rem; color: #b9c0cf; }
+  .term-note { margin: 12px 8px 6px; font-size: 0.92rem; color: #d4d9e3; }
 
   /* blog */
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
@@ -1051,7 +1040,7 @@ npx @levni/levni board brand.json board.png`}</code></pre>
   .how { margin-top: 0; background: var(--paper); padding: clamp(64px, 8vw, 104px) 0; }
   .how-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; margin-top: 0; }
   .how h2 { color: var(--indigo); max-width: 14ch; }
-  .how h2 span { color: #9a8fd8; }
+  .how h2 span { color: #5a4bc0; }
   .how-p { color: var(--ink-soft); max-width: 46ch; }
   .stabs { display: inline-flex; background: #e7e3f4; margin: 18px 0 26px; }
   .stabs button { border: 1px solid transparent; background: transparent; padding: 11px 22px; font: inherit; color: var(--ink-soft); cursor: pointer; }
@@ -1065,7 +1054,7 @@ npx @levni/levni board brand.json board.png`}</code></pre>
     -webkit-mask: radial-gradient(circle 14px at 50% 0, #0000 98%, #000) top / 56px 51% repeat-x, radial-gradient(circle 14px at 50% 100%, #0000 98%, #000) bottom / 56px 51% repeat-x;
     mask: radial-gradient(circle 14px at 50% 0, #0000 98%, #000) top / 56px 51% repeat-x, radial-gradient(circle 14px at 50% 100%, #0000 98%, #000) bottom / 56px 51% repeat-x; }
   .stamp pre { margin: 0; border: 0; padding: 0; background: none; font-size: 0.84rem; line-height: 1.7; color: var(--indigo); min-height: 32em; white-space: pre; overflow-x: auto; }
-  .stamp :global(.ln) { color: #c9c3e6; display: inline-block; width: 2.5ch; margin-right: 2ch; text-align: right; user-select: none; }
+  .stamp :global(.ln) { color: #6f6a8c; display: inline-block; width: 2.5ch; margin-right: 2ch; text-align: right; user-select: none; }
   .stamp :global(.key) { color: var(--indigo); }
   .stamp :global(.str) { color: var(--coral-deep); }
   .stamp :global(.cm) { color: #a49bd3; }
@@ -1089,7 +1078,7 @@ npx @levni/levni board brand.json board.png`}</code></pre>
   .mb-links a:hover { text-decoration-thickness: 3px; }
   .mb-art:focus-visible, .mb-links a:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
   @media (max-width: 860px) { .mb-wrap { grid-template-columns: minmax(0, 1fr); } }
-  .poster-band { background: var(--red); color: #fff; overflow: hidden; }
+  .poster-band { background: var(--coral-deep); color: #fff; overflow: hidden; } /* coral-deep: small white text on it reads at 5.3:1 */
   .pb-wrap { position: relative; }
   .chip { position: absolute; left: 20px; top: 0; width: clamp(90px, 13vw, 150px); aspect-ratio: 1; background: var(--lime); display: grid; place-items: center; margin-top: 96px; }
   .chip::before { content: ''; position: absolute; left: 50%; top: -96px; width: 12px; height: 96px; background: var(--lime); transform: translateX(-50%); }
@@ -1111,7 +1100,7 @@ npx @levni/levni board brand.json board.png`}</code></pre>
   .poster-band { padding-top: clamp(56px, 7vw, 88px); }
   .pb-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
   .pb-text { margin: 0; max-width: none; padding-top: 0; }
-  .pb-k { margin: 0 0 14px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); }
+  .pb-k { margin: 0 0 14px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
   .pb-art { position: relative; z-index: 1; display: block; background: #fff; padding: 10px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%); }
   .pb-art img { width: 100%; height: auto; }
   .pb-burst { position: absolute; right: -40px; bottom: -70px; width: 170px; animation: spin 60s linear infinite; }
@@ -1126,7 +1115,7 @@ npx @levni/levni board brand.json board.png`}</code></pre>
   .ticker span::after { content: '✕'; color: var(--red); margin-left: 40px; }
   .ticker:hover .ticker-track { animation-play-state: paused; }
   @keyframes tick { to { transform: translateX(-50%); } }
-  .wink { font-style: normal; opacity: 0.6; }
+  .wink { font-style: normal; color: var(--ink-soft); }
   .fcard .fcap b::after { content: ' →'; display: inline-block; opacity: 0; transform: translateX(-6px); transition: opacity 0.2s, transform 0.2s; }
   .fcard:hover .fcap b::after { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
@@ -1147,7 +1136,7 @@ npx @levni/levni board brand.json board.png`}</code></pre>
   .cm-doors li:nth-child(1) a { background: var(--lime); }
   .cm-doors a:hover { background: var(--lime); transform: translateY(-3px); }
   .cm-g { position: absolute; right: 14px; top: 12px; font: 600 1.3rem/1 var(--mono); color: var(--red); }
-  .cm-n { font: 500 0.7rem/1 var(--mono); color: var(--coral-deep); }
+  .cm-n { font: 500 0.7rem/1 var(--mono); color: #a3141e; }
   .cm-doors b { font-size: 1.05rem; letter-spacing: -0.02em; line-height: 1.15; margin-top: 8px; }
   .cm-doors small { font: 0.72rem/1.35 var(--mono); color: var(--ink-soft); }
   @media (max-width: 960px) { .cm-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -1180,7 +1169,7 @@ npx @levni/levni board brand.json board.png`}</code></pre>
   .cm-right { display: grid; gap: 14px; min-width: 0; }
   .wanted { border: 1.5px dashed rgba(255, 255, 255, 0.45); padding: 18px 18px 16px; }
   .w-head { margin: 0 0 12px; font: 500 0.78rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-indigo); }
-  .w-head b { background: var(--red); color: #fff; padding: 4px 8px; margin-right: 8px; letter-spacing: 0.12em; }
+  .w-head b { background: var(--coral-deep); color: #fff; padding: 4px 8px; margin-right: 8px; letter-spacing: 0.12em; }
   .wanted ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .wanted li { font: 0.74rem/1 var(--mono); color: var(--indigo); background: var(--on-indigo); padding: 7px 10px; transition: transform 0.2s, background 0.2s; }
   .wanted li:nth-child(3n + 1) { background: var(--lime); }

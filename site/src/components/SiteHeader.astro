@@ -45,8 +45,10 @@ const groups: Group[] = [
     feature: { kicker: 'no fomo lists', title: 'Only open. Only free.', text: 'Open design tools, MCP servers for design and type resources, checked by hand.', href: '/lists/', cta: 'Browse the lists' },
   },
   {
-    id: 'community', label: 'Community', match: ['/community', '/commons', '/registry', '/manifesto', '/join', '/support'],
+    id: 'community', label: 'Community', match: ['/community', '/commons', '/registry', '/manifesto', '/join', '/support', '/about', '/team', '/how-we-draw', '/authors', '/privacy', '/contact'],
     items: [
+      ['About Levni', 'What it is and who makes it', '/about/'],
+      ['How we draw', 'Where drawings come from, how they are checked', '/how-we-draw/'],
       ['Five ways in', 'Draw, share, request, show', '/community/'],
       ['Folio commons', 'The open library and what is wanted', '/commons/'],
       ['Folio registry', 'Drawing packs anyone can publish', '/registry/'],
@@ -54,7 +56,6 @@ const groups: Group[] = [
       ['Join the crew', 'Newsletter and the Wanted list', '/join/'],
       ['Keep it open', 'Four ways to support the commons', '/support/'],
       ['Draw for the Folio', 'Add one drawing, keep your name', '/blog/contribute-drawing-open-library/'],
-      ['GitHub', 'Levni-Dev on GitHub', 'https://github.com/Levni-Dev'],
     ],
     feature: { kicker: 'wanted', title: 'Join the Folio crew', text: 'Illustrators, type nerds, riso printers, agent tinkerers. Leave your email, pick a role.', href: '/join/', cta: 'Join the crew' },
   },

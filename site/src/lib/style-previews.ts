@@ -2,7 +2,7 @@
 // browser, as small SVG previews. Used by the drawing pages; the engine, the drawing and fonts load on first use.
 import { DRAW_STYLES } from './draw-styles';
 
-const propFiles = import.meta.glob('../../../library/props/*.json', { import: 'default' });
+import { loadProp } from './props-data';
 const fontUrls = import.meta.glob('../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 const FONT_FILES: Record<string, string> = { grotesk: 'SpaceGrotesk-Variable.ttf', black: 'ArchivoBlack-Regular.ttf', mono: 'JetBrainsMono-Variable.ttf', pixel: 'DepartureMono-Regular.otf' };
 let engine: Promise<any> | null = null;
@@ -15,9 +15,8 @@ const pending = new Map<string, Promise<void>>(); // a drawing being loaded, so 
 async function ready(name: string) {
   engine ||= import('../../../src/browser.mjs');
   const eng = await engine;
-  const load = propFiles[`../../../library/props/${name}.json`];
-  if (load && !loaded.has(name)) {
-    if (!pending.has(name)) pending.set(name, load().then((p) => { if (!loaded.has(name)) { eng.registerProps([p]); loaded.add(name); } }));
+  if (!loaded.has(name)) {
+    if (!pending.has(name)) pending.set(name, loadProp(name).then((p) => { if (p && !loaded.has(name)) { eng.registerProps([p]); loaded.add(name); } }).finally(() => pending.delete(name)));
     await pending.get(name);
   }
   return eng;
@@ -76,8 +75,7 @@ export async function drawStylePreviews(name: string, variant: number, pics: HTM
   try {
     engine ||= import('../../../src/browser.mjs');
     const eng = await engine;
-    const load = propFiles[`../../../library/props/${name}.json`];
-    if (load && !loaded.has(name)) { eng.registerProps([await load()]); loaded.add(name); }
+    if (!loaded.has(name)) { const p = await loadProp(name); if (p) { eng.registerProps([p]); loaded.add(name); } }
     for (const [k, d] of DRAW_STYLES.entries()) {
       if (!isCurrent()) break;
       const el = d.to({ name, variant: variant || undefined, x: 120, y: d.id === 'echo' ? 80 : 120, size: d.id === 'echo' ? 120 : d.id === 'dotline' ? 180 : 170 });

@@ -1,0 +1,38 @@
+---
+// /contact/: where each kind of question goes.
+import Base from '../layouts/Base.astro';
+import TrustLinks from '../components/TrustLinks.astro';
+import { SITE } from '../site';
+import { PUBLISHER } from '../data/people';
+
+const description = 'How to reach the people behind Levni: GitHub for bugs, drawing requests and questions, and Ortak Alan for press and everything else.';
+const ways: [string, string, string, string][] = [
+  ['A bug, or a question about using Levni', 'Open an issue; the people who make Levni read every one.', `${SITE.github}/issues/new`, 'GitHub issues'],
+  ['A drawing you need', 'Ask for it with the drawing request form, or draw it for the Folio yourself.', `${SITE.github}/issues/new?template=prop-request.yml`, 'Request a drawing'],
+  ['A drawing that breaks the rules', 'A logo, a face, a wrong source credit: tell us and we fix or remove it.', '/how-we-draw/#corrections', 'Report a mistake'],
+  ['Press, partnerships, everything else', 'Levni is published by Ortak Alan; write to them.', PUBLISHER.contact, 'Contact Ortak Alan'],
+];
+const jsonld = [{ '@type': 'ContactPage', name: 'Contact Levni', url: `${SITE.url}/contact/`, description }];
+---
+<Base title="Contact" description={description} jsonld={jsonld}>
+  <section class="wrap brand-hero no-art">
+    <p class="eyebrow">Contact</p>
+    <h1>Talk to us.</h1>
+    <p class="lede">Levni is made in the open, so most conversations happen on GitHub where everyone can follow them.</p>
+  </section>
+  <section class="wrap ct">
+    <ul>
+      {ways.map(([t, d, href, cta]) => <li><h2>{t}</h2><p>{d}</p><a href={href}>{cta} →</a></li>)}
+    </ul>
+  </section>
+  <TrustLinks current="/contact/" />
+</Base>
+
+<style>
+  .ct ul { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 900px; }
+  @media (max-width: 720px) { .ct ul { grid-template-columns: 1fr; } }
+  .ct li { background: var(--paper-2); border: 1.5px solid var(--rule); padding: 20px; }
+  .ct h2 { font-size: 1.15rem; margin: 0 0 6px; }
+  .ct p { margin: 0 0 10px; color: var(--ink-soft); }
+  .ct a { font-family: var(--mono); font-size: 0.88rem; color: var(--accent-text); }
+</style>
