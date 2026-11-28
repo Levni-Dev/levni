@@ -1,0 +1,62 @@
+{
+  "title": "Word poster",
+  "description": "One word, three of your colours, a pattern: an A-size poster ready to print or post. Change the pattern until it feels right.",
+  "author": "Levni studio",
+  "license": "MIT",
+  "tags": [
+    "poster",
+    "typography",
+    "pattern",
+    "print"
+  ],
+  "preview": {
+    "canvas": [
+      874,
+      1240
+    ],
+    "seed": 8,
+    "background": "paper",
+    "elements": [
+      {
+        "type": "shapegrid",
+        "x": 60,
+        "y": 60,
+        "w": 754,
+        "h": 560,
+        "cols": 5,
+        "rows": 4,
+        "gap": 14
+      },
+      {
+        "type": "block",
+        "x": 0,
+        "y": 680,
+        "w": 874,
+        "h": 8,
+        "color": "coral"
+      },
+      {
+        "type": "type",
+        "text": "Merhaba",
+        "x": 56,
+        "y": 760,
+        "w": 762,
+        "h": 250,
+        "fit": "box",
+        "font": "black",
+        "color": "ink"
+      },
+      {
+        "type": "type",
+        "text": "OPEN STUDIO · SATURDAY",
+        "x": 60,
+        "y": 1120,
+        "size": 26,
+        "font": "mono",
+        "weight": 700,
+        "tracking": 0.08,
+        "color": "coral"
+      }
+    ]
+  }
+}

@@ -36,6 +36,7 @@ export const WAYS = [
   { id: 'desk', title: 'Local panel for a folder', tags: ['desk', 'local', 'folder', 'preview', 'watch', 'panel', 'dashboard'], does: 'Every scene in a folder drawn and watched; exports next to each file.', site: '/docs/desk/', cli: 'npx @levni/levni desk my-designs' },
   { id: 'agent', title: 'Levni in your agent', tags: ['mcp', 'agent', 'claude', 'codex', 'cursor', 'ai agent', 'automation'], does: 'All of this as MCP tools in Claude, Codex or Cursor.', site: '/mcp/', cli: 'claude mcp add levni -- npx -y @levni/levni mcp' },
   { id: 'skills', title: 'Art direction skills', tags: ['skill', 'skills', 'art direction', 'taste', 'design rules', 'claude skill'], does: 'Skills that teach an agent Levni’s taste, motion and shots.', site: 'https://github.com/Levni-Dev/levni-skills' },
+  { id: 'spaces', title: 'Small tools by the community', tags: ['spaces', 'space', 'mini tool', 'sticker maker', 'name sticker', 'drawing of the day', 'word poster', 'make a tool', 'community tool'], does: 'Small browser tools made with the engine, one file each, added by pull request: a name sticker, a drawing of the day, a word poster.', site: '/spaces/' },
   { id: 'contribute', title: 'Draw for the Folio', tags: ['contribute', 'draw', 'add drawing', 'wanted', 'commons', 'open source'], does: 'Add a drawing to the open library; your name stays on it.', site: '/commons/' },
 ];
 
