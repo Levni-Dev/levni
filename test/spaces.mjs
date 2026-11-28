@@ -24,7 +24,7 @@ for (const slug of slugs) {
   const meta = JSON.parse(readFileSync(DIR + `${slug}/space.json`, 'utf8'));
   for (const k of ['title', 'description', 'author', 'license']) assert.ok(typeof meta[k] === 'string' && meta[k].trim(), at(`space.json needs "${k}"`));
   assert.ok(meta.title.length <= 40, at('title of 40 characters or fewer'));
-  assert.ok(meta.description.length >= 40 && meta.description.length <= 200, at('description of 40 to 200 characters'));
+  assert.ok(meta.description.length >= 40 && meta.description.length <= 160, at('description of 40 to 160 characters (it is the page description in search results)'));
   assert.ok(Array.isArray(meta.tags) && meta.tags.length >= 1 && meta.tags.length <= 6, at('1 to 6 tags'));
   assert.ok(meta.preview && Array.isArray(meta.preview.elements), at('space.json needs a "preview" scene'));
   for (const e of meta.preview.elements) if (e.type === 'prop') assert.ok(findProp(e.name), at(`preview uses a drawing that does not exist: ${e.name}`));

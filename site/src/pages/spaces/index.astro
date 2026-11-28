@@ -7,7 +7,7 @@ const metas = import.meta.glob('../../spaces/*/space.json', { eager: true, impor
 const spaces = Object.entries(metas).map(([k, m]) => ({ slug: k.split('/').at(-2)!, ...m })).sort((a, b) => a.title.localeCompare(b.title));
 const gh = SITE.github;
 ---
-<Base title="Levni Spaces: small tools made with Levni, by anyone" description="Levni Spaces are small free tools that run the Levni engine in your browser: a name sticker, a drawing of the day, a word poster. Make your own in one JavaScript file and add it with a pull request.">
+<Base title="Levni Spaces: small tools made with Levni, by anyone" description="Small free tools that run Levni in your browser: a name sticker, a drawing of the day, a word poster. Make your own in one file, add it by pull request.">
   <div class="wrap sx">
     <header class="brand-hero">
       <p class="eyebrow">Levni Spaces</p>

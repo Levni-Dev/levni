@@ -11,7 +11,7 @@ const { slug } = Astro.params;
 const { meta } = Astro.props as { meta: any };
 const src = `${SITE.github}/tree/main/site/src/spaces/${slug}`;
 ---
-<Base title={`${meta.title}: a Levni Space`} description={`${meta.description} A free Levni Space by ${meta.author}, running in your browser.`}>
+<Base title={`${meta.title}: a Levni Space`} description={meta.description}>
   <div class="wrap sp">
     <header class="sp-head">
       <p class="sp-k"><a href="/spaces/">Levni Spaces</a> · by {meta.author} · {meta.license}</p>

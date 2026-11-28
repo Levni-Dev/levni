@@ -62,7 +62,7 @@ The space page styles these classes, so a space can look at home without CSS of 
 `node test/spaces.mjs` checks every space, and CI runs it:
 
 - the folder name is lowercase words with hyphens, and holds only `space.json` and `space.js`;
-- `space.json` has a title (40 characters at most), a description (40 to 200), an author, a licence, one to six tags, and a preview scene that draws with drawings that exist;
+- `space.json` has a title (40 characters at most), a description (40 to 160, it is also the page's search description), an author, a licence, one to six tags, and a preview scene that draws with drawings that exist;
 - `space.js` is at most 30 KB, exports `mount(root, api)`, and does not import modules, use `eval` or `new Function`, touch cookies, call the network, write script tags or navigate the page away.
 
 A person reviews every space before it is merged. Spaces should work offline once the page has loaded, keep everything in the browser, and credit the Folio (CC BY 4.0) when people download drawings.
