@@ -159,11 +159,12 @@ async function main() {
     const r = routeDesign(positional.join(' '), { kinds: opt('kind') ? opt('kind').split(',') : undefined, limit: Number(opt('limit')) || 12, colors });
     if (flag('json')) { console.log(JSON.stringify(r.results.map(({ scene, ...x }) => x), null, 2)); return; }
     if (!r.results.length) { console.log(`nothing for "${positional.join(' ')}": try a plainer word, or a kind word (font, palette, pattern, motion, icon, shot)`); return; }
-    for (const x of r.results) console.log(`${x.kind.padEnd(8)} ${x.id.padEnd(28)} ${x.license}  ·  ${JSON.stringify(x.snippet)}`);
+    const { describe } = await import('../src/router.mjs');
+    for (const x of r.results) console.log(describe(x));
     console.log(`\nfound ${Object.entries(r.counts).map(([k, n]) => `${n} ${k}`).join(', ')}`);
     if (colors) console.log(`style: ${JSON.stringify(inksFrom(colors))}`);
     if (opt('sheet')) {
-      const tiles = await Promise.all(r.results.slice(0, 12).map(async (x) => sharp(await rasterize((await compose(x.scene)).svg)).resize(320, 200).png().toBuffer()));
+      const tiles = await Promise.all(r.results.filter((x) => x.scene).slice(0, 12).map(async (x) => sharp(await rasterize((await compose(x.scene)).svg)).resize(320, 200).png().toBuffer()));
       const cols = Math.min(4, tiles.length);
       await sharp({ create: { width: cols * 328, height: Math.ceil(tiles.length / cols) * 208, channels: 3, background: '#DCD8CC' } }).composite(tiles.map((input, i) => ({ input, left: (i % cols) * 328, top: Math.floor(i / cols) * 208 }))).png().toFile(opt('sheet'));
       console.log(opt('sheet'));

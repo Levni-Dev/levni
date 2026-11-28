@@ -3,10 +3,11 @@
 // snippets and previews drawn in your colours, all in this browser (src/router.mjs). Icons need the CLI or MCP.
 import Base from '../layouts/Base.astro';
 
-const examples = ['coffee', 'kedi', 'headline font', 'dots pattern', 'night palette', 'float', 'launch', 'music'];
-const kinds = [['', 'Everything'], ['drawing', 'Drawings'], ['font', 'Fonts'], ['palette', 'Palettes'], ['pattern', 'Patterns'], ['motion', 'Motion'], ['shot', 'Shots']];
+const examples = ['readme banner', 'coffee', 'kedi', 'poster', 'headline font', 'dots pattern', 'night palette', 'figma alternative', 'diagram'];
+const kinds = [['', 'Everything'], ['way', 'Levni tools'], ['drawing', 'Drawings'], ['font', 'Fonts'], ['palette', 'Palettes'], ['pattern', 'Patterns'], ['motion', 'Motion'], ['shot', 'Shots'], ['elsewhere', 'Open tools']];
 const faq = [
-  { q: 'What does it search?', a: 'The 1,628 drawings of the Folio, the four open fonts Levni ships, its palettes, its pattern generators, every motion preset and the 25 shots. From the CLI and MCP it also searches the 5,000-odd Tabler icons, redrawn in the house style.' },
+  { q: 'What if Levni cannot do it?', a: 'It says so, plainly, and names open-source tools that can, with their licences, from the lists Levni-Dev keeps (Awesome Open Design, design MCP servers, open lettering). Jobs marked wanted are ones we plan to make ourselves.' },
+  { q: 'What does it search?', a: 'Levni’s own tools (site pages, CLI commands, MCP tools), the 1,628 drawings of the Folio, the four open fonts Levni ships, its palettes, its pattern generators, every motion preset and the 25 shots. From the CLI and MCP it also searches the 5,000-odd Tabler icons, redrawn in the house style.' },
   { q: 'What do the licences mean?', a: 'Drawings are CC BY 4.0: use them anywhere, credit Levni (or the named artist). Drawings redrawn from Tabler Icons and the engine itself are MIT. The fonts are OFL 1.1. Palettes are CC0.' },
   { q: 'How do my colours work?', a: 'Pick up to three colours. They become Levni inks (blue, coral, mustard, then green), each with a light tone, and every preview is redrawn with them. Copy the style line into any scene to keep them.' },
   { q: 'Does anything leave my browser?', a: 'No. The search and the drawings run on this page; nothing is sent anywhere.' },
@@ -16,8 +17,8 @@ const faq = [
   <div class="wrap dr">
     <header class="brand-hero">
       <p class="eyebrow">Design Router</p>
-      <h1>One search for everything open.</h1>
-      <p class="lede">Drawings, fonts, palettes, patterns, motion and ready-made shots, ranked together. Each result shows its licence and the line to paste into a scene, drawn in your colours. Your agent gets the same search as one MCP tool.</p>
+      <h1>Ask for the job. Get the way.</h1>
+      <p class="lede">Type a design job or a thing. The router answers with the Levni tool for it, the drawings, fonts, palettes, patterns and motion to use, and, when Levni does not do it, says so and points to the open tools that do. Licences on everything. Your agent gets the same answers as one MCP tool.</p>
     </header>
 
     <form class="dr-search" id="dr-form" role="search">
@@ -41,6 +42,7 @@ const faq = [
     </div>
 
     <p class="dr-status" id="dr-status" role="status" aria-live="polite">Loading the catalogue…</p>
+    <p class="dr-miss" id="dr-miss" hidden>Levni has nothing for this yet. <a id="dr-miss-a" href="#">Tell us what you were trying to make</a>: gaps like this decide what we build next.</p>
     <ul class="dr-grid" id="dr-grid"></ul>
     <p class="dr-style" id="dr-style" hidden></p>
 
@@ -88,7 +90,9 @@ const faq = [
   const b64u = (b: Uint8Array) => btoa(Array.from(b, (x) => String.fromCharCode(x)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const pack = async (t: string) => b64u(new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()));
   const snippetText = (r: any) => JSON.stringify(r.snippet, null, 1).replace(/\n\s*/g, ' ');
-  const LABEL: Record<string, string> = { drawing: 'Drawing', font: 'Font', palette: 'Palette', pattern: 'Pattern', motion: 'Motion', shot: 'Shot', icon: 'Icon' };
+  const LABEL: Record<string, string> = { drawing: 'Drawing', font: 'Font', palette: 'Palette', pattern: 'Pattern', motion: 'Motion', shot: 'Shot', icon: 'Icon', way: 'Levni does this', gap: 'Not in Levni', elsewhere: 'Open tool' };
+  const esc = (t: string) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const ask = (t: string) => `https://github.com/Levni-Dev/levni/issues/new?title=${encodeURIComponent(t)}&labels=router`;
 
   // previews are drawn as SVG when a card scrolls into view
   const seen = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { seen.unobserve(en.target); paint(en.target as HTMLElement); } }), { rootMargin: '200px' });
@@ -103,7 +107,21 @@ const faq = [
     img.onload = () => URL.revokeObjectURL(img.src);
     (li as any)._scene = scene;
   }
+  // answers without a picture: a Levni tool, an honest gap, an outside open tool
+  function answer(r: any) {
+    const li = document.createElement('li'); li.className = `dr-card dr-ans dr-${r.kind}`;
+    const status = r.kind === 'gap' ? ({ wanted: 'Wanted: we plan our own', 'not-planned': 'Not planned', elsewhere: 'Use an open tool' } as any)[r.status] : '';
+    const link = (href: string, label: string, cls = '') => `<a class="dr-a ${cls}" href="${esc(href)}"${href.startsWith('http') ? ' rel="noopener"' : ''}>${esc(label)}</a>`;
+    let body = '';
+    if (r.kind === 'way') body = `<p class="dr-text">${esc(r.text)}</p>${r.cli ? `<code class="dr-snip">${esc(r.cli)}</code>` : ''}${r.mcp ? `<p class="dr-lic">MCP tool: <code>${esc(r.mcp)}</code></p>` : ''}<p class="dr-acts">${r.site ? link(r.site, 'Open it', 'go') : ''}${r.cli ? '<button type="button" class="dr-copy-cli">Copy command</button>' : ''}</p>`;
+    else if (r.kind === 'gap') body = `<p class="dr-text">${esc(r.text)}</p>${r.use?.length ? `<ul class="dr-use-list">${r.use.map((u: any) => `<li><a href="${esc(u.url)}" rel="noopener">${esc(u.name)}</a> <span>${esc(u.license)}</span></li>`).join('')}</ul>` : ''}<p class="dr-acts">${r.status === 'wanted' ? link(ask(`Wanted: ${r.name}`), 'Vote for it') : ''}${r.use?.[0]?.list ? link(r.use[0].list.href, 'The list') : ''}</p>`;
+    else body = `<p class="dr-text">${esc(r.text)}</p><p class="dr-lic">${esc(r.license)}${r.list ? ` · from <a href="${esc(r.list.href)}">${esc(r.list.title)}</a>` : ''}</p><p class="dr-acts">${link(r.url, 'Visit', 'go')}</p>`;
+    li.innerHTML = `<div class="dr-body"><p class="dr-k">${LABEL[r.kind]}${status ? ` · ${esc(status)}` : ''}</p><h3>${esc(r.name || r.title)}</h3>${body}</div>`;
+    li.querySelector('.dr-copy-cli')?.addEventListener('click', async (e) => { const b = e.currentTarget as HTMLElement; await navigator.clipboard.writeText(r.cli); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy command'), 1300); });
+    return li;
+  }
   function card(r: any) {
+    if (r.kind === 'way' || r.kind === 'gap' || r.kind === 'elsewhere') return answer(r);
     const li = document.createElement('li'); li.className = 'dr-card'; (li as any)._r = r;
     li.innerHTML = `<div class="dr-pv"><img alt="" width="480" height="300" /></div>
       <div class="dr-body"><p class="dr-k">${LABEL[r.kind] || r.kind}</p><h3></h3><p class="dr-lic"></p>
@@ -120,13 +138,15 @@ const faq = [
   function run() {
     token++;
     const text = q.value.trim();
-    const r = route(text || (kind ? '' : 'rocket'), cat, { kinds: kind ? [kind] : undefined, limit: 48 });
+    // nothing typed: what Levni does, one card per job (or every entry of the chosen kind)
+    const r = text ? route(text, cat, { kinds: kind ? [kind] : undefined, limit: 48 }) : { results: cat.filter((e) => e.kind === (kind || 'way')).slice(0, 48), counts: {} as Record<string, number> };
     // counts on the kind buttons, for this query across every kind
-    const all = route(text || 'rocket', cat, { limit: 1 }).counts as Record<string, number>;
+    const all = (text ? route(text, cat, { limit: 1 }).counts : {}) as Record<string, number>;
     document.querySelectorAll<HTMLElement>('#dr-kinds button').forEach((b) => { const k = b.dataset.kind!; const n = k ? all[k] || 0 : Object.values(all).reduce((a, x) => a + x, 0); b.querySelector('span')!.textContent = text ? ` ${n}` : ''; });
     grid.replaceChildren(...r.results.map(card));
-    grid.querySelectorAll('li').forEach((li) => seen.observe(li));
-    status.textContent = r.results.length ? (text ? `${r.results.length} result${r.results.length === 1 ? '' : 's'} for “${text}”${r.results.length === 48 ? ' (the first 48)' : ''}.` : 'A few to start with. Type what you need.') : `Nothing for “${text}”. Try a plainer word, or a kind word: font, palette, pattern, motion.`;
+    grid.querySelectorAll('li.dr-card:not(.dr-ans)').forEach((li) => seen.observe(li));
+    status.textContent = r.results.length ? (text ? `${r.results.length} result${r.results.length === 1 ? '' : 's'} for “${text}”${r.results.length === 48 ? ' (the first 48)' : ''}.` : kind ? 'Everything of this kind. Type to narrow it.' : 'What Levni does. Type a job or a thing.') : `Nothing for “${text}” yet. Try a plainer word, or tell us what you needed.`;
+    $('dr-miss').hidden = !!r.results.length || !text; ($('dr-miss-a') as HTMLAnchorElement).href = ask(`Router: nothing for "${text}"`);
     const inks = inksFrom(colors());
     const st = $('dr-style'); st.hidden = !inks; if (inks) st.textContent = `Your inks, for any scene: "style": ${JSON.stringify(inks)}`;
     if (text) history.replaceState(null, '', `#q=${encodeURIComponent(text)}${kind ? `&kind=${kind}` : ''}`);
@@ -182,6 +202,18 @@ const faq = [
   .dr-grid :global(.dr-acts) { margin: auto 0 0; padding-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
   .dr-grid :global(.dr-acts button) { font: 600 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 9px 10px; border: 0; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); cursor: pointer; }
   .dr-grid :global(.dr-acts button:hover) { box-shadow: 0 0 0 2px var(--ink); }
+  .dr-grid :global(.dr-ans) { background: #fff; }
+  .dr-grid :global(.dr-way) { box-shadow: 0 0 0 2px var(--indigo); }
+  .dr-grid :global(.dr-way .dr-k) { color: var(--indigo); }
+  .dr-grid :global(.dr-gap) { background: var(--paper); box-shadow: 0 0 0 1.5px #B9B3D9; border: 0; }
+  .dr-grid :global(.dr-gap .dr-k) { color: var(--ink-soft); }
+  .dr-grid :global(.dr-text) { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
+  .dr-grid :global(.dr-use-list) { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+  .dr-grid :global(.dr-use-list span) { font: 11px/1 var(--mono); color: var(--ink-soft); }
+  .dr-grid :global(.dr-a) { font: 600 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 9px 10px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); text-decoration: none; }
+  .dr-grid :global(.dr-a.go) { background: var(--indigo); color: #fff; box-shadow: none; }
+  .dr-grid :global(.dr-copy-cli) { font: 600 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 9px 10px; border: 0; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); cursor: pointer; }
+  .dr-miss { background: var(--lime); padding: 14px 16px; margin: 0 0 16px; }
   .dr-style { font: 12px/1.5 var(--mono); background: #fff; box-shadow: 0 0 0 1px var(--rule); padding: 10px 12px; overflow-wrap: anywhere; }
   .dr-agent { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: clamp(40px, 6vw, 64px) 0; }
   .dr-agent > div { background: #fff; box-shadow: 0 0 0 1px var(--rule); padding: clamp(18px, 3vw, 28px); }

@@ -6,8 +6,12 @@
 import { MOTIONS } from './motion.mjs';
 import { SHOTS, shotScene } from './shots.mjs';
 import { STYLES } from './styles.mjs';
+import { WAYS, GAPS } from './ways.mjs';
+import { ELSEWHERE, ELSEWHERE_LISTS } from './elsewhere.mjs';
 
-export const ROUTE_KINDS = ['drawing', 'icon', 'font', 'palette', 'pattern', 'motion', 'shot'];
+// way: a Levni tool for the job; gap: a job Levni does not do; elsewhere: an open tool from Levni-Dev's lists
+export const ROUTE_KINDS = ['way', 'drawing', 'icon', 'font', 'palette', 'pattern', 'motion', 'shot', 'gap', 'elsewhere'];
+const STOP = new Set(['a', 'an', 'the', 'for', 'my', 'our', 'to', 'of', 'with', 'and', 'in', 'on', 'i', 'need', 'want', 'make', 'create', 'some', 'bir', 'için', 've', 'how', 'do', 'can']);
 
 // words that ask for a kind rather than a thing
 const KIND_WORDS = {
@@ -17,7 +21,8 @@ const KIND_WORDS = {
   palette: ['palette', 'palettes', 'colour', 'colours', 'color', 'colors', 'renk', 'inks', 'ink'],
   pattern: ['pattern', 'patterns', 'texture', 'textures', 'background', 'desen', 'doku'],
   motion: ['motion', 'animation', 'animate', 'loop', 'move', 'moving', 'hareket', 'animasyon'],
-  shot: ['shot', 'shots', 'template', 'video', 'reel', 'intro', 'clip'],
+  shot: ['shot', 'shots'],
+  elsewhere: ['alternative', 'alternatives', 'open source tool', 'elsewhere'],
 };
 
 export const FONT_LIST = [
@@ -76,42 +81,73 @@ export function catalog({ props = [], icons = [] } = {}) {
   for (const p of PALETTE_LIST) out.push({ kind: 'palette', id: p.id, title: p.title.toLowerCase(), tags: p.tags, license: 'CC0', credit: 'Levni', name: p.title, inks: p.inks, snippet: { style: Object.keys(p.inks).length ? p.inks : 'riso' } });
   for (const p of PATTERN_LIST) out.push({ kind: 'pattern', id: p.id, title: p.title.toLowerCase(), tags: p.tags, license: 'MIT', credit: 'Levni engine', name: p.title, snippet: p.el });
   for (const m of MOTIONS) out.push({ kind: 'motion', id: m, title: m, tags: [MOTION_TEXT[m] || '', 'motion', 'animation'].map(norm), license: 'MIT', credit: 'Levni engine', text: MOTION_TEXT[m], snippet: { motion: { type: m } } });
+  for (const w of WAYS) out.push({ kind: 'way', id: w.id, title: w.title.toLowerCase(), tags: w.tags.map(norm), license: 'MIT', credit: 'Levni', name: w.title, text: w.does, site: w.site, cli: w.cli, mcp: w.mcp, snippet: { ...(w.site ? { site: w.site } : {}), ...(w.cli ? { cli: w.cli } : {}), ...(w.mcp ? { mcp: w.mcp } : {}) } });
+  const byName = new Map(ELSEWHERE.map((e) => [e[0], e]));
+  const tool = (e) => ({ name: e[0], url: e[1], license: e[2] || 'see the project', category: e[3], text: e[4], list: ELSEWHERE_LISTS[e[5]] });
+  for (const g of GAPS) out.push({ kind: 'gap', id: g.id, title: g.title.toLowerCase(), tags: g.tags.map(norm), license: '', credit: '', name: g.title, text: g.why, status: g.status, use: g.use.map((n) => byName.get(n)).filter(Boolean).map(tool), snippet: { status: g.status, use: g.use } });
+  for (const e of ELSEWHERE) { if (/^levni\b/i.test(e[0])) continue; const t = tool(e); out.push({ kind: 'elsewhere', id: e[0], title: norm(e[0]), tags: [norm(e[3]), ...norm(e[3]).split(/[\s,&]+/), ...norm(e[4]).split(/[\s,.()]+/).filter((w) => w.length > 3)], license: t.license, credit: t.list?.title || '', name: e[0], text: e[4], url: e[1], list: t.list, snippet: { url: e[1] } }); }
   for (const s of SHOTS) out.push({ kind: 'shot', id: s.id, title: norm(s.id), tags: [s.group, ...norm(s.text).split(' ')].map(norm), license: 'MIT', credit: 'Levni engine', text: s.text, snippet: { shot: s.id, fields: { title: 'Your words' } } });
   return out;
 }
 
 /** Rank the catalogue for a query. Returns { results, counts, kinds } (kinds: the kinds the query asked for by name). */
-export function route(query, cat, { kinds, limit = 24 } = {}) {
+export function route(query, cat, { kinds, limit = 24, _loose = false } = {}) {
   const words = norm(query).split(/[\s,]+/).filter(Boolean);
-  const asked = new Set(Object.entries(KIND_WORDS).filter(([, ws]) => words.some((w) => ws.includes(w))).map(([k]) => k));
-  const terms = words.filter((w) => !Object.values(KIND_WORDS).some((ws) => ws.includes(w)));
+  const asked = _loose ? new Set() : new Set(Object.entries(KIND_WORDS).filter(([, ws]) => words.some((w) => ws.includes(w))).map(([k]) => k));
+  const isKindWord = (w) => !_loose && Object.values(KIND_WORDS).some((ws) => ws.includes(w));
+  const all = words.filter((w) => !STOP.has(w)); // ways and gaps read every word: "animation" is a job too
+  const terms = all.filter((w) => !isKindWord(w));
   const only = kinds?.length ? new Set(kinds) : asked.size ? asked : null;
-  const phrase = terms.join(' ');
+  if (!all.length) return { results: [], counts: {}, kinds: [] };
+  const score = (e, ts) => {
+    const ph = ts.join(' ');
+    let s = 0;
+    if (ph && e.title === ph) s += 14;
+    else if (ph && e.tags.includes(ph)) s += 8;
+    for (const t of ts) {
+      if (e.id === t || e.title === t) s += 10;
+      else if (t.length > 3 && e.title.startsWith(t)) s += 6;
+      else if (e.title.split(' ').includes(t)) s += 5;
+      if (e.tags.includes(t)) s += 5;
+      else if (t.length > 3 && e.tags.some((g) => g.startsWith(t))) s += 2;
+      else if (t.length > 3 && e.title.includes(t)) s += 1;
+    }
+    return { s, exact: !!ph && (e.title === ph || e.tags.includes(ph)) };
+  };
   const scored = [];
   for (const e of cat) {
-    if (only && !only.has(e.kind)) continue;
-    let s = 0;
-    if (!terms.length) s = 1; // "fonts", "patterns": list the kind
-    else {
-      if (phrase && e.title === phrase) s += 14;
-      else if (phrase && e.tags.includes(phrase)) s += 8;
-      for (const t of terms) {
-        if (e.id === t || e.title === t) s += 10;
-        else if (t.length > 3 && e.title.startsWith(t)) s += 6;
-        else if (e.title.split(' ').includes(t)) s += 5;
-        if (e.tags.includes(t)) s += 5;
-        else if (t.length > 3 && e.tags.some((g) => g.startsWith(t))) s += 2;
-        else if (t.length > 3 && e.title.includes(t)) s += 1;
-      }
-      if (!s) continue;
+    const guide = e.kind === 'way' || e.kind === 'gap';
+    // the guide kinds always answer; an "alternative" question also gets the honest gaps
+    if (only && !only.has(e.kind) && !guide) continue;
+    let s;
+    if (guide) {
+      s = score(e, all).s;
+      // a gap answers only when every plain word fits it ("og image" is not "AI image")
+      const hit = (t) => e.title.split(' ').includes(t) || e.tags.includes(t) || e.tags.some((g) => g.split(' ').includes(t));
+      if (e.kind === 'gap' && !(terms.length ? terms : all).every(hit)) s = 0;
     }
-    // Folio drawings are inked in the house style: they come before a plain icon of the same thing
-    scored.push([(e.kind === 'icon' ? s * 0.6 : s) + (e.kind === 'drawing' ? 0.3 : 0) - (e.id.startsWith('pixel-') ? 1.5 : 0), e]);
+    else if (!terms.length) s = only ? 1 : 0; // "fonts", "patterns": list the kind
+    else s = score(e, terms).s;
+    // "figma alternative": Figma's own plugins are not alternatives to it
+    if (asked.has('elsewhere') && e.kind === 'elsewhere' && terms.some((t) => e.title.includes(t))) s *= 0.3;
+    if (!s) continue;
+    // Levni's own way first, an honest gap next; a Folio drawing before a plain icon or an outside tool of the same thing
+    scored.push([(e.kind === 'icon' || e.kind === 'elsewhere' ? s * 0.6 : s) + (e.kind === 'way' ? 2 : e.kind === 'gap' ? 3 : e.kind === 'drawing' ? 0.3 : 0) - (e.id.startsWith('pixel-') ? 1.5 : 0), e]);
   }
+  // a kind word that matched nothing ("remove background"): read it as an ordinary word
+  if (!scored.length && asked.size && !kinds?.length) return route(query, cat, { limit, _loose: true });
   scored.sort((a, b) => b[0] - a[0] || ROUTE_KINDS.indexOf(a[1].kind) - ROUTE_KINDS.indexOf(b[1].kind) || a[1].id.localeCompare(b[1].id));
   const counts = {};
   for (const [, e] of scored) counts[e.kind] = (counts[e.kind] || 0) + 1;
-  return { results: scored.slice(0, Math.max(1, Math.min(200, limit))).map(([score, e]) => ({ ...e, score: Math.round(score * 10) / 10 })), counts, kinds: [...asked] };
+  return { results: scored.slice(0, Math.max(1, Math.min(200, limit))).map(([sc, e]) => ({ ...e, score: Math.round(sc * 10) / 10 })), counts, kinds: [...asked] };
+}
+
+/** One result as plain text: what it is, where to get it, its licence. Shared by the CLI and the MCP tool. */
+export function describe(x) {
+  if (x.kind === 'way') return `[levni] ${x.name}: ${x.text}${x.site ? `\n   site: ${x.site.startsWith('/') ? `https://levni.dev${x.site}` : x.site}` : ''}${x.cli ? `\n   cli:  ${x.cli}` : ''}${x.mcp ? `\n   mcp:  ${x.mcp}` : ''}`;
+  if (x.kind === 'gap') return `[not in levni${x.status === 'wanted' ? ', wanted' : x.status === 'not-planned' ? ', not planned' : ''}] ${x.name}: ${x.text}${x.use?.length ? `\n   use: ${x.use.map((u) => `${u.name} (${u.license}) ${u.url}`).join('\n        ')}` : ''}`;
+  if (x.kind === 'elsewhere') return `[open tool] ${x.name} (${x.license}): ${x.text}\n   ${x.url}${x.list ? `  · from ${x.list.title}` : ''}`;
+  return `[${x.kind}] ${x.id}${x.name && x.name !== x.id ? ` (${x.name})` : ''} · ${x.license} · ${x.credit}\n   ${JSON.stringify(x.snippet)}`;
 }
 
 // "#E8522F" + white → lighter tone
@@ -135,6 +171,7 @@ export function inksFrom(colors) {
 
 /** A small scene that shows one result, in your colours. */
 export function routeScene(r, { colors, w = 480, h = 300 } = {}) {
+  if (r.kind === 'way' || r.kind === 'gap' || r.kind === 'elsewhere') return null; // answers, not pictures
   const inks = inksFrom(colors);
   const style = r.kind === 'palette' ? r.inks : inks; // a palette shows its own inks
   const base = { canvas: [w, h], seed: 5, background: 'paper', ...(style && Object.keys(style).length ? { style } : {}) };
