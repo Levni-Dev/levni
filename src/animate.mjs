@@ -16,16 +16,20 @@ const clampInt = (v, d, lo, hi) => { const n = Math.round(Number(v)); return Num
 
 // The plan for a loop: frame i of `frames` is drawn at t = i / frames, so the frame after the last one is the first.
 // `boil` textures take turns, each held for `hold` frames (about six changes a second, like animation drawn on twos).
-export function framePlan(spec, { frames = 24, fps = 12, boil = 0 } = {}) {
+// `start` (0..1) rotates the loop so it begins at that moment: a loop whose entrances build from nothing can start on a
+// finished frame, which is the frame most platforms show as the still.
+export function framePlan(spec, { frames = 24, fps = 12, boil = 0, start = 0 } = {}) {
   const n = clampInt(frames, 24, 1, 240), rate = clampInt(fps, 12, 1, 50), b = clampInt(boil, 0, 0, 8);
   const hold = Math.max(1, Math.round(rate / 6));
   const base = spec.boil ?? spec.seed ?? 1;
-  return Array.from({ length: n }, (_, i) => ({ t: i / n, ...(b > 1 ? { boil: base + (Math.floor(i / hold) % b) } : {}) }));
+  const s0 = Math.min(1, Math.max(0, Number(start) || 0));
+  return Array.from({ length: n }, (_, i) => ({ t: (s0 + i / n) % 1, ...(b > 1 ? { boil: base + (Math.floor(i / hold) % b) } : {}) }));
 }
 
 /**
  * Draw every frame. Returns { frames: [PNG buffer], width, height, delay (ms), notes, moving }.
- * opts: frames (24), fps (12), boil (0: steady paper; 2..8: that many crayon textures take turns), width (px, scales down).
+ * opts: frames (24), fps (12), boil (0: steady paper; 2..8: that many crayon textures take turns), width (px, scales down),
+ * start (0..1: begin the loop at that moment, so the first frame, the one apps show as a still, is a finished picture).
  * `moving` is false when no frame differs from the first: the scene has nothing that follows `t` and boil is off.
  */
 export async function renderFrames(spec, opts = {}) {

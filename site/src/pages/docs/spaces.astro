@@ -1,0 +1,23 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { readDoc, render, resetIds } from '../../components/docs/md';
+
+resetIds();
+const { intro, sections } = readDoc('spaces.md');
+const fig = '';
+const head = render(intro.replace(/^!\[[^\]]*\]\([^)]*\)\n+/m, 'FIGUREHERE\n\n'));
+head.html = head.html.replace('<p>FIGUREHERE</p>', fig);
+const parts = sections.map((s) => render(s.md, { title: s.title, id: s.id }));
+const toc = parts.flatMap((p) => p.toc);
+---
+<Docs
+  title="Levni Spaces: make a small tool with Levni"
+  description="Make a Levni Space: one small browser tool in space.json and space.js with mount(root, api). The api, the shared kit, the rules, and how to add yours."
+  toc={toc}
+>
+  <p class="eyebrow">Animate and export</p>
+  <h1>Spaces</h1>
+  <p class="callout"><strong>New</strong> Spaces live on <a href="/spaces/">levni.dev/spaces</a>.</p>
+  <Fragment set:html={head.html} />
+  {parts.map((p) => <Fragment set:html={p.html} />)}
+</Docs>

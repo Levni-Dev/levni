@@ -82,14 +82,14 @@ export async function toCanvas(svg, { scale = 1 } = {}) {
 // A scene as a looping GIF, made in the page: each frame is drawn by the browser, then packed by src/gif.mjs.
 // opts: frames (24), fps (12), width (px, default the canvas width), colours (128), onProgress(done, total).
 // Returns a Blob (image/gif). The same loop from Node: animate() in src/animate.mjs.
-export async function animateBlob(spec, { frames = 24, fps = 12, width, colours = 128, onProgress } = {}) {
+export async function animateBlob(spec, { frames = 24, fps = 12, width, colours = 128, start = 0, onProgress } = {}) {
   const { compose } = await import('./compose.mjs');
   const { encodeGif } = await import('./gif.mjs');
   const n = Math.max(1, Math.min(240, Math.round(frames) || 24));
   const raws = [];
   let w = 0, h = 0, last = null, lastSvg = null;
   for (let i = 0; i < n; i++) {
-    const { svg, canvas } = await compose({ ...spec, t: i / n });
+    const { svg, canvas } = await compose({ ...spec, t: ((Math.min(1, Math.max(0, Number(start) || 0))) + i / n) % 1 }); // start: begin the loop at that moment
     if (svg !== lastSvg) { // identical frames are drawn once
       const c = await toCanvas(svg, { scale: width ? Math.min(1, width / canvas.w) : 1 });
       w = c.width; h = c.height;

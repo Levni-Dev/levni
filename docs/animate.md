@@ -27,6 +27,7 @@ critic's notes with a strip of four frames to look at.
 | `frames` | `24` | frames in the loop (1..240); frame `i` is drawn at `t = i / frames` |
 | `fps` | `12` | frames per second (GIF stores delays in 1/100 s, so 12 becomes 12.5) |
 | `boil` | `0` | hand-drawn shimmer: this many crayon textures (2..8) take turns, about six changes a second. `0` keeps the paper steady |
+| `start` / `--start` | `0` | begin the loop at this moment (0..1). Loops whose entrances build from nothing look empty on their first frame, which is the still most apps show; `--start 0.7` starts on the finished picture |
 | `width` | canvas width | output width in px; 800 suits a README |
 | `loop` | `0` | repeat count, `0` = forever |
 | `colours` | `128` | GIF palette size (2..255); more colours for gradients, fewer for line art |

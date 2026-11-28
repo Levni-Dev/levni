@@ -29,7 +29,8 @@ const shotIds = SHOTS.map((s) => s.id);
         </select>
       </label>
       <span class="pn-grow"></span>
-      <button type="button" class="pn-btn" id="pn-fork">Fork</button>
+      <label class="pn-by"><span class="pn-sr">Your name for the remix chain</span><input id="pn-by" type="text" maxlength="40" placeholder="your name" autocomplete="nickname" /></label>
+      <button type="button" class="pn-btn" id="pn-fork" title="Add your name to this scene's remix chain">Fork</button>
       <button type="button" class="pn-btn" id="pn-link">Copy link</button>
       <button type="button" class="pn-btn" id="pn-png">PNG</button>
       <button type="button" class="pn-btn" id="pn-gif">GIF</button>
@@ -41,6 +42,7 @@ const shotIds = SHOTS.map((s) => s.id);
         <p class="pn-err" id="pn-err" role="status" aria-live="polite"></p>
       </section>
       <section class="pn-view" aria-label="Drawing">
+        <p class="pn-bad" id="pn-bad" role="alert" hidden></p>
         <figure class="pn-stage"><img id="pn-img" alt="The drawing of the scene on the left" /></figure>
         <div class="pn-time">
           <button type="button" class="pn-btn" id="pn-play" aria-pressed="false">Play</button>
@@ -108,11 +110,13 @@ const shotIds = SHOTS.map((s) => s.id);
       $('pn-notes').replaceChildren(...(notes.length ? notes : ['No notes: everything sits inside the canvas and reads clearly.']).map((n) => Object.assign(document.createElement('li'), { textContent: n })));
       const chain = (scene.credits || []).filter((c: any) => c.by).map((c: any) => c.by);
       $('pn-credits').textContent = chain.length ? `Remix chain: ${chain.join(' → ')}` : '';
-    } catch (e) { err.textContent = `Could not draw: ${(e as Error).message}`; }
+      bad('');
+    } catch (e) { err.textContent = `Could not draw: ${(e as Error).message}`; bad(`Could not draw: ${(e as Error).message}`); }
   }
+  const bad = (t: string) => { const b = $('pn-bad'); b.textContent = t; b.hidden = !t; img.style.opacity = t ? '0.4' : ''; };
   function parse() {
-    try { scene = JSON.parse(src.value); err.textContent = ''; return true; }
-    catch (e) { err.textContent = `JSON: ${(e as Error).message}`; return false; }
+    try { scene = JSON.parse(src.value); err.textContent = ''; bad(''); return true; }
+    catch (e) { const m = `JSON: ${(e as Error).message}`; err.textContent = m; bad(`${m}. The drawing shows the last version that worked.`); return false; }
   }
   src.addEventListener('input', () => { clearTimeout(typingT); typingT = window.setTimeout(() => { if (parse()) { draw(); save(); } }, 220); });
   src.addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); const s = src.selectionStart; src.setRangeText('  ', s, src.selectionEnd, 'end'); } });
@@ -144,8 +148,7 @@ const shotIds = SHOTS.map((s) => s.id);
   $('pn-link').addEventListener('click', async (e) => { if (!scene) return; await navigator.clipboard.writeText(`${location.origin}/pen/#s=${await pack(JSON.stringify(scene))}`); flash(e.currentTarget as HTMLElement, 'Copied'); });
   $('pn-fork').addEventListener('click', (e) => {
     if (!parse()) return;
-    let by = ''; try { by = localStorage.getItem('levni-name') || ''; } catch {}
-    by = (prompt('Your name for the remix chain (leave empty to stay anonymous)', by) || '').trim();
+    const by = $<HTMLInputElement>('pn-by').value.trim();
     if (by) try { localStorage.setItem('levni-name', by); } catch {}
     load(remix(scene, { by: by || undefined, from: 'levni.dev/pen' }));
     flash(e.currentTarget as HTMLElement, 'Forked');
@@ -159,6 +162,7 @@ const shotIds = SHOTS.map((s) => s.id);
     finally { b.textContent = o; b.disabled = false; }
   });
 
+  try { $<HTMLInputElement>('pn-by').value = localStorage.getItem('levni-name') || ''; } catch {}
   // start menu: shots and the repo's examples
   const exGroup = $('pn-examples');
   for (const k of Object.keys(exampleFiles).sort()) { const id = k.split('/').pop()!.replace('.json', ''); exGroup.append(new Option(id, `ex:${id}`)); }
@@ -200,6 +204,11 @@ const shotIds = SHOTS.map((s) => s.id);
   .pn-time .pn-btn { background: var(--indigo); color: #fff; }
   .pn-range { flex: 1; display: flex; align-items: center; gap: 8px; font: 600 12px/1 var(--mono); }
   .pn-range input { flex: 1; accent-color: var(--indigo); }
+  .pn-bad { margin: 0; padding: 10px 12px; background: #FFE3DE; color: #8A1F0E; font: 13px/1.45 var(--mono); box-shadow: 0 0 0 1px #F2B8AC; }
+  .pn-by input { width: 120px; font: 13px/1.2 var(--mono); padding: 8px 8px; border: 0; }
+  .pn-by input:focus-visible { outline: 2px solid var(--lime); outline-offset: 1px; }
+  .pn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 600px) { .pn-btn { padding: 12px 12px; } .pn-time .pn-btn { padding: 12px 14px; } }
   .pn-crit { background: #fff; box-shadow: 0 0 0 1px var(--rule); padding: 14px 16px; display: grid; gap: 8px; }
   .pn-h { margin: 0; font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
   .pn-notes { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-soft); }

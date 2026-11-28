@@ -27,7 +27,7 @@ import { render, compose, loadProps, findProp, addPropDir, LIBRARY_DIR, validate
 const [cmd, ...rest] = process.argv.slice(2);
 const flag = (name) => rest.includes(`--${name}`);
 const opt = (name) => { const i = rest.indexOf(`--${name}`); return i >= 0 ? rest[i + 1] : undefined; };
-const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--recolor', '--port', '--colors', '--kind', '--limit', '--dir', '--sheet', '--brief', '--model', '--format', '--frames', '--fps', '--boil', '--width', '--strip', '--colours', '--frames-dir', '--sprite', '--columns', '--crf', '--loops', '--tile', '--posters', '--only', '--scale', '--plates', '--halftone', '--shift', '--paper', '--title', '--subtitle', '--kicker', '--mark', '--inks', '--items', '--values', '--cta', '--seed', '--by', '--from', '--repo', '--repo-json', '--theme'].includes(rest[i - 1])));
+const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--recolor', '--start', '--port', '--colors', '--kind', '--limit', '--dir', '--sheet', '--brief', '--model', '--format', '--frames', '--fps', '--boil', '--width', '--strip', '--colours', '--frames-dir', '--sprite', '--columns', '--crf', '--loops', '--tile', '--posters', '--only', '--scale', '--plates', '--halftone', '--shift', '--paper', '--title', '--subtitle', '--kicker', '--mark', '--inks', '--items', '--values', '--cta', '--seed', '--by', '--from', '--repo', '--repo-json', '--theme'].includes(rest[i - 1])));
 
 const USAGE = `levni: hand-inked illustrations from JSON scenes
 
@@ -124,7 +124,7 @@ async function main() {
     const scene = JSON.parse(readFileSync(file, 'utf8'));
     if (opt('format')) Object.assign(scene, { format: opt('format'), reflow: true });
     const { animate, frameStrip } = await import('../src/animate.mjs');
-    const o = { frames: opt('frames'), fps: opt('fps'), boil: opt('boil'), width: opt('width') && Number(opt('width')), colours: opt('colours') };
+    const o = { frames: opt('frames'), fps: opt('fps'), boil: opt('boil'), width: opt('width') && Number(opt('width')), colours: opt('colours'), start: opt('start') && Number(opt('start')) };
     if (opt('frames-dir')) { const { writeFrames } = await import('../src/sequence.mjs'); const m = await writeFrames(scene, resolve(opt('frames-dir')), o); console.log(`${opt('frames-dir')}  ${m.files.length} frames + frames.json`); }
     if (opt('sprite')) { const { spriteSheet } = await import('../src/sequence.mjs'); await spriteSheet(scene, opt('sprite'), { ...o, columns: opt('columns') && Number(opt('columns')) }); console.log(`${opt('sprite')}  + atlas JSON`); }
     if (/\.mp4$/i.test(out)) {

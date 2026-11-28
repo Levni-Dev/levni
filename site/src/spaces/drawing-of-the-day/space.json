@@ -1,0 +1,59 @@
+{
+  "title": "Drawing of the day",
+  "description": "One Folio drawing for every day of the year, the same for everyone. Step through the days and download the card.",
+  "author": "Levni studio",
+  "license": "MIT",
+  "tags": [
+    "daily",
+    "drawing",
+    "inspiration",
+    "folio"
+  ],
+  "preview": {
+    "canvas": [
+      1080,
+      1080
+    ],
+    "seed": 12,
+    "background": "tone-mustard",
+    "elements": [
+      {
+        "type": "type",
+        "text": "DRAWING OF THE DAY",
+        "x": 72,
+        "y": 82,
+        "size": 24,
+        "font": "mono",
+        "weight": 700,
+        "tracking": 0.1,
+        "color": "ink"
+      },
+      {
+        "type": "disc",
+        "x": 540,
+        "y": 520,
+        "r": 300,
+        "color": "coral"
+      },
+      {
+        "type": "prop",
+        "name": "lighthouse",
+        "x": 540,
+        "y": 510,
+        "size": 470,
+        "shadow": true
+      },
+      {
+        "type": "type",
+        "text": "lighthouse",
+        "x": 72,
+        "y": 900,
+        "w": 936,
+        "h": 70,
+        "fit": "box",
+        "font": "black",
+        "color": "ink"
+      }
+    ]
+  }
+}

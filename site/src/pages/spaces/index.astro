@@ -1,0 +1,73 @@
+---
+// Levni Spaces: small tools made with the engine, one folder each in site/src/spaces/, added by pull request.
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site';
+
+const metas = import.meta.glob('../../spaces/*/space.json', { eager: true, import: 'default' }) as Record<string, any>;
+const spaces = Object.entries(metas).map(([k, m]) => ({ slug: k.split('/').at(-2)!, ...m })).sort((a, b) => a.title.localeCompare(b.title));
+const gh = SITE.github;
+---
+<Base title="Levni Spaces: small tools made with Levni, by anyone" description="Small free tools that run Levni in your browser: a name sticker, a drawing of the day, a word poster. Make your own in one file, add it by pull request.">
+  <div class="wrap sx">
+    <header class="brand-hero">
+      <p class="eyebrow">Levni Spaces</p>
+      <h1>Small tools, made with Levni, by anyone.</h1>
+      <p class="lede">A space is one small tool that draws with the engine in your browser. Each is a single file anyone can read, and adding one is a pull request. Free, no account, nothing leaves the page.</p>
+    </header>
+
+    <ul class="sx-grid">
+      {spaces.map((s) => (
+        <li class="sx-card">
+          <a href={`/spaces/${s.slug}/`}>
+            <img src={`/spaces/${s.slug}.webp`} width="640" height="400" alt="" loading="lazy" decoding="async" />
+            <span class="sx-body"><b>{s.title}</b><span>{s.description}</span><small>by {s.author}</small></span>
+          </a>
+        </li>
+      ))}
+      <li class="sx-card sx-new"><a href="/docs/spaces/"><span class="sx-body"><b>Your space here</b><span>One folder, two files: space.json and space.js. The engine is handed to you; write the tool, open a pull request.</span><small>How to make a space →</small></span></a></li>
+    </ul>
+
+    <section class="sx-how" aria-labelledby="sx-h">
+      <div>
+        <h2 id="sx-h">Make a space</h2>
+        <ol>
+          <li>Fork <a href={gh}>Levni-Dev/levni</a> and add <code>site/src/spaces/your-tool/</code>.</li>
+          <li><code>space.json</code>: title, description, author, licence, tags and a preview scene.</li>
+          <li><code>space.js</code>: <code>export function mount(root, api)</code>. Draw with <code>api.url</code>, <code>api.png</code>, <code>api.gif</code>, find drawings with <code>api.find</code>.</li>
+          <li>Run <code>node test/spaces.mjs</code>, then open a pull request. We review every space by hand.</li>
+        </ol>
+        <p><a href="/docs/spaces/">The Spaces guide →</a></p>
+      </div>
+      <pre class="sx-code"><code>{`export function mount(root, api) {
+  root.innerHTML = '<input id="w" value="Hello"><img id="o">';
+  const draw = async () => {
+    root.querySelector('#o').src = await api.url({
+      canvas: [800, 500], background: 'paper',
+      elements: [{ type: 'type', font: 'black',
+        text: root.querySelector('#w').value,
+        x: 60, y: 180, w: 680, h: 140, fit: 'box' }],
+    });
+  };
+  root.querySelector('#w').oninput = draw;
+  draw();
+}`}</code></pre>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sx-grid { list-style: none; margin: 0 0 clamp(44px, 6vw, 72px); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+  .sx-card a { display: flex; flex-direction: column; height: 100%; background: #fff; box-shadow: 0 0 0 1px var(--rule); color: var(--ink); text-decoration: none; }
+  .sx-card a:hover, .sx-card a:focus-visible { box-shadow: 0 0 0 2px var(--indigo); outline: none; }
+  .sx-card img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .sx-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
+  .sx-body b { font-size: 1.25rem; }
+  .sx-body span { color: var(--ink-soft); font-size: 15px; }
+  .sx-body small { margin-top: auto; padding-top: 8px; font: 600 12px/1.3 var(--mono); color: var(--accent-text, #C2410C); }
+  .sx-new a { background: var(--paper); box-shadow: inset 0 0 0 1.5px #B9B3D9; }
+  .sx-how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; margin-bottom: clamp(48px, 7vw, 80px); }
+  .sx-how h2 { margin: 0 0 12px; }
+  .sx-how ol { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 8px; }
+  .sx-code { margin: 0; padding: 18px; background: var(--indigo-deep); color: #fff; font: 13px/1.55 var(--mono); overflow-x: auto; border: 0; }
+  @media (max-width: 760px) { .sx-how { grid-template-columns: minmax(0, 1fr); } }
+</style>
