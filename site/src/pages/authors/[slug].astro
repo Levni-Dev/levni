@@ -1,0 +1,51 @@
+---
+// /authors/<slug>/: one page per person (ProfilePage + Person), with what they edit on the site.
+import Base from '../../layouts/Base.astro';
+import TrustLinks from '../../components/TrustLinks.astro';
+import { SITE } from '../../site';
+import { PEOPLE, personNode, role, type Person } from '../../data/people';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return PEOPLE.map((p) => ({ params: { slug: p.slug }, props: { person: p } }));
+}
+const { person } = Astro.props as { person: Person };
+// the maker edits every guide on the blog
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const url = `${SITE.url}/authors/${person.slug}/`;
+const description = `${person.name}, ${role(person)}. ${posts.length} guides edited on levni.dev, and links to his work elsewhere.`;
+const jsonld = [
+  { '@type': 'ProfilePage', name: person.name, url, mainEntity: { '@id': `${url}#person` } },
+  ...(person.slug === 'bora' ? [] : [personNode(person)]), // the maker is on every page already (Base.astro)
+];
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title={`${person.name}, ${role(person)}`} description={description} jsonld={jsonld} type="profile">
+  <section class="wrap brand-hero no-art">
+    <p class="eyebrow">Author</p>
+    <h1>{person.name}</h1>
+    <p class="lede">{person.jobTitle}. {person.bio}</p>
+    <p class="links">{person.sameAs.map((u) => <a href={u} rel="me noopener">{new URL(u).hostname.replace(/^www\./, '')}</a>)}</p>
+  </section>
+
+  <section class="wrap au" aria-labelledby="posts-h">
+    <h2 id="posts-h">Guides he edited</h2>
+    <ul class="posts">
+      {posts.map((p) => (
+        <li><a href={`/blog/${p.id}/`}>{p.data.title}</a> <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></li>
+      ))}
+    </ul>
+  </section>
+  <TrustLinks />
+</Base>
+
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--mono); font-size: 0.85rem; margin-top: 14px; }
+  .links a { color: var(--lime); }
+  .au { max-width: 820px; margin-top: 32px; }
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .posts li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .posts a { color: var(--accent-text); }
+  .posts time { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+  @media (max-width: 560px) { .posts li { flex-direction: column; gap: 2px; } }
+</style>

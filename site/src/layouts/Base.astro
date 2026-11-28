@@ -4,12 +4,14 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import TryLevni from '../components/TryLevni.astro';
 import Delight from '../components/Delight.astro';
+import fontFaces from '../styles/fonts.css?raw';
+import { MAKER, PUBLISHER, personId, personNode } from '../data/people';
 
 interface Props {
   title: string;
   description: string;
   og?: string;
-  type?: 'website' | 'article';
+  type?: 'website' | 'article' | 'profile';
   jsonld?: object[];
   published?: Date;
   bare?: boolean; // no header, footer or call-to-action band (the embedded editor)
@@ -18,13 +20,19 @@ interface Props {
 const { title, description, og = '/og/default.png', type = 'website', jsonld = [], published, bare = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogUrl = new URL(og, SITE.url).href;
-const fullTitle = title === SITE.name ? `${SITE.name}: ${SITE.tagline}` : `${title} · ${SITE.name}`;
+// " · Levni" only when it fits: titles that name Levni already, or are long, would be cut in search results
+const fullTitle = title === SITE.name ? `${SITE.name}: ${SITE.tagline}` : /\bLevni\b/.test(title) || title.length > 54 ? title : `${title} · ${SITE.name}`;
 
+// the publisher, as ortakalan.io describes itself (same @id, so the two sites point at one organization)
 const org = {
   '@type': 'Organization',
   '@id': `${SITE.ortakAlan}/#organization`,
-  name: 'Ortak Alan',
-  url: SITE.ortakAlan,
+  name: PUBLISHER.name,
+  url: PUBLISHER.url,
+  logo: PUBLISHER.logo,
+  sameAs: PUBLISHER.sameAs,
+  publishingPrinciples: `${PUBLISHER.url}/yayin-ilkeleri/`,
+  correctionsPolicy: `${PUBLISHER.url}/duzeltme-politikasi/`,
 };
 const graph = [
   {
@@ -34,8 +42,28 @@ const graph = [
     name: SITE.name,
     description: SITE.description,
     publisher: { '@id': org['@id'] },
+    publishingPrinciples: `${SITE.url}/how-we-draw/`, // how the Folio is drawn and corrected
   },
   org,
+  // Levni itself, on every page: one node with the places it lives, so search and answer engines tie them together
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${SITE.url}/#levni`,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    description: SITE.description,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'macOS, Linux, Windows (Node.js 20+), any web browser',
+    license: 'https://opensource.org/licenses/MIT',
+    isAccessibleForFree: true,
+    image: `${SITE.url}/og/default.png`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@id': org['@id'] },
+    creator: { '@id': personId(MAKER) },
+    maintainer: { '@id': personId(MAKER) },
+    sameAs: [SITE.github, 'https://github.com/Levni-Dev', SITE.npm, 'https://registry.modelcontextprotocol.io/v0/servers?search=dev.levni/levni', 'https://glama.ai/mcp/servers/BoraGkc/levni'],
+  },
+  personNode(MAKER), // the maker, so every reference to him resolves on the page
   ...jsonld,
 ];
 ---
@@ -70,12 +98,9 @@ const graph = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-    />
+    <!-- fonts come from levni.dev itself (src/styles/fonts.css, files in public/fonts/): no wait on Google's two hosts -->
+    <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces}></style>
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
   </head>
   <body>
@@ -98,7 +123,7 @@ const graph = [
     --lime: #d6e521;
     --red: #ff3a44;
     --on-indigo: #e9f2d9;
-    --mute-indigo: #c3b9f7;
+    --mute-indigo: #d6cffb; /* 5.3:1 on indigo: soft text on indigo bands stays readable (WCAG AA) */
     --pink: #ff39b4; --mint: #66dcc2; --sky: #58c4f6; --sun: #f7c744; --orange: #f28c38; --lilac: #f3c2f5;
     --paper: #f3f1ea;
     --paper-2: #ffffff;
@@ -110,7 +135,7 @@ const graph = [
     --coral: #ff3a44;
     --coral-deep: #d11f2b;  /* 5:1 under white text */
     --mustard: #d6e521;     /* now lime: highlights, primary buttons on indigo */
-    --green: #1e8a57;
+    --green: #18744a;       /* 5.1:1 on paper */
     /* older names the pages still use */
     --gold: var(--rule);
     --gold-deep: var(--ink-soft);
@@ -190,7 +215,7 @@ const graph = [
   main .brand-hero code { color: #fff; background: rgba(255, 255, 255, 0.1); }
   main .brand-hero .chips a, main .brand-hero nav a, main .brand-hero .jump a { background: transparent; border: 1px solid rgba(255, 255, 255, 0.32); color: var(--on-indigo); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
   main .brand-hero nav a:hover, main .brand-hero .jump a:hover { background: var(--lime); border-color: var(--lime); color: var(--indigo); }
-  main .brand-hero small { color: inherit; opacity: 0.7; }
+  main .brand-hero small { color: inherit; }
   .riso-dots { display: flex; gap: 12px; margin-top: 28px; }
   .riso-dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
   @media (max-width: 480px) {

@@ -1,0 +1,86 @@
+---
+// /how-we-draw/: Levni's publishing principles for the Folio: where drawings come from, how they are checked,
+// how AI is used, what is never drawn, the licence, and how to report a mistake (the corrections policy).
+// Facts from CONTRIBUTING.md and library/NOTICE.md; keep them in step.
+import Base from '../layouts/Base.astro';
+import TrustLinks from '../components/TrustLinks.astro';
+import { SITE } from '../site';
+import { MAKER, personNode } from '../data/people';
+import props from '../data/props.json';
+
+const all = props as { name: string; variants: string[]; author?: string }[];
+const pixel = all.filter((p) => p.name.startsWith('pixel-')).length;
+const redrawn = all.filter((p) => p.variants.some((v) => /redrawn from Tabler Icons/i.test(v))).length;
+const aiCredited = all.filter((p) => /AI-assisted/i.test(p.author || '')).length;
+const notice = `${SITE.github}/blob/main/library/NOTICE.md`;
+const description = 'How drawings get into the Levni Folio: who draws them, where AI helps, how they are checked, what is never drawn, the licence and how to report a mistake.';
+const jsonld = [
+  { '@type': 'WebPage', name: 'How we draw', url: `${SITE.url}/how-we-draw/`, description, about: { '@id': `${SITE.url}/#levni` }, editor: { '@id': personNode(MAKER)['@id'] } },
+];
+---
+<Base title="How we draw" description={description} jsonld={jsonld}>
+  <section class="wrap brand-hero no-art">
+    <p class="eyebrow">Publishing principles</p>
+    <h1>How we draw.</h1>
+    <p class="lede">Where the {SITE.props.toLocaleString('en')} drawings in the Folio come from, how they are checked, and what we will not draw. Edited by <a href="/authors/bora/" style="color:inherit">{MAKER.name}</a>.</p>
+  </section>
+
+  <article class="wrap hw">
+    <section id="source">
+      <h2>Where the drawings come from</h2>
+      <p>Every drawing is a small JSON file of vector paths in a 100 × 100 box, with its colours named by role (ink, blue, coral) so a style pack can recolour it. The files live in the open, in <a href={`${SITE.github}/tree/main/library/props`}>library/props</a>, and the full account of their origin is in <a href={notice}>NOTICE.md</a>. In short:</p>
+      <ul>
+        <li><b>Drawn for Levni and Ortak Alan.</b> Most drawings were written as path code for Ortak Alan’s articles and the library, by editors working with an AI agent, between July and November 2026.</li>
+        <li><b>Redrawn from open icon sets.</b> {redrawn} drawings are line icons redrawn from <a href="https://github.com/tabler/tabler-icons">Tabler Icons</a> (MIT) in the house line. Their pages and files name the source.</li>
+        <li><b>Pixel icons.</b> {pixel} pixel icons in four cuts were supplied by the project owner, who holds the rights to release them here.</li>
+        <li><b>Contributors.</b> Anyone can add a drawing; it keeps the author’s name in its file and on its page.</li>
+      </ul>
+    </section>
+
+    <section id="ai">
+      <h2>Where AI helps, and where it does not</h2>
+      <p>We use AI every day; we do not rent our taste from it. Much of the path data in the Folio was written by an AI agent under editorial direction: a person decides what to draw, how it should read and whether it is good enough, and the agent writes the coordinates. Drawings recorded that way say so in their author line ({aiCredited} carry “AI-assisted, directed and checked”). Contributions written with AI help are accepted when the contributor directed and checked them and says so.</p>
+      <p>What Levni does not use is an image model. Nothing here is generated from a prompt into pixels: every picture Levni makes is drawn from these vector files and a JSON scene, the same way each time.</p>
+    </section>
+
+    <section id="checks">
+      <h2>How a drawing is checked</h2>
+      <ol>
+        <li><b>Own work only.</b> Drawn for the Folio, not traced from a specific work, photo, stock image or icon set. Drawing in the spirit of a style or tradition is welcome.</li>
+        <li><b>A command checks the file.</b> <code>npx levni add</code> validates it against the schema, writes it to the library and draws every variant on paper and on a blue panel to look at.</li>
+        <li><b>The house rules.</b> One object, one idea. Two inks plus paper, readable at 120 pixels. No text inside a drawing.</li>
+        <li><b>Review by eye.</b> Every drawing is looked at before it is merged, and the tests run on every change.</li>
+      </ol>
+      <p>The full rules are in <a href={`${SITE.github}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a>.</p>
+    </section>
+
+    <section id="never">
+      <h2>What we never draw</h2>
+      <ul>
+        <li><b>Logos and trademarks</b>, or anything that reads as one. Brand names are refused in drawing names, and the library search answers a brand with a note. <a href={`${SITE.github}/blob/main/BRAND_LOGOS.md`}>Why</a>.</li>
+        <li><b>Faces and hands.</b> People appear only as faceless pictograms.</li>
+      </ul>
+      <p>A few drawings sit close to these rules (masks, a bitten apple) and are listed for review in <a href={notice}>NOTICE.md</a>.</p>
+    </section>
+
+    <section id="licence">
+      <h2>Licence and credit</h2>
+      <p>The drawings are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use them in any project, commercial work included, with the credit “drawings by Ortak Alan”. The engine is MIT. Whether attribution can be enforced on drawings written with AI help depends on the country; the licence states the terms of use either way.</p>
+    </section>
+
+    <section id="corrections">
+      <h2>Report a mistake</h2>
+      <p>If a drawing looks like a logo or a real person, credits the wrong source, is in the wrong shelf, or a guide on this site gets something wrong, <a href={`${SITE.github}/issues/new`}>open an issue on GitHub</a>, or use “Improve this drawing” on any drawing page. We fix it in the library, note the change in the <a href="/changelog/">changelog</a> when it matters, and remove a drawing if it breaks the rules above.</p>
+    </section>
+  </article>
+  <TrustLinks current="/how-we-draw/" />
+</Base>
+
+<style>
+  .hw { max-width: 760px; }
+  .hw section { margin-top: 32px; scroll-margin-top: 20px; }
+  .hw h2 { margin: 0 0 8px; }
+  .hw p { margin: 0 0 12px; }
+  .hw ul, .hw ol { margin: 0 0 12px; padding-left: 1.2rem; display: grid; gap: 6px; }
+  .hw a { color: var(--accent-text); }
+</style>

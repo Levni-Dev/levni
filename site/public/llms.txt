@@ -2,7 +2,7 @@
 
 > Levni is an open-source design engine for AI agents. It draws covers, icons, charts, brand boards and poster series from a short JSON scene, on your own machine: no image model, no API key, $0 per image. Code MIT, drawings CC BY 4.0: a library of 1,600+ hand-inked drawings and an MCP server for Claude, Codex and Cursor. Made by Ortak Alan (https://ortakalan.io), a Turkish publication that draws its own covers with it.
 
-Install for Claude Code: `claude mcp add levni -- npx -y @levni/levni mcp`. npm: `@levni/levni`. MCP Registry: `dev.levni/levni`. Source: https://github.com/Levni-Dev/levni (code MIT, drawings CC BY 4.0). Full docs text in one file: https://levni.dev/llms-full.txt
+Install for Claude Code: `claude mcp add levni -- npx -y @levni/levni mcp`. npm: `@levni/levni`. MCP Registry: `dev.levni/levni`. Source: https://github.com/Levni-Dev/levni (code MIT, drawings CC BY 4.0). Full docs text in one file: https://levni.dev/llms-full.txt. Every guide in full: https://levni.dev/llms-guides.txt. Every drawing, one line each: https://levni.dev/library.txt
 
 ## Start here
 
@@ -45,6 +45,10 @@ Install for Claude Code: `claude mcp add levni -- npx -y @levni/levni mcp`. npm:
 - [Community](https://levni.dev/community/): five ways to add drawings, palettes, brand kits and showcases
 - [Join the crew](https://levni.dev/join/): the Levni letter and the Folio crew Wanted list
 - [Keep it open](https://levni.dev/support/): no Pro tier, nothing locked; four ways to support the commons
+- [About Levni](https://levni.dev/about/): what it is, who makes it (Bora Gökçe, maker of Levni, at Ortak Alan), how it is paid for
+- [How we draw](https://levni.dev/how-we-draw/): where the Folio's drawings come from, how AI is used, the checks, the licence and corrections
+- [About Levni](https://levni.dev/about/): what it is, who makes it (Bora Gökçe, maker of Levni, at Ortak Alan), how it is paid for
+- [How we draw](https://levni.dev/how-we-draw/): where the Folio's drawings come from, how AI is used, the checks, the licence and corrections
 - [Blog](https://levni.dev/blog/): guides and stories, RSS at https://levni.dev/blog/rss.xml
 - [Changelog](https://levni.dev/changelog/)
 

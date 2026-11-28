@@ -486,7 +486,7 @@ const description = `Browse all ${props.length.toLocaleString("en")} drawings in
   }
 
   // --- styles: the same drawing drawn by Levni in the browser as a 3D icon, ASCII, a dot matrix and an echo
-  const propFiles = import.meta.glob('../../../../library/props/*.json', { import: 'default' });
+  import { loadProp } from '../../lib/props-data';
   const fontUrls = import.meta.glob('../../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
   const FONT_FILES: Record<string, string> = { grotesk: 'SpaceGrotesk-Variable.ttf', black: 'ArchivoBlack-Regular.ttf', mono: 'JetBrainsMono-Variable.ttf', pixel: 'DepartureMono-Regular.otf' };
   let engine: Promise<any> | null = null;
@@ -515,8 +515,7 @@ const description = `Browse all ${props.length.toLocaleString("en")} drawings in
     try {
       engine ||= import('../../../../src/browser.mjs');
       const eng = await engine;
-      const load = propFiles[`../../../../library/props/${name}.json`];
-      if (load && !loaded.has(name)) { eng.registerProps([await load()]); loaded.add(name); }
+      if (!loaded.has(name)) { const p = await loadProp(name); if (p) { eng.registerProps([p]); loaded.add(name); } }
       for (const [, pic, d] of pics) {
         if (my !== styleToken) return;
         const scene = { canvas: [240, 240], seed: 4, finish: 'soft', elements: [d.to({ name, variant: v || undefined, x: 120, y: d.id === 'echo' ? 80 : 120, size: d.id === 'echo' ? 120 : 170 })] };
@@ -646,7 +645,7 @@ const description = `Browse all ${props.length.toLocaleString("en")} drawings in
     width: 100%; font: inherit; font-size: 1.05rem; padding: 12px 14px; color: var(--ink);
     background: var(--paper-2); border: 1px solid var(--rule); border-radius: 0;
   }
-  .count { margin: 0; color: var(--ink-soft); font-family: var(--mono); font-size: 0.9rem; }
+  .count { margin: 0; color: var(--mute-indigo); font-family: var(--mono); font-size: 0.9rem; } /* sits on the indigo hero */
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   .shelves { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
@@ -713,7 +712,7 @@ const description = `Browse all ${props.length.toLocaleString("en")} drawings in
   .dock button:hover { border-color: rgba(255, 255, 255, 0.35); }
   .dock button[aria-pressed='true'] { background: var(--lime); color: var(--ink); }
   .dock-ink { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; padding: 0 6px; cursor: pointer; }
-  .dock-ink[data-off] { opacity: 0.4; }
+  .dock-ink[data-off] { color: #a9a3c9; } /* the ink does not apply to this style; still readable (7:1) */
   .dock-ink input { width: 26px; height: 26px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.4); background: none; cursor: pointer; }
   .lib.lensing :global(.tile) { cursor: none; }
   :global(.glass-lens) {

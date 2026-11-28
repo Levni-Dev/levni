@@ -1,7 +1,8 @@
 // Writes dist/llms-full.txt after `astro build`: the summary from public/llms.txt, then every docs page
-// (in sidebar order) and the MCP page, turned from the built HTML into plain Markdown. No dependencies.
+// (in sidebar order) and the MCP page, turned from the built HTML into plain Markdown; and dist/llms-guides.txt,
+// every blog guide in full. No dependencies.
 // Used as an Astro integration in astro.config.mjs; also runs on its own: `node scripts/llms-full.mjs [dist]`.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -76,7 +77,23 @@ export function buildLlmsFull(dist, publicDir) {
   }
   const text = out.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
   writeFileSync(join(dist, 'llms-full.txt'), text);
-  return { pages: routes.length, bytes: Buffer.byteLength(text) };
+
+  // the blog's guides in full, newest first, in their own file so the docs file stays focused
+  const blogDir = join(dist, 'blog');
+  const posts = existsSync(blogDir) ? readdirSync(blogDir).filter((d) => d !== 'category' && existsSync(join(blogDir, d, 'index.html'))) : [];
+  const guides = posts.map((slug) => {
+    const html = readFileSync(join(blogDir, slug, 'index.html'), 'utf8');
+    const title = decode(pick(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g, '')).trim();
+    const desc = decode(pick(html, /<meta name="description" content="([^"]*)"/));
+    const date = pick(html, /<meta property="article:published_time" content="([^"]*)"/) || pick(html, /<time datetime="([^"]*)"/);
+    const body = pick(html, /<article class="prose"[^>]*>([\s\S]*?)<\/article>/);
+    return { slug, title, desc, date, body };
+  }).filter((g) => g.body).sort((a, b) => b.date.localeCompare(a.date));
+  const g = [`# Levni guides`, '', `The full text of the guides on ${SITE}/blog/, newest first, generated at build time. The docs are in ${SITE}/llms-full.txt; every drawing in the library is listed in ${SITE}/library.txt.`];
+  for (const p of guides) g.push('', '---', '', `# ${p.title}`, '', `Source: ${SITE}/blog/${p.slug}/`, '', p.desc, '', htmlToMarkdown(p.body));
+  const gtext = g.join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
+  writeFileSync(join(dist, 'llms-guides.txt'), gtext);
+  return { pages: routes.length, bytes: Buffer.byteLength(text), guides: guides.length, guideBytes: Buffer.byteLength(gtext) };
 }
 
 export default function llmsFull() {
@@ -85,8 +102,8 @@ export default function llmsFull() {
     hooks: {
       'astro:build:done': ({ dir, logger }) => {
         const dist = fileURLToPath(dir);
-        const { pages, bytes } = buildLlmsFull(dist, fileURLToPath(new URL('../public/', import.meta.url)));
-        logger.info(`llms-full.txt: ${pages} pages, ${(bytes / 1024).toFixed(0)} KB`);
+        const { pages, bytes, guides, guideBytes } = buildLlmsFull(dist, fileURLToPath(new URL('../public/', import.meta.url)));
+        logger.info(`llms-full.txt: ${pages} pages, ${(bytes / 1024).toFixed(0)} KB; llms-guides.txt: ${guides} guides, ${(guideBytes / 1024).toFixed(0)} KB`);
       },
     },
   };

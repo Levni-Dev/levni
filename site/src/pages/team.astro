@@ -1,0 +1,70 @@
+---
+// /team/: the people behind Levni, the publisher, and everyone who drew for the Folio (counted from the drawing data).
+import Base from '../layouts/Base.astro';
+import TrustLinks from '../components/TrustLinks.astro';
+import { SITE } from '../site';
+import { PEOPLE, PUBLISHER, personNode } from '../data/people';
+import props from '../data/props.json';
+
+// who drew the Folio: drawings with an author field, grouped; the rest were drawn for Levni before credits were recorded
+const byAuthor = new Map<string, number>();
+for (const p of props as { author?: string }[]) if (p.author) byAuthor.set(p.author, (byAuthor.get(p.author) || 0) + 1);
+const credited = [...byAuthor.values()].reduce((a, b) => a + b, 0);
+const description = `The people behind Levni: ${PEOPLE.map((p) => p.name).join(', ')}, the publisher Ortak Alan, and everyone who has drawn for the Folio.`;
+const jsonld = [
+  { '@type': 'AboutPage', name: 'Who makes Levni', url: `${SITE.url}/team/`, description, about: { '@id': `${SITE.url}/#levni` } },
+  ...PEOPLE.filter((p) => p !== PEOPLE[0]).map(personNode), // the maker is on every page already (Base.astro)
+];
+---
+<Base title="Who makes Levni" description={description} jsonld={jsonld}>
+  <section class="wrap brand-hero no-art">
+    <p class="eyebrow">Team</p>
+    <h1>Who makes Levni.</h1>
+    <p class="lede">A small team at a publication, and a growing crew of people who draw for an open library.</p>
+  </section>
+
+  <section class="wrap tm" aria-labelledby="people-h">
+    <h2 id="people-h">People</h2>
+    <ul class="cards">
+      {PEOPLE.map((p) => (
+        <li class="card">
+          <h3><a href={`/authors/${p.slug}/`}>{p.name}</a></h3>
+          <p class="role">{p.jobTitle}</p>
+          <p>{p.bio}</p>
+          <p class="links">{p.sameAs.map((u) => <a href={u} rel="me noopener">{new URL(u).hostname.replace(/^www\./, '')}</a>)}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap tm" aria-labelledby="pub-h">
+    <h2 id="pub-h">Publisher</h2>
+    <p><a href={PUBLISHER.url}>{PUBLISHER.name}</a> is a Turkish publication on entrepreneurship, law and technology, with data, games and culture sections. It draws its own article covers with Levni and publishes it. Its <a href="https://ortakalan.io/yayin-ilkeleri/">publishing principles</a> and <a href="https://ortakalan.io/ekip/">team</a> are on ortakalan.io.</p>
+  </section>
+
+  <section class="wrap tm" aria-labelledby="folio-h">
+    <h2 id="folio-h">Who drew the Folio</h2>
+    <p>Every drawing keeps its author’s name, on its page and in its JSON file. Of the {SITE.props.toLocaleString('en')} drawings, {credited.toLocaleString('en')} have a recorded author:</p>
+    <ul class="drawn">
+      {[...byAuthor].sort((a, b) => b[1] - a[1]).map(([who, n]) => <li><b>{who}</b> <span>{n} drawings</span></li>)}
+    </ul>
+    <p>The others were drawn for Levni before authors were recorded, redrawn from open icon sets (their pages name the source), or are pixel icons supplied by the project owner. <a href="/how-we-draw/">How drawings are made and checked</a>.</p>
+    <p>Want your name here? <a href="/blog/contribute-drawing-open-library/">Draw one thing for the Folio</a> or <a href="/join/">join the crew</a>.</p>
+  </section>
+  <TrustLinks current="/team/" />
+</Base>
+
+<style>
+  .tm { max-width: 820px; margin-top: 32px; }
+  .tm h2 { margin: 0 0 12px; }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .card { background: var(--paper-2); border: 1.5px solid var(--rule); padding: 20px; }
+  .card h3 { margin: 0; }
+  .card .role { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-soft); margin: 4px 0 10px; }
+  .card p { margin: 0 0 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--mono); font-size: 0.85rem; }
+  .links a, .tm a { color: var(--accent-text); }
+  .drawn { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+  .drawn li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--rule); padding: 6px 0; }
+  .drawn span { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-soft); white-space: nowrap; }
+</style>

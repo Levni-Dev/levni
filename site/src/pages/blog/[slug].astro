@@ -6,6 +6,7 @@ import { getCollection, render } from 'astro:content';
 import { SITE } from '../../site';
 import { CATEGORIES, readMinutes, fmtDate } from '../../blog';
 import { makerForPost, lowerName } from '../../data/make-links';
+import { MAKER, personId, role } from '../../data/people';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -58,6 +59,7 @@ const jsonld = [
     wordCount: (post.body || '').split(/\s+/).filter(Boolean).length,
     timeRequired: `PT${minutes}M`,
     author: { '@type': 'Organization', name: d.author, url: SITE.ortakAlan },
+    editor: { '@id': personId(MAKER) }, // every guide is edited by the maker (see /how-we-draw/)
     publisher: { '@type': 'Organization', '@id': `${SITE.ortakAlan}/#organization`, name: 'Ortak Alan', url: SITE.ortakAlan },
   },
   {
@@ -83,7 +85,7 @@ const jsonld = [
     <div class="byline">
       <img src="/props/pencil-0.webp" alt="" width="44" height="44" />
       <div>
-        <a href={SITE.ortakAlan}>{d.author}</a>
+        <a href={SITE.ortakAlan}>{d.author}</a> · edited by <a href={`/authors/${MAKER.slug}/`}>{MAKER.name}</a>
         <p>{d.updated ? 'Updated' : 'Published'} <time datetime={shown.toISOString()}>{fmtDate(shown)}</time> · {minutes} min read</p>
       </div>
     </div>
@@ -138,6 +140,7 @@ const jsonld = [
         <div>
           <p class="author-name">Written by <a href={SITE.ortakAlan}>{d.author}</a></p>
           <p>Ortak Alan is a Turkish publication that draws its article covers with Levni, and makes Levni. The engine is on <a href={SITE.github}>GitHub</a>.</p>
+          <p>Edited by <a href={`/authors/${MAKER.slug}/`}>{MAKER.name}</a>, {role(MAKER)}. <a href="/how-we-draw/">How we draw and correct</a>.</p>
         </div>
       </section>
 
@@ -228,7 +231,7 @@ const jsonld = [
   .prose :global(p) { margin: 0 0 1.2em; }
   .prose :global(h2) { font-size: 2rem; margin: 1.8em 0 0.6em; scroll-margin-top: 20px; }
   .prose :global(h3) { font-size: 1.35rem; margin: 1.4em 0 0.4em; }
-  .prose :global(img) { width: 100%; border: 1px solid var(--rule); box-shadow: none; margin: 1.2em 0 0.4em; background: var(--paper-2); }
+  .prose :global(img) { width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: none; margin: 1.2em 0 0.4em; background: var(--paper-2); }
   .prose :global(img + em), .prose :global(p > em:only-child) { display: block; font-size: 0.92rem; color: var(--ink-soft); }
   .prose :global(table) { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 0.98rem; }
   .prose :global(th) { text-align: left; background: var(--paper-2); }

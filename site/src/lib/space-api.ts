@@ -1,8 +1,8 @@
 // The engine as Spaces see it: one small object handed to every space's mount(root, api). Spaces never import the
 // engine themselves, so a space stays one plain file and every space draws with the same fonts and Folio.
+import { loadProp } from './props-data';
 import { compose, critique, registerProps, registerFont, fontsFor, propsFor, toBlob, animateBlob, stampPng, shotScene, SHOTS, pickMark, inksFrom } from '../../../src/browser.mjs';
 
-const propFiles = import.meta.glob('../../../library/props/*.json', { import: 'default' });
 const fontUrls = import.meta.glob('../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 const FONT_FILES: Record<string, string> = { grotesk: 'SpaceGrotesk-Variable.ttf', black: 'ArchivoBlack-Regular.ttf', mono: 'JetBrainsMono-Variable.ttf', pixel: 'DepartureMono-Regular.otf' };
 const fonts = new Set<string>(), props = new Set<string>();
@@ -16,9 +16,9 @@ async function ensure(scene: any): Promise<string[]> {
   }));
   const missing: string[] = [];
   await Promise.all(propsFor(scene).filter((n: string) => !props.has(n)).map(async (n: string) => {
-    const load = propFiles[`../../../library/props/${n}.json`];
-    if (!load) { missing.push(n); return; }
-    registerProps(await load() as object); props.add(n);
+    const p = await loadProp(n); // drawings come in shards (src/lib/props-data.ts)
+    if (!p) { missing.push(n); return; }
+    registerProps(p as object); props.add(n);
   }));
   return missing;
 }

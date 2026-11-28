@@ -13,7 +13,7 @@ const faq = [
   { q: 'Does anything leave my browser?', a: 'No. The search and the drawings run on this page; nothing is sent anywhere.' },
 ];
 ---
-<Base title="Design Router: one search for open drawings, fonts, palettes and patterns" description="Search Levni's open drawings, fonts, palettes, pattern generators, motion presets and shots at once. Every result shows its licence and a snippet to paste, drawn in your own colours. Free, in your browser, and as the route_design MCP tool.">
+<Base title="Design Router: search open drawings, fonts and patterns" description="Search open drawings, fonts, palettes, patterns and motion presets at once. Every result shows its licence and a snippet to paste, in your colours. Free.">
   <div class="wrap dr">
     <header class="brand-hero">
       <p class="eyebrow">Design Router</p>
@@ -69,7 +69,7 @@ const faq = [
 <script>
   import { compose, registerProps, registerFont, fontsFor, propsFor, catalog, route, routeScene, inksFrom } from '../../../src/browser.mjs';
 
-  const propFiles = import.meta.glob('../../../library/props/*.json', { import: 'default' });
+  import { loadProp } from '../lib/props-data';
   const fontUrls = import.meta.glob('../../../fonts/*.{ttf,otf}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
   const FONT_FILES: Record<string, string> = { grotesk: 'SpaceGrotesk-Variable.ttf', black: 'ArchivoBlack-Regular.ttf', mono: 'JetBrainsMono-Variable.ttf', pixel: 'DepartureMono-Regular.otf' };
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -83,7 +83,7 @@ const faq = [
       if (u) { registerFont(n, await (await fetch(u)).arrayBuffer()); fonts.add(n); }
     }));
     await Promise.all(propsFor(sc).filter((n: string) => !props.has(n)).map(async (n: string) => {
-      const l = propFiles[`../../../library/props/${n}.json`]; if (l) { registerProps(await l() as object); props.add(n); }
+      const p = await loadProp(n); if (p) { registerProps(p as object); props.add(n); }
     }));
   };
   const colors = () => ($<HTMLInputElement>('dr-use').checked ? ['dr-c1', 'dr-c2', 'dr-c3'].map((id) => $<HTMLInputElement>(id).value) : undefined);

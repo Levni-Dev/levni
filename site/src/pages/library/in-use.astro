@@ -10,7 +10,7 @@ const S = {
 };
 // echo stacks its copies upward, so it does not fit the small frames here; the other five styles do
 const LOOKS = DRAW_STYLES.filter((d) => d.id !== 'echo');
-const description = `Levni drawings on a blog cover, a README, a Notion page, an empty state, a slide and a welcome card. Switch the style and every one redraws: ink, 3D, ASCII, dot matrix or dot lines. All ${SITE.props.toLocaleString('en')} drawings are free under CC BY 4.0.`;
+const description = `Free Levni drawings on a blog cover, a README, a Notion page, an empty state, a slide and a welcome card. Switch the style and all six redraw.`;
 ---
 <Base title="Drawings in use" description={description}>
   <section class="wrap iu-head">
@@ -127,16 +127,16 @@ const description = `Levni drawings on a blog cover, a README, a Notion page, an
   .m img { display: block; height: auto; max-width: 100%; }
   :global(body.iu-dark) .m img { background: #0b0b0c; }
 
-  .m-chrome { display: flex; align-items: center; gap: 5px; padding: 8px 10px; background: #f1f0ec; font: 0.72rem var(--mono); color: #777; }
+  .m-chrome { display: flex; align-items: center; gap: 5px; padding: 8px 10px; background: #f1f0ec; font: 0.72rem var(--mono); color: #5f5d6b; }
   .m-chrome i { width: 8px; height: 8px; border-radius: 50%; background: #d6d3cc; }
   .m-chrome span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .blog-cover { background: #f2603f; display: grid; place-items: center; aspect-ratio: 1200 / 520; }
   .blog-cover img { width: 46%; }
   .blog-body { padding: 16px 18px 6px; }
-  .tag { font: 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: #888 !important; }
+  .tag { font: 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: #5f5d6b !important; }
 
   .gh-top { padding: 10px 14px; border-bottom: 1px solid #e5e5e5; font-size: 0.9rem; }
-  .gh-top span { color: #888; }
+  .gh-top span { color: #5f5d6b; }
   .gh-banner { margin: 14px; background: #1b1340; color: #e9f2d9; display: grid; grid-template-columns: 1fr 38%; align-items: center; gap: 10px; padding: 16px 18px; }
   .gh-banner img { width: 100%; background: #f4f2ec; }
   .gh-k { font: 600 0.75rem var(--mono); color: #d6e521 !important; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 6px !important; }
@@ -148,7 +148,7 @@ const description = `Levni drawings on a blog cover, a README, a Notion page, an
   .nt-icon { margin: -38px 0 0 26px; width: 84px; height: 84px; background: #fff; }
   .nt-icon img { width: 100%; }
   .nt-body { padding: 8px 26px 12px; }
-  .nt-prop span { display: inline-block; width: 70px; color: #999; }
+  .nt-prop span { display: inline-block; width: 70px; color: #666473; }
   .nt-body ul { margin: 6px 0 0; padding-left: 1.1rem; font-size: 0.92rem; color: #4a4a58; }
 
   .m-empty { flex-direction: row; flex-wrap: wrap; }

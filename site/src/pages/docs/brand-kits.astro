@@ -14,8 +14,8 @@ const parts = sections.map((s) => render(s.md, { title: s.title, id: s.id }));
 const toc = parts.flatMap((p) => p.toc);
 ---
 <Docs
-  title="Levni brand kits: one brand spec makes a folder of matching assets"
-  description="Make a brand kit with levni brand, the render_brand_kit MCP tool or the Node API: mark, favicons, palette, social cards, story, README banner, board, posters and a loop in the same inks. Fields, files and limits."
+  title="Levni brand kits: one spec, a folder of matching assets"
+  description="Make a brand kit with levni brand, MCP or the Node API: mark, favicons, palette, social cards, README banner, board, posters and a loop in the same inks."
   toc={toc}
 >
   <p class="eyebrow">Animate and export</p>
