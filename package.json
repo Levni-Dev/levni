@@ -1,6 +1,6 @@
 {
   "name": "@levni/levni",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "mcpName": "dev.levni/levni",
   "description": "Your agent's design studio: illustrations, brand kits, brand boards, branding posters, loops and promos from JSON. Hand-inked, local, no image model. Powered by Ortak Alan.",
   "type": "module",
