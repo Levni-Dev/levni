@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.levni/levni",
-  "description": "Your agent's design studio: illustrations, brand boards and posters from JSON. Local, free.",
+  "description": "Your agent's design studio: covers, brand kits, posters, loops and promos from JSON. Local, free.",
   "repository": {
     "url": "https://github.com/Levni-Dev/levni",
     "source": "github",
