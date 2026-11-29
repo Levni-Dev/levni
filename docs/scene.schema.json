@@ -41,6 +41,10 @@
         "$ref": "#/$defs/element"
       }
     },
+    "look": {
+      "description": "An illustration look: the same scene drawn in another line and fill language (palette, line weight, halftone or slipped fills). See docs/looks.md.",
+      "enum": ["halftone", "one-line", "marker", "cutout", "airy", "stamp", "mono"]
+    },
     "style": {
       "description": "Style pack name, or your own inks: house colour name -> hex.",
       "oneOf": [

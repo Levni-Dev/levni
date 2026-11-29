@@ -18,11 +18,12 @@ import { useIsoExpander } from './shapes.mjs';
 useIsoExpander(expandIso);
 import { flattenPath, inkLine, plateOffsets } from './ink.mjs';
 import { applyStyle } from './styles.mjs';
+import { withLook, applyLook, lookDefs, offPalette } from './looks.mjs';
 import { resolveSlots } from './slots.mjs';
 import { printScreen } from './print.mjs';
 
 export const COLORS = { blue: P.blue, ink: P.ink, coral: P.coral, mustard: P.mustard, green: P.green, paper: P.paper, white: P.white, dark: P.dark, tone: '#7FA6F2', 'tone-coral': '#FFB49A', 'tone-green': '#86C796', 'tone-mustard': '#FFE08A', none: 'none' };
-const c = (name, fallback = P.ink) => (name == null ? fallback : COLORS[name] || (/^#[0-9a-f]{6}$/i.test(name) ? name : fallback));
+const c = (name, fallback = P.ink) => (name == null ? fallback : COLORS[name] || (/^#[0-9a-f]{6}$/i.test(name) || /^url\(#lk-[a-z0-9-]+\)$/.test(name) ? name : fallback)); // url(#lk-…): a look's halftone fill
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const MONO = `font-family="Menlo, 'Courier New', monospace" font-weight="700"`;
 
@@ -38,6 +39,7 @@ const DENSITY = {
 // Canvas and layout: `format` / `canvas` pick the size; with `reflow` the scene (authored for 1200x673) is recomposed
 // for it (formats.mjs). A reflow draws once to measure the object cluster, then again with its final place known.
 export async function compose(spec) {
+  spec = withLook(spec); // a look (looks.mjs) sets the palette, ground and line before anything is drawn
   const canvas = resolveCanvas(spec);
   let lay = planLayout(spec, canvas);
   if (lay) { await composeOnce(lay.spec, canvas, lay); lay = planLayout(spec, canvas, lay.xf); }
@@ -53,7 +55,7 @@ async function composeOnce(spec, canvas, lay) {
   const noise = makeNoise(rng(seed + 3));
   const time = spec.t ?? 0; // 0..1, set by the animation renderer
   const plates = plateOffsets(rng(seed + 77), spec.plateShift ?? (soft ? 0 : 3.2)); // one misregistration per ink colour
-  const out = [];
+  const out = [lookDefs(spec)].filter(Boolean);
   const used = []; // bounding boxes for the critic
   // dark areas (blue/ink panels, dark background): line-only drawings inside them switch to paper so they stay visible
   const darkAreas = ['blue', 'ink', 'dark'].includes(spec.background) ? [[0, 0, lay ? 1e5 : canvas.w, lay ? 1e5 : canvas.h]] : [];
@@ -70,6 +72,7 @@ async function composeOnce(spec, canvas, lay) {
     const hasMotion = e0.motion ? motionList(e0.motion).length > 0 : false;
     const mi = hasMotion ? moving++ : 0;
     let e = hasMotion ? typedElement(e0, time, mi, stagger) : e0;
+    if (spec.look && e && e.type === 'draw') e = applyLook(e, spec.look);
     if (hasMotion && e && e.type === 'draw') { const rv = revealOf(e, time, mi, stagger); if (rv) e = { ...e, _reveal: rv }; }
     if (!e) continue; // typewriter: nothing typed yet
     const t = e.type;
@@ -171,7 +174,9 @@ async function composeOnce(spec, canvas, lay) {
       };
       // x, y is the centre of the 0..100 box. flip mirrors it; overprint adds an offset second-ink silhouette.
       // shadow / extrude / shade add depth while keeping the hand-drawn line (see docs/scene.md).
-      const paths = (fillOver) => (e.paths || []).map((p) => `<path d="${esc(p.d)}" fill="${fillOver ?? (p.fill ? c(p.fill) : 'none')}" stroke="${fillOver ?? (p.stroke === 'none' ? 'none' : c(p.stroke, P.ink))}" stroke-width="${(p.weight ?? 10) / k}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+      const paths = (fillOver) => (e.paths || []).map((p) => (!fillOver && p.slip && p.fill && p.fill !== 'none'
+        ? `<path d="${esc(p.d)}" fill="${c(p.fill)}" transform="translate(${p.slip[0]} ${p.slip[1]})"/><path d="${esc(p.d)}" fill="none" stroke="${p.stroke === 'none' ? 'none' : c(p.stroke, P.ink)}" stroke-width="${(p.weight ?? 10) / k}" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<path d="${esc(p.d)}" fill="${fillOver ?? (p.fill ? c(p.fill) : 'none')}" stroke="${fillOver ?? (p.stroke === 'none' ? 'none' : c(p.stroke, P.ink))}" stroke-width="${(p.weight ?? 10) / k}" stroke-linecap="round" stroke-linejoin="round"/>`)).join('');
       const tf = (dx = 0, dy = 0) => `translate(${e.x - (e.size ?? 200) / 2 + dx} ${e.y - (e.size ?? 200) / 2 + dy}) scale(${k})${e.flip ? ' translate(100 0) scale(-1 1)' : ''}${e.rot ? ` rotate(${e.rot} 50 50)` : ''}`;
       // die-cut sticker: a thick paper offset around the whole silhouette (holes filled), a hairline ink edge and a small shadow
       if (e.diecut) {
@@ -230,7 +235,8 @@ async function composeOnce(spec, canvas, lay) {
           let s = '';
           if (p.fill && p.fill !== 'none' && plateQ(p.fill) > 0) {
             const pl = plateAt(p.fill, plates[p.fill]), q = plateQ(p.fill);
-            s += dim(`<path d="${esc(p.d)}" fill="${c(p.fill)}"${p.rule === 'evenodd' ? ' fill-rule="evenodd"' : ''}${pl ? ` transform="translate(${(pl[0] / k).toFixed(2)} ${(pl[1] / k).toFixed(2)})"` : ''}/>` + shading(p), Math.min(1, q * 2.5));
+            const ox = (pl ? pl[0] / k : 0) + (p.slip?.[0] ?? 0), oy = (pl ? pl[1] / k : 0) + (p.slip?.[1] ?? 0); // plate misregistration, plus a look's slipped second ink
+            s += dim(`<path d="${esc(p.d)}" fill="${c(p.fill)}"${p.rule === 'evenodd' ? ' fill-rule="evenodd"' : ''}${ox || oy ? ` transform="translate(${ox.toFixed(2)} ${oy.toFixed(2)})"` : ''}/>` + shading(p), Math.min(1, q * 2.5));
           }
           if (p.stroke !== 'none' && (p.stroke || !p.fill)) {
             const w = (p.weight ?? 10) / k;
@@ -359,6 +365,7 @@ async function composeOnce(spec, canvas, lay) {
   // spec.style picks a style pack (styles.mjs): the same drawing printed with other inks
   // the critic measures crops against the card when there is one, else the canvas
   used.frame = spec.clip ? [...spec.clip] : [0, 0, canvas.w, canvas.h];
+  if (spec.look) used.lookNotes = offPalette(spec);
   let svg = frame(body, { seed: spec.boil ?? seed, background: c(spec.background, P.paper), finish: soft ? 'soft' : 'crayon', grain: spec.grain, w: canvas.w, h: canvas.h });
   if (crisp) svg = svg.replace(/<\/svg>\s*$/, `${crisp}\n</svg>`);
   // the title layer sits above everything, outside the crayon filter (title.mjs)
