@@ -1,0 +1,15 @@
+{
+  "name": "levni",
+  "description": "Levni, your agent's design studio.",
+  "owner": {
+    "name": "Ortak Alan",
+    "url": "https://ortakalan.io"
+  },
+  "plugins": [
+    {
+      "name": "levni",
+      "source": "./plugin",
+      "description": "Covers, brand kits, posters, loops and promos from JSON, drawn locally with hand-inked drawings."
+    }
+  ]
+}

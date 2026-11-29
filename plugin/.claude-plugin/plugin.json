@@ -1,0 +1,27 @@
+{
+  "name": "levni",
+  "displayName": "Levni",
+  "version": "0.6.0",
+  "description": "Your agent's design studio: covers, brand kits, brand boards, poster series, loops and promos from a short JSON scene. Hand-inked drawings, drawn on your machine: no image model, no API key, $0 per image.",
+  "author": {
+    "name": "Ortak Alan",
+    "url": "https://ortakalan.io"
+  },
+  "homepage": "https://levni.dev",
+  "repository": "https://github.com/Levni-Dev/levni",
+  "documentationUrl": "https://levni.dev/mcp/",
+  "supportUrl": "https://github.com/Levni-Dev/levni/issues",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": [
+    "design",
+    "illustration",
+    "cover-image",
+    "brand-kit",
+    "poster",
+    "animation",
+    "gif",
+    "svg",
+    "mcp"
+  ]
+}
