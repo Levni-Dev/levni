@@ -9,7 +9,8 @@ import { shotScene } from './shots.mjs';
 import { renderReel } from './reel.mjs';
 
 const lum = (hex) => { const n = parseInt(String(hex || '').replace('#', ''), 16); return Number.isFinite(n) ? (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255 : 0.5; };
-const hostOf = (url) => { try { return new URL(url).host.replace(/^www\./, ''); } catch { return ''; } };
+// a brand file often gives a bare host ("kumru.coffee"), the way brand boards do; read it as https
+const hostOf = (url) => { if (!url) return ''; try { return new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(url) ? url : `https://${url}`).host.replace(/^www\./, ''); } catch { return ''; } };
 const DANGLING = new Set(['a', 'an', 'the', 'at', 'and', 'of', 'to', 'in', 'on', 'for', 'with', 'by', 'or', 've', 'ile', 'bir', 'için']);
 // a line cut at a word, never ending on "at the" or "and"
 const shortLine = (s, n) => {
