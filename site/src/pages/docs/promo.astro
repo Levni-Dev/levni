@@ -1,0 +1,23 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { readDoc, render, resetIds } from '../../components/docs/md';
+
+resetIds();
+const { intro, sections } = readDoc('promo.md');
+const fig = '';
+const head = render(intro.replace(/^!\[[^\]]*\]\([^)]*\)\n+/m, 'FIGUREHERE\n\n'));
+head.html = head.html.replace('<p>FIGUREHERE</p>', fig);
+const parts = sections.map((s) => render(s.md, { title: s.title, id: s.id }));
+const toc = parts.flatMap((p) => p.toc);
+---
+<Docs
+  title="Levni promo: a moving promo from a website"
+  description="levni promo turns a website or a brand into a ten-second moving promo in its own colours: the mark, the line, the inks and where to go, as GIF, WebP or MP4."
+  toc={toc}
+>
+  <p class="eyebrow">Animate and export</p>
+  <h1>Promo</h1>
+  <p class="callout"><strong>New in Levni 0.6.0</strong> <code>levni promo</code> needs 0.6.0 or newer.</p>
+  <Fragment set:html={head.html} />
+  {parts.map((p) => <Fragment set:html={p.html} />)}
+</Docs>

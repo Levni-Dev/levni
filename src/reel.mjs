@@ -74,9 +74,10 @@ export async function reelFrames(reel, { onClip } = {}) {
     const frames = [];
     let last = null, lastSvg = '';
     for (let i = 0; i < n; i++) {
-      const { svg } = await compose({ ...scene, t: i / n });
+      const { svg, canvas } = await compose({ ...scene, t: i / n });
       if (svg !== lastSvg) {
-        let png = await rasterize(svg);
+        // with a width, draw at that size straight away (a 1080 px frame drawn then shrunk to 360 costs nine times more)
+        let png = await rasterize(svg, reel.width ? { density: Math.max(8, Math.min(72, (72 * reel.width) / canvas.w)) } : {});
         if (reel.width) png = await sharp(png).resize(Math.round(reel.width)).png().toBuffer();
         const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
         if (!W) { W = info.width; H = info.height; }

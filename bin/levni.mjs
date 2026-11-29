@@ -9,6 +9,7 @@
 //   levni reel <reel.json> <out.mp4>
 //   levni route <words> [--colors '#E8522F,#1E1466'] [--kind font] [--sheet out.png]   (Design Router)
 //   levni add @owner/repo[@ref] | ./pack   ·   levni packs [--verify]   ·   levni remove @owner/repo   (Folio registry)
+//   levni promo <https://site | brand.json> <out.gif|out.mp4> [--format story] [--look marker]   (a moving promo)
 //   levni zine <zine.json> <out-dir>   (pages, zine.pdf, fold.pdf)
 //   levni desk [dir] [--port 4747]   (local panel for a folder of scenes)
 //   levni open | remix <image.png> …
@@ -27,7 +28,7 @@ import { render, compose, loadProps, findProp, addPropDir, LIBRARY_DIR, validate
 const [cmd, ...rest] = process.argv.slice(2);
 const flag = (name) => rest.includes(`--${name}`);
 const opt = (name) => { const i = rest.indexOf(`--${name}`); return i >= 0 ? rest[i + 1] : undefined; };
-const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--recolor', '--look', '--start', '--port', '--colors', '--kind', '--limit', '--dir', '--sheet', '--brief', '--model', '--format', '--frames', '--fps', '--boil', '--width', '--strip', '--colours', '--frames-dir', '--sprite', '--columns', '--crf', '--loops', '--tile', '--posters', '--only', '--scale', '--plates', '--halftone', '--shift', '--paper', '--title', '--subtitle', '--kicker', '--mark', '--inks', '--items', '--values', '--cta', '--seed', '--by', '--from', '--repo', '--repo-json', '--theme'].includes(rest[i - 1])));
+const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--recolor', '--cta', '--look', '--start', '--port', '--colors', '--kind', '--limit', '--dir', '--sheet', '--brief', '--model', '--format', '--frames', '--fps', '--boil', '--width', '--strip', '--colours', '--frames-dir', '--sprite', '--columns', '--crf', '--loops', '--tile', '--posters', '--only', '--scale', '--plates', '--halftone', '--shift', '--paper', '--title', '--subtitle', '--kicker', '--mark', '--inks', '--items', '--values', '--cta', '--seed', '--by', '--from', '--repo', '--repo-json', '--theme'].includes(rest[i - 1])));
 
 const USAGE = `levni: hand-inked illustrations from JSON scenes
 
@@ -53,6 +54,7 @@ const USAGE = `levni: hand-inked illustrations from JSON scenes
   levni route <words> [--colors #hex,#hex] [--kind font] [--sheet out.png] [--json]   search drawings, icons, fonts, palettes, patterns, motion and shots
   levni add @owner/repo[@tag] | ./pack-folder   install a drawing pack (Folio registry), pinned in levni.lock.json
   levni packs [--verify]   ·   levni remove @owner/repo
+  levni promo <https://site | brand.json | "Name"> <out.gif|out.webp|out.mp4> [--format square|story|youtube] [--look …]   a moving promo from a site or a brand
   levni zine <zine.json> <out-dir>   a zine: page images, zine.pdf and an 8-page fold-up on one A4 sheet
   levni desk [dir] [--port 4747] [--no-open]   a local panel: every scene in the folder, drawn and watched
       Shots or scenes one after another with transitions (cut, fade, wipe, slide, push, iris): { format, fps,
@@ -174,6 +176,14 @@ async function main() {
       await sharp({ create: { width: cols * 328, height: Math.ceil(tiles.length / cols) * 208, channels: 3, background: '#DCD8CC' } }).composite(tiles.map((input, i) => ({ input, left: (i % cols) * 328, top: Math.floor(i / cols) * 208 }))).png().toFile(opt('sheet'));
       console.log(opt('sheet'));
     }
+  } else if (cmd === 'promo') {
+    const [src, out] = positional;
+    if (!src || !/\.(gif|webp|mp4)$/i.test(out || '')) throw new Error('usage: levni promo <https://site | brand.json | "Name"> <out.gif|out.webp|out.mp4> [--format square|story|youtube] [--look marker] [--width 540]');
+    const { renderPromo } = await import('../src/promo.mjs');
+    const r = await renderPromo(src, out, { format: opt('format') || 'square', look: opt('look'), cta: opt('cta'), width: opt('width') ? Number(opt('width')) : /\.gif$/i.test(out) ? 540 : undefined, onClip: (k, n) => process.stdout.write(`\rclip ${k}/${n}`) });
+    console.log(`\r${out}  ${r.seconds}s, ${r.frames} frames, ${r.width} x ${r.height}, ${Math.round(r.bytes / 1024)} KB`);
+    console.log(`brand: ${r.brand.name}${r.brand.tagline ? ` · "${r.brand.tagline}"` : ''} · mark ${r.brand.mark} · inks ${r.brand.inks.join(' ')}`);
+    if (r.brand.source?.notes?.length) console.log(r.brand.source.notes.map((n) => `- ${n}`).join('\n'));
   } else if (cmd === 'zine') {
     const [file, out] = positional;
     if (!file || !out) throw new Error('usage: levni zine <zine.json> <out-dir>');
