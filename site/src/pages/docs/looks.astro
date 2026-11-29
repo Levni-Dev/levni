@@ -1,0 +1,23 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { readDoc, render, resetIds } from '../../components/docs/md';
+
+resetIds();
+const { intro, sections } = readDoc('looks.md');
+const fig = '';
+const head = render(intro.replace(/^!\[[^\]]*\]\([^)]*\)\n+/m, 'FIGUREHERE\n\n'));
+head.html = head.html.replace('<p>FIGUREHERE</p>', fig);
+const parts = sections.map((s) => render(s.md, { title: s.title, id: s.id }));
+const toc = parts.flatMap((p) => p.toc);
+---
+<Docs
+  title="Levni looks: one scene in seven illustration styles"
+  description="The look field redraws a Levni scene in another illustration style: halftone, one line, marker, cut-out, airy, stamp or mono ramp. What each changes, and the critic check."
+  toc={toc}
+>
+  <p class="eyebrow">Animate and export</p>
+  <h1>Looks</h1>
+  <p class="callout"><strong>New in Levni 0.6.0</strong> <code>"look"</code> needs 0.6.0 or newer.</p>
+  <Fragment set:html={head.html} />
+  {parts.map((p) => <Fragment set:html={p.html} />)}
+</Docs>

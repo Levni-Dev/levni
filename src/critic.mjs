@@ -41,6 +41,8 @@ export function critique(used, canvas = { w: W0, h: H0 }) {
     const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
     if (ox > 0 && oy > 0 && (ox * oy) / Math.min(area(a), area(b)) > 0.35) notes.push(`two icons overlap heavily near (${Math.round(a.x)},${Math.round(a.y)})`);
   }
+  // a look reprints colour names; a raw hex escapes it (looks.mjs, offPalette)
+  for (const n of used.lookNotes || []) notes.push(n);
   // group repeats (trees in a loop) and cap, so the director reads a short list
   const counts = new Map();
   for (const n of notes) { const key = n.replace(/\(\-?\d+,\-?\d+\)/g, '(…)'); counts.set(key, (counts.get(key) || 0) + 1); }

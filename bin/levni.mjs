@@ -27,11 +27,11 @@ import { render, compose, loadProps, findProp, addPropDir, LIBRARY_DIR, validate
 const [cmd, ...rest] = process.argv.slice(2);
 const flag = (name) => rest.includes(`--${name}`);
 const opt = (name) => { const i = rest.indexOf(`--${name}`); return i >= 0 ? rest[i + 1] : undefined; };
-const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--recolor', '--start', '--port', '--colors', '--kind', '--limit', '--dir', '--sheet', '--brief', '--model', '--format', '--frames', '--fps', '--boil', '--width', '--strip', '--colours', '--frames-dir', '--sprite', '--columns', '--crf', '--loops', '--tile', '--posters', '--only', '--scale', '--plates', '--halftone', '--shift', '--paper', '--title', '--subtitle', '--kicker', '--mark', '--inks', '--items', '--values', '--cta', '--seed', '--by', '--from', '--repo', '--repo-json', '--theme'].includes(rest[i - 1])));
+const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--recolor', '--look', '--start', '--port', '--colors', '--kind', '--limit', '--dir', '--sheet', '--brief', '--model', '--format', '--frames', '--fps', '--boil', '--width', '--strip', '--colours', '--frames-dir', '--sprite', '--columns', '--crf', '--loops', '--tile', '--posters', '--only', '--scale', '--plates', '--halftone', '--shift', '--paper', '--title', '--subtitle', '--kicker', '--mark', '--inks', '--items', '--values', '--cta', '--seed', '--by', '--from', '--repo', '--repo-json', '--theme'].includes(rest[i - 1])));
 
 const USAGE = `levni: hand-inked illustrations from JSON scenes
 
-  levni render <scene.json> <out.png|out.webp|out.svg> [--preview] [--format cover|og|square|story|youtube|hd|readme]
+  levni render <scene.json> <out.png|out.webp|out.svg> [--preview] [--format cover|og|square|story|youtube|hd|readme] [--look halftone|one-line|marker|cutout|airy|stamp|mono]
                 [--transparent] [--tile 512]
       Draw a scene. Prints the layout critic's notes. --preview also writes <out>.prev.jpg (560 px).
       --transparent: a clear ground (soft finish). --tile N: a seamless N px square texture (PNG).
@@ -108,6 +108,7 @@ async function main() {
     if (!file || !out) throw new Error('usage: levni render <scene.json> <out.png|out.webp|out.svg>');
     let scene = JSON.parse(readFileSync(file, 'utf8'));
     if (opt('format')) Object.assign(scene, { format: opt('format'), reflow: true });
+    if (opt('look')) scene.look = opt('look');
     if (opt('tile')) {
       const { tileable } = await import('../src/sequence.mjs');
       writeFileSync(out, await tileable(scene, { size: Number(opt('tile')) || 512 }));
@@ -123,6 +124,7 @@ async function main() {
     if (!file || !/\.(gif|webp|mp4)$/i.test(out || '')) throw new Error('usage: levni animate <scene.json> <out.gif|out.webp|out.mp4> [--frames 24] [--fps 12] [--boil 3] [--width 800]');
     const scene = JSON.parse(readFileSync(file, 'utf8'));
     if (opt('format')) Object.assign(scene, { format: opt('format'), reflow: true });
+    if (opt('look')) scene.look = opt('look');
     const { animate, frameStrip } = await import('../src/animate.mjs');
     const o = { frames: opt('frames'), fps: opt('fps'), boil: opt('boil'), width: opt('width') && Number(opt('width')), colours: opt('colours'), start: opt('start') && Number(opt('start')) };
     if (opt('frames-dir')) { const { writeFrames } = await import('../src/sequence.mjs'); const m = await writeFrames(scene, resolve(opt('frames-dir')), o); console.log(`${opt('frames-dir')}  ${m.files.length} frames + frames.json`); }
