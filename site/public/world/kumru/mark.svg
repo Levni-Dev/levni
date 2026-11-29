@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="7746" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05"/>
+</filter></defs>
+<rect width="1024" height="1024" fill="none"/>
+<g transform="translate(-45.40740740740739 48.106362773029446) scale(10.617283950617285)"><path d="M12 68 L30 60 Q40 54 56 54 Q70 52 74 44 Q76 38 82 40 Q86 42 86 46 L93 48 L85 50 Q82 58 70 64 Q50 72 30 68 L12 70 Z" fill="#F9F8F5" stroke="#111416" stroke-width="0.6593023255813953" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 56 Q36 32 16 18 Q40 14 56 36 Q62 46 62 56 Z" fill="#F1EEE6" stroke="#111416" stroke-width="0.6593023255813953" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 50 Q38 36 28 26" fill="none" stroke="#111416" stroke-width="0.2825581395348837" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 50 Q48 38 40 28" fill="none" stroke="#111416" stroke-width="0.2825581395348837" stroke-linecap="round" stroke-linejoin="round"/></g>
+<!--levni:grain--><rect width="1024" height="1024" filter="url(#grain)" opacity="0"/><!--/levni:grain-->
+</svg>

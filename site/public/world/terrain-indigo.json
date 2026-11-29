@@ -1,0 +1,5 @@
+{ "seed": 4, "canvas": [2400, 640], "background": "dark",
+  "style": { "dark": "#4B2FD6", "tone": "#8F7BF0", "mustard": "#D6E521", "coral": "#F0573A" },
+  "elements": [
+    { "type": "terrain", "x": 0, "y": 0, "w": 2400, "h": 640, "horizon": 0.18, "rows": 26, "cols": 96, "height": 0.3, "freq": 1.4, "color": "tone", "ground": "dark", "flow": 7, "flowColor": "mustard", "glow": "coral", "glowHeight": 0.22, "seed": 7 }
+  ] }
