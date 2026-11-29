@@ -1,15 +1,15 @@
 {
   "name": "levni",
-  "description": "Levni, your agent's design studio.",
+  "description": "Levni, your agent's design studio: the MCP server and nine design skills in one Claude Code plugin.",
   "owner": {
     "name": "Ortak Alan",
     "url": "https://ortakalan.io"
   },
   "plugins": [
     {
-      "name": "levni",
-      "source": "./plugin",
-      "description": "Covers, brand kits, posters, loops and promos from JSON, drawn locally with hand-inked drawings."
+      "name": "levni-skills",
+      "source": { "source": "github", "repo": "Levni-Dev/levni-skills" },
+      "description": "The Levni MCP server plus routing, brand kits, print, review, storyboards, looks, art direction, motion and ready-made shots."
     }
   ]
 }

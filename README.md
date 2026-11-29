@@ -53,7 +53,7 @@ No image model, no API key, $0 per image; code MIT, drawings CC BY 4.0. About 0.
 | a ready-made motion shot with your words | `npx @levni/levni shot logo-sting sting.gif --title "Lale" --mark tulip` |
 | riso plates for a real print run | `npx @levni/levni print scene.json print/` |
 | a storyboard from a shot list | `npx @levni/levni storyboard shots.json board.png` |
-| all of it from your assistant | `claude mcp add levni -- npx -y @levni/levni mcp` |
+| all of it from your assistant | `claude plugin install levni-skills@levni-skills` ([setup](#quick-start)) |
 | a design by hand, no install | [levni.dev/editor](https://levni.dev/editor/) |
 
 ## Why Levni exists
@@ -70,7 +70,14 @@ We use AI every day. We just do not rent our taste from it. Read the [manifesto]
 
 **Free in your agent.** Levni draws on your machine, so the $20 Claude or ChatGPT plan you already have is enough: no image credits, no second bill. If Levni is useful to you, a [star on GitHub](https://github.com/Levni-Dev/levni) helps others find it. Levni has no Pro tier and nothing is locked; [four ways to keep it open](https://levni.dev/support/).
 
-**With an AI assistant (MCP).** Claude Code:
+**With an AI assistant.** Claude Code, as a plugin (the MCP server plus nine design skills: art direction, motion, shots, routing, brand kits, print, review, storyboards, looks):
+
+```bash
+claude plugin marketplace add Levni-Dev/levni-skills
+claude plugin install levni-skills@levni-skills
+```
+
+Or only the MCP server:
 
 ```bash
 claude mcp add levni -- npx -y @levni/levni mcp
