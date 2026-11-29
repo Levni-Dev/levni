@@ -13,10 +13,10 @@ export type Release = {
 export const RELEASES: Release[] = [
   {
     version: '0.6.0',
-    date: '2026-11-28',
-    title: 'Dot lines, a glass lens, and a page for every drawing',
-    note: 'In the repository now; it reaches npm with 0.6.0.',
-    summary: 'Any drawing or iso scene redrawn as a dot matrix, a liquid-glass search bar that bends the picture under it, and the library opened up: 1,628 drawing pages, shelves, styles for the whole grid and a page of drawings in use.',
+    date: '2026-11-29',
+    title: 'Desk, Zine, Design Router, drawing packs, looks and promo',
+    note: 'In the repository now; it reaches npm and the MCP Registry with 0.6.0, together with everything in 0.5.0.',
+    summary: 'A local panel for a folder of scenes, a magazine with a fold-up sheet, one search that routes a design job, drawing packs from GitHub, seven illustration looks, and a moving promo from a website. Plus dot lines, a glass lens and a page for every drawing.',
     items: [
       { text: 'A gallery for the nine Levni skills, each with a picture it drew and a prompt to start with, plus install lines for Claude Code, the skills CLI and Codex. Every skill now carries a Codex agents/openai.yaml, so it shows in Codex with its name, the Levni mark and a starter prompt.', links: [{ text: 'Skills', href: '/skills/' }] },
       { text: 'levni promo: a website or a brand becomes a ten-second moving promo in its own colours, in one command: the mark and the name, the line, the inks and where to go. Also as the render_promo MCP tool. Reels now draw small sizes about ten times faster.', links: [{ text: 'Promo guide', href: '/docs/promo/' }] },
@@ -41,7 +41,7 @@ export const RELEASES: Release[] = [
     version: '0.5.0',
     date: '2026-11-28',
     title: 'Motion: loops, moving README banners, storyboards and brand kits',
-    note: 'In the repository now; it reaches npm and the MCP Registry with 0.5.0.',
+    note: 'Never published on its own: it reaches npm and the MCP Registry inside 0.6.0.',
     summary: 'Any scene becomes a looping GIF, animated WebP or MP4, drawn on your machine. Plus a whole brand kit from one brand, and a storyboard from a shot list.',
     items: [
       { text: 'levni animate: a scene’s time runs from 0 to 1 and the picture moves. Clouds drift, flags wave, mesh gradients breathe, ASCII globes and soft 3D turn. Output is a looping GIF, an animated WebP or an MP4 (with ffmpeg). Same seed, same frames.', links: [{ text: 'Animation guide', href: 'https://github.com/Levni-Dev/levni/blob/main/docs/animate.md' }] },
