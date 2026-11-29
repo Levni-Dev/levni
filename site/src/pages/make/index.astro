@@ -1,5 +1,6 @@
 ---
 // The hub of the free makers: one card per /make/ page, plus the README banner maker.
+import HeroArt from '../../components/HeroArt.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../site';
 import { MAKE } from '../../data/make';
@@ -15,6 +16,7 @@ const jsonld = [
     <p class="eyebrow">Free makers</p>
     <h1>Make it in your browser. Free, no sign-up.</h1>
     <p class="lede">Each maker opens a finished example in the Levni editor. Change the words, the drawing and the colours, then download PNG or SVG. When you want more, ask your agent: Levni runs free in Claude and Codex.</p>
+      <HeroArt items={[{"src": "/g/boards/01-feneri.webp", "w": 1200, "h": 800}, {"src": "/g/posters/01-kumru-split-s.webp", "w": 360, "h": 480}, {"src": "/g/stickers/01-seal-sheet-s.webp", "w": 640, "h": 359}]} />
     </header>
     <a class="mh-feature" href={banner.href}><img src={banner.img} width="1280" height="640" alt="" loading="eager" /><span><b>{banner.title}</b><span>{banner.text}</span><em>Make a banner →</em></span></a>
     <ul class="mh-grid">

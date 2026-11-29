@@ -1,0 +1,37 @@
+---
+// The motion pages as one place: presets, ready-made shots, a promo from a website, a moving README banner.
+// Each door shows a real loop; the page you are on is marked.
+const doors = [
+  { href: '/motion/', title: 'Presets', line: 'Every motion preset, with its JSON', still: '/motion/float.webp', loop: '/motion/float-loop.webp', w: 480, h: 300 },
+  { href: '/shots/', title: 'Shots', line: 'Ready-made loops with your words', still: '/shots/logo-sting.webp', loop: '/shots/logo-sting-loop.webp', w: 480, h: 269 },
+  { href: '/docs/promo/', title: 'Promo', line: 'A website becomes a ten-second promo', still: '/world/kumru/promo-poster.webp', w: 540, h: 540 },
+  { href: '/banner/', title: 'README banner', line: 'A moving banner from a GitHub link', still: '/features/motion-banner-still.webp', loop: '/features/motion-banner.webp', w: 1280, h: 640 },
+];
+const here = Astro.url.pathname;
+---
+<nav class="mnav" aria-label="Motion">
+  {doors.map((d) => (
+    <a href={d.href} aria-current={here === d.href ? 'page' : undefined}>
+      <span class="mi">
+        {d.loop ? <picture><source media="(prefers-reduced-motion: no-preference)" srcset={d.loop} /><img src={d.still} width={d.w} height={d.h} alt="" loading="lazy" decoding="async" /></picture> : <img src={d.still} width={d.w} height={d.h} alt="" loading="lazy" decoding="async" />}
+      </span>
+      <span class="mt"><b>{d.title}</b><small>{d.line}</small></span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .mnav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 clamp(28px, 4vw, 44px); }
+  .mnav a { display: flex; gap: 12px; align-items: center; padding: 8px; background: #fff; border: 1.5px solid #dcd8ef; color: var(--indigo); text-decoration: none; }
+  .mnav a:hover, .mnav a:focus-visible { border-color: var(--indigo); }
+  .mnav a[aria-current='page'] { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+  .mnav a[aria-current='page'] small { color: var(--mute-indigo); }
+  .mi { flex: none; width: 76px; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper); }
+  .mi img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  picture { display: contents; }
+  .mt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mt b { font-size: 0.95rem; }
+  .mt small { font: 0.7rem/1.35 var(--mono); color: var(--ink-soft); }
+  @media (max-width: 960px) { .mnav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .mi { width: 56px; } .mt small { display: none; } }
+</style>

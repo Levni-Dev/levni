@@ -1,5 +1,6 @@
 ---
 // Levni Spaces: small tools made with the engine, one folder each in site/src/spaces/, added by pull request.
+import HeroArt from '../../components/HeroArt.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../site';
 
@@ -13,6 +14,7 @@ const gh = SITE.github;
       <p class="eyebrow">Levni Spaces</p>
       <h1>Small tools, made with Levni, by anyone.</h1>
       <p class="lede">A space is one small tool that draws with the engine in your browser. Each is a single file anyone can read, and adding one is a pull request. Free, no account, nothing leaves the page.</p>
+      <HeroArt items={[{"src": "/spaces/word-poster.webp", "w": 640, "h": 400}, {"src": "/spaces/name-sticker.webp", "w": 640, "h": 400}, {"src": "/spaces/drawing-of-the-day.webp", "w": 640, "h": 400}]} />
     </header>
 
     <ul class="sx-grid">

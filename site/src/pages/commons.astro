@@ -1,6 +1,7 @@
 ---
 // Folio commons: the open library in numbers, where its drawings came from, open calls for what is missing, and the
 // community's own requests (read live from the repo's "prop request" issues). Data: scripts/render-commons.mjs.
+import HeroArt from '../components/HeroArt.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 import data from '../data/commons.json';
@@ -28,6 +29,7 @@ const faq = [
       <p class="eyebrow">Folio commons</p>
       <h1>An open library, drawn in public.</h1>
       <p class="lede">Every drawing Levni uses lives in one open folder, free to use with credit. Here is what is in it, where it came from, and the {data.wanted} everyday objects nobody has drawn yet. Pick one, draw it, and your name stays on it.</p>
+      <HeroArt items={[{"src": "/props/lighthouse-0.webp", "w": 240, "h": 240}, {"src": "/props/tulip-0.webp", "w": 240, "h": 240}, {"src": "/props/bicycle-0.webp", "w": 240, "h": 240}]} />
     </header>
 
     <ul class="fc-stats" aria-label="The library in numbers">

@@ -1,5 +1,6 @@
 ---
 // Levni skills: the art-direction and workflow skills in Levni-Dev/levni-skills, one real output each.
+import HeroArt from '../components/HeroArt.astro';
 import Base from '../layouts/Base.astro';
 import { SKILLS } from '../data/skills';
 
@@ -16,6 +17,7 @@ const installs = [
       <p class="eyebrow">Skills</p>
       <h1>Nine skills for agents that draw.</h1>
       <p class="lede">Most design skills teach web pages. These teach drawn assets: when to draw, what to draw, and how to check the picture before a person looks. Every picture below was drawn by the skill’s own steps. MIT, for Claude Code, Codex, Cursor and any agent that reads a SKILL.md.</p>
+      <HeroArt items={[{"src": "/skills/levni-brand.webp", "w": 800, "h": 500}, {"src": "/skills/levni-looks.webp", "w": 800, "h": 500}, {"src": "/skills/levni-shots.webp", "w": 800, "h": 500}]} />
     </header>
 
     <section class="sk-install" aria-labelledby="sk-i">

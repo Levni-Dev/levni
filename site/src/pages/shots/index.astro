@@ -1,6 +1,8 @@
 ---
 // Levni Shots: ready-made motion shots. Each card plays the shot with its own sample words and gives the one-line
 // command that makes it with yours. Loops and data come from scripts/render-shots.mjs (src/data/shots.json).
+import HeroArt from '../../components/HeroArt.astro';
+import MotionNav from '../../components/MotionNav.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../site';
 import entries from '../../data/shots.json';
@@ -34,7 +36,9 @@ const jsonld = [
       <p class="eyebrow">Levni Shots</p>
       <h1>Ready-made motion, your words.</h1>
       <p class="lede">{list.length} shots. Pick one, give it your title, a drawing from the Folio and your colours, and Levni draws the loop for a cover, a square post, a story or a video. One line, on your machine, no image model.</p>
+      <HeroArt items={[{"src": "/shots/logo-sting.webp", "w": 480, "h": 269, "loop": "/shots/logo-sting-loop.webp"}, {"src": "/shots/cta-pop.webp", "w": 480, "h": 269, "loop": "/shots/cta-pop-loop.webp"}, {"src": "/shots/big-number.webp", "w": 480, "h": 269, "loop": "/shots/big-number-loop.webp"}]} />
     </header>
+    <MotionNav />
 
     <nav class="mc-jump" aria-label="Groups">
       {GROUPS.map(([g, name]) => <a href={`#${g}`}>{name} <span>{list.filter((e) => e.group === g).length}</span></a>)}

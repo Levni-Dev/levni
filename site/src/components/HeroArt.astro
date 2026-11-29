@@ -1,0 +1,34 @@
+---
+// Real pictures in the right side of a page hero, in place of the shared decorative mark (Base.astro hides that
+// mark when a hero holds a .hero-art). One to three renders, stacked like prints on a desk; a loop plays unless
+// reduced motion is on. Use only images that already exist in public/.
+type Item = { src: string; w: number; h: number; alt?: string; loop?: string };
+const { items } = Astro.props as { items: Item[] };
+const list = items.slice(0, 3);
+---
+<div class={`hero-art n${list.length}`} aria-hidden="true">
+  {list.map((it) => (
+    <figure class={it.h > it.w ? 'tall' : undefined} style={`aspect-ratio:${it.w} / ${it.h}`}>
+      {it.loop ? (
+        <picture><source media="(prefers-reduced-motion: no-preference)" srcset={it.loop} /><img src={it.src} width={it.w} height={it.h} alt="" decoding="async" /></picture>
+      ) : <img src={it.src} width={it.w} height={it.h} alt="" decoding="async" />}
+    </figure>
+  ))}
+</div>
+
+<style>
+  .hero-art { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: clamp(220px, 27vw, 380px); height: clamp(200px, 22vw, 320px); pointer-events: none; }
+  figure { position: absolute; margin: 0; background: #fff; padding: 6px; box-shadow: 0 18px 40px rgba(20, 12, 70, 0.35); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  picture { display: contents; }
+  .n1 figure { inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: 100%; }
+  .n2 figure:nth-child(1) { left: 0; top: 0; width: 72%; }
+  .n2 figure:nth-child(2) { right: 0; bottom: 0; width: 60%; }
+  .n3 figure:nth-child(1) { left: 0; top: 0; width: 64%; }
+  .n3 figure:nth-child(2) { right: 0; top: 18%; width: 52%; }
+  .n3 figure:nth-child(3) { left: 14%; bottom: 0; width: 50%; }
+  /* portrait pages: sized by height so they stay inside the hero */
+  .hero-art figure.tall { width: auto !important; height: 88%; }
+  .n1 figure.tall { height: 100%; }
+  @media (max-width: 860px) { .hero-art { display: none; } }
+</style>
