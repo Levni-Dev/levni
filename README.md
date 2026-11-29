@@ -207,6 +207,7 @@ Full element reference: [`docs/scene.md`](docs/scene.md) · JSON Schema: [`docs/
 | `render_animation` | draw a scene as a loop and write a .gif or .webp: critic notes and a strip of four frames ([docs](docs/animate.md)) |
 | `render_brand_kit` | a whole brand kit into a folder; reads a website only when you pass `url` ([docs](docs/brandkit.md)) |
 | `render_reel` | shots or scenes joined with transitions into one video ([docs](docs/reel.md)) |
+| `render_promo` | a moving promo from a website or a brand ([docs](docs/promo.md)) |
 | `route_design` | Design Router: one search over drawings, icons, fonts, palettes, patterns, motion and shots, with licences and snippets ([docs](docs/router.md)) |
 | `render_shot` | a ready-made motion shot with your words, drawing and inks; lists the shots when called with no name ([docs](docs/shots.md)) |
 | `render_print` | a scene as riso plates for a real print run, with a proof and a sheet ([docs](docs/print.md)) |
@@ -241,6 +242,7 @@ The assistant shows you the preview and applies after you say yes. Drafts only: 
 | `levni animate <scene.json> <out.gif\|out.webp\|out.mp4>` | draw a scene as a loop: clouds drift, flags wave, gradients breathe, 3D spins, and any element with `motion` moves (`--frames`, `--fps`, `--boil`, `--width`, `--strip`, `--frames-dir`, `--sprite`) ([docs](docs/animate.md), [export](docs/export.md)) |
 | `levni brand <brand.json\|url> <out-dir>` | a whole brand kit in one folder (`--posters 8`, `--only a,b`) ([docs](docs/brandkit.md)) |
 | `levni reel <reel.json> <out.mp4>` | shots or scenes joined with transitions ([docs](docs/reel.md)) |
+| `levni promo https://site promo.gif` | a ten-second moving promo from a website or a brand, in its own colours ([docs](docs/promo.md)) |
 | `levni render scene.json out.png --look halftone` | Looks: the same scene in another illustration style: halftone, one-line, marker, cutout, airy, stamp, mono ([docs](docs/looks.md)) |
 | `levni add @owner/repo` · `levni packs --verify` | Folio registry: install a drawing pack from GitHub, pinned and hashed ([docs](docs/registry.md)) |
 | `levni route <words> [--colors #hex,#hex]` | Design Router: drawings, icons, fonts, palettes, patterns, motion and shots in one search, with licences ([docs](docs/router.md)) |

@@ -188,6 +188,22 @@ export const TOOLS = [
     },
   },
   {
+    name: 'render_promo',
+    description: 'A short moving promo (about 10 s) from a website or a brand: the mark and name, the line typed out, the brand inks, and where to go, as one GIF, WebP or MP4 in the brand\'s colours. Give `url` (fetched once, that page only) or `brand` ({ name, tagline?, inks?, mark?, url? }). Drawn locally, no image model.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        url: { type: 'string', description: 'A website the user named: its name, line and colours are read from that one page.' },
+        brand: { type: 'object', description: '{ name, tagline?, inks?: ["#RRGGBB"], mark?: a Folio drawing, url?, words? } when there is no site or to correct what it says.' },
+        out: { type: 'string', description: 'File to write: .gif, .webp or .mp4 (needs ffmpeg), relative to the server\'s working directory.' },
+        format: { type: 'string', description: 'square (default), story, youtube, cover, og…' },
+        look: { type: 'string', description: 'An illustration look: halftone, one-line, marker, cutout, airy, stamp or mono.' },
+        width: { type: 'integer', description: 'Pixel width (default 540 for GIF, full size otherwise).' },
+      },
+      required: ['out'],
+    },
+  },
+  {
     name: 'route_design',
     description: 'Design Router: ask for a design job or a thing. It answers with the Levni tool for the job (site page, CLI command or MCP tool), the drawings, icons, fonts, palettes, patterns, motion and shots to use, and, when Levni does not do it, says so and names open tools that do (from Levni-Dev\'s lists). Each result has its licence, its credit and a snippet to paste into a scene. Words like "font", "palette", "pattern", "motion", "icon" or "shot" narrow the kind. With `colors`, the preview sheet is drawn in your colours and you get the ink map to put in the scene\'s `style`.',
     inputSchema: {
@@ -284,6 +300,14 @@ async function call(name, args = {}) {
     return out;
   }
 
+  if (name === 'render_promo') {
+    if (!args.url && !args.brand) throw new Error('render_promo needs a url or a brand');
+    const { renderPromo } = await import('./promo.mjs');
+    const file = resolve(String(args.out));
+    mkdirSync(dirname(file), { recursive: true });
+    const r = await renderPromo(args.brand ? { brand: { ...args.brand, ...(args.url ? { url: args.url } : {}) } } : String(args.url), file, { format: args.format || 'square', look: args.look, width: args.width ? Number(args.width) : /\.gif$/i.test(file) ? 540 : undefined });
+    return [text(`wrote ${file}: ${r.seconds}s, ${r.frames} frames, ${r.width} x ${r.height}, ${Math.round(r.bytes / 1024)} KB\nbrand: ${JSON.stringify({ name: r.brand.name, tagline: r.brand.tagline, mark: r.brand.mark, inks: r.brand.inks })}${r.brand.source?.notes?.length ? `\nnotes: ${r.brand.source.notes.join('; ')}` : ''}`)];
+  }
   if (name === 'route_design') {
     const { routeDesign } = await import('./route.mjs');
     const { inksFrom } = await import('./router.mjs');

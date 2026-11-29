@@ -36,6 +36,7 @@ export { WAYS, GAPS } from './ways.mjs';
 export { addPack, fetchPack, installPack, removePack, listPacks, verifyPacks, parseSpec } from './registry.mjs';
 export { installedPacks, packPropName } from './packs.mjs';
 export { LOOKS, LOOK_IDS, withLook, applyLook, offPalette } from './looks.mjs';
+export { renderPromo, promoReel, promoBrand } from './promo.mjs';
 export { renderZine, zineScenes, jpegPdf, ZINE_PAGE, ZINE_KINDS } from './zine.mjs';
 export { sceneDiff } from './diff.mjs';
 export { youStats, youScene, youTerms, YOU_THEMES, YOU_LOOKS } from './you.mjs';

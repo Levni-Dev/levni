@@ -23,6 +23,7 @@ export const DOC_GROUPS: DocGroup[] = [
     pages: [
       { href: '/docs/shots/', title: 'Shots', blurb: 'Ready-made motion with your words, drawing and inks.' },
       { href: '/docs/reel/', title: 'Reel', blurb: 'Shots joined with transitions into one video.' },
+      { href: '/docs/promo/', title: 'Promo', blurb: 'A moving promo from a website, in one command.' },
       { href: '/docs/desk/', title: 'Desk', blurb: 'A local panel that draws and watches a folder of scenes.' },
       { href: '/docs/zine/', title: 'Zine', blurb: 'A magazine, a PDF and a fold-up sheet from one file.' },
       { href: '/docs/looks/', title: 'Looks', blurb: 'One scene in seven illustration styles.' },
