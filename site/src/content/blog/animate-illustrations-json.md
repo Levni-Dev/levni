@@ -32,6 +32,8 @@ npm install @levni/levni
 
 Motion arrived in Levni 0.5.0. When I wrote this, `npm view @levni/levni version` still printed 0.4.0, so until 0.5.0 is published, install the repository version with `npm install github:Levni-Dev/levni`.
 
+**Update, 29 November 2026:** this is on npm now, in Levni 0.6.0. `npx @levni/levni` and `npm install @levni/levni` work, so the repository install above is no longer needed.
+
 The command is `levni animate <scene.json> <out.gif | out.webp | out.mp4>`. Frame `i` of `N` is drawn at `t = i / N`, so `t = 1` is never drawn: the frame after the last one is the first one again, and the loop closes.
 
 ## A complete scene to copy

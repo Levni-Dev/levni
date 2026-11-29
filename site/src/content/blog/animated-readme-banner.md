@@ -26,6 +26,8 @@ The repositories here are made up: **tiny-queue**, a small job queue, and **moon
 
 Motion arrived in Levni 0.5.0. When I wrote this, `npm view @levni/levni version` still printed 0.4.0, which has no `animate` command. Until 0.5.0 is on npm, install the repository version with `npm install github:Levni-Dev/levni`. The banner maker on the website already has the new button.
 
+**Update, 29 November 2026:** this is on npm now, in Levni 0.6.0. `npx @levni/levni` and `npm install @levni/levni` work, so the repository install above is no longer needed.
+
 ## What the banner does
 
 The banner is 1280 by 640 pixels with the text on the left and a drawing on the right, the same layout as the still banner. With motion on, five things happen in one loop:
@@ -148,7 +150,7 @@ The Levni MCP server has a `render_animation` tool. It takes a scene and an `out
 claude mcp add levni -- npx -y @levni/levni mcp
 ```
 
-Until 0.5.0 is on npm, use `npx -y github:Levni-Dev/levni mcp` in that line instead, because `render_animation` is new in 0.5.0. Then paste a prompt like this into Claude Code or Codex, inside your repository:
+Until 0.5.0 is on npm, use `npx -y github:Levni-Dev/levni mcp` in that line instead, because `render_animation` is new in 0.5.0. Then paste a prompt like this into Claude Code or Codex, inside your repository: (On npm since 0.6.0, so the plain line works now.)
 
 ```text
 Read package.json and the README. Write a script that builds a

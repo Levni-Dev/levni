@@ -32,6 +32,8 @@ npm install @levni/levni
 
 Storyboards arrived in Levni 0.5.0. When I wrote this, `npm view @levni/levni version` still printed 0.4.0, so until 0.5.0 is published, install the repository version with `npm install github:Levni-Dev/levni`.
 
+**Update, 29 November 2026:** this is on npm now, in Levni 0.6.0. `npx @levni/levni` and `npm install @levni/levni` work, so the repository install above is no longer needed.
+
 The command is `levni storyboard <spec.json> <out.png>`. Like a scene, it is deterministic: the same spec and seed give the same image.
 
 ## Write the shot list
