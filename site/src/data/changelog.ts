@@ -12,6 +12,19 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.6.1',
+    date: '2026-11-30',
+    title: 'A new levni.dev, and a promo fix',
+    note: 'On npm and in the MCP Registry from 30 November 2026.',
+    summary: 'levni.dev rebuilt to show the work instead of listing it, the package and Registry text brought up to 0.6, and levni promo reads a bare web address in a brand file.',
+    items: [
+      { text: 'A new home page: a JSON file turning into a cover, a brand board, posters and a loop; one brand file becoming a whole brand kit and a ten-second promo; looks and inks to switch; live Design Router answers; the tools by job; and every release so far.', links: [{ text: 'levni.dev', href: '/' }] },
+      { text: 'Every page hero now shows that page\u2019s own renders. Features come in six families with a side list, the motion pages share one strip, the MCP page groups its tools by job with prompts to copy, and the gallery gains a brand kit and the eight looks.', links: [{ text: 'Features', href: '/features/' }, { text: 'Gallery', href: '/gallery/' }] },
+      { text: 'levni promo: a brand file with a bare web address ("url": "kumru.coffee") now shows that address on the last card instead of levni.dev.', links: [{ text: 'Promo guide', href: '/docs/promo/' }] },
+      { text: 'The npm and MCP Registry descriptions, the README and llms.txt now name brand kits, loops and promos, and the README lists all nine skills.' },
+    ],
+  },
+  {
     version: '0.6.0',
     date: '2026-11-29',
     title: 'Desk, Zine, Design Router, drawing packs, looks and promo',
