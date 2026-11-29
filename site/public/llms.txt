@@ -2,7 +2,7 @@
 
 > Levni is your agent's design studio: an open-source design engine for AI agents. It draws covers, icons, charts, brand kits, brand boards, poster series, loops and promos from a short JSON scene, on your own machine: no image model, no API key, $0 per image. Code MIT, drawings CC BY 4.0: a library of 1,600+ hand-inked drawings and an MCP server for Claude, Codex and Cursor. Made by Ortak Alan (https://ortakalan.io), a Turkish publication that draws its own covers with it.
 
-Install for Claude Code: the plugin (MCP server plus nine skills) with `claude plugin marketplace add Levni-Dev/levni-skills` then `claude plugin install levni-skills@levni-skills`, or the MCP server alone with `claude mcp add levni -- npx -y @levni/levni mcp`. npm: `@levni/levni`. MCP Registry: `dev.levni/levni`. Source: https://github.com/Levni-Dev/levni (code MIT, drawings CC BY 4.0). Full docs text in one file: https://levni.dev/llms-full.txt. Every guide in full: https://levni.dev/llms-guides.txt. Every drawing, one line each: https://levni.dev/library.txt
+Install for Claude Code: the plugin (MCP server plus nine skills) with `claude plugin marketplace add Levni-Dev/levni-skills` then `claude plugin install levni@levni`, or the MCP server alone with `claude mcp add levni -- npx -y @levni/levni mcp`. npm: `@levni/levni`. MCP Registry: `dev.levni/levni`. Source: https://github.com/Levni-Dev/levni (code MIT, drawings CC BY 4.0). Full docs text in one file: https://levni.dev/llms-full.txt. Every guide in full: https://levni.dev/llms-guides.txt. Every drawing, one line each: https://levni.dev/library.txt
 
 ## Start here
 

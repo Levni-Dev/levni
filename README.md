@@ -53,7 +53,7 @@ No image model, no API key, $0 per image; code MIT, drawings CC BY 4.0. About 0.
 | a ready-made motion shot with your words | `npx @levni/levni shot logo-sting sting.gif --title "Lale" --mark tulip` |
 | riso plates for a real print run | `npx @levni/levni print scene.json print/` |
 | a storyboard from a shot list | `npx @levni/levni storyboard shots.json board.png` |
-| all of it from your assistant | `claude plugin install levni-skills@levni-skills` ([setup](#quick-start)) |
+| all of it from your assistant | `claude plugin install levni@levni` ([setup](#quick-start)) |
 | a design by hand, no install | [levni.dev/editor](https://levni.dev/editor/) |
 
 ## Why Levni exists
@@ -74,7 +74,7 @@ We use AI every day. We just do not rent our taste from it. Read the [manifesto]
 
 ```bash
 claude plugin marketplace add Levni-Dev/levni-skills
-claude plugin install levni-skills@levni-skills
+claude plugin install levni@levni
 ```
 
 Or only the MCP server:
