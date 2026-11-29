@@ -1,6 +1,6 @@
 # Levni
 
-> Levni is an open-source design engine for AI agents. It draws covers, icons, charts, brand boards and poster series from a short JSON scene, on your own machine: no image model, no API key, $0 per image. Code MIT, drawings CC BY 4.0: a library of 1,600+ hand-inked drawings and an MCP server for Claude, Codex and Cursor. Made by Ortak Alan (https://ortakalan.io), a Turkish publication that draws its own covers with it.
+> Levni is your agent's design studio: an open-source design engine for AI agents. It draws covers, icons, charts, brand kits, brand boards, poster series, loops and promos from a short JSON scene, on your own machine: no image model, no API key, $0 per image. Code MIT, drawings CC BY 4.0: a library of 1,600+ hand-inked drawings and an MCP server for Claude, Codex and Cursor. Made by Ortak Alan (https://ortakalan.io), a Turkish publication that draws its own covers with it.
 
 Install for Claude Code: `claude mcp add levni -- npx -y @levni/levni mcp`. npm: `@levni/levni`. MCP Registry: `dev.levni/levni`. Source: https://github.com/Levni-Dev/levni (code MIT, drawings CC BY 4.0). Full docs text in one file: https://levni.dev/llms-full.txt. Every guide in full: https://levni.dev/llms-guides.txt. Every drawing, one line each: https://levni.dev/library.txt
 
@@ -11,7 +11,12 @@ Install for Claude Code: `claude mcp add levni -- npx -y @levni/levni mcp`. npm:
 - [Scene format](https://levni.dev/docs/scenes/): canvas, colours, formats and the layout critic
 - [Elements](https://levni.dev/docs/elements/): every element type a scene can use
 - [CLI](https://levni.dev/docs/cli/) and [Node API](https://levni.dev/docs/api/)
-- [Levni Skills](https://github.com/Levni-Dev/levni-skills): agent skills for art direction and motion, with sixteen recipe cards (`npx skills add Levni-Dev/levni-skills`)
+- [Levni Skills](https://levni.dev/skills/): nine agent skills (taste, motion, shots, router, brand, print, critique, storyboard, looks), each with a starter prompt (`npx skills add Levni-Dev/levni-skills`)
+- [Design Router](https://levni.dev/router/): one search for a design job: the Levni tool for it, drawings, icons, fonts, palettes, patterns, motion and shots with licences, or the open tools that do what Levni does not ([guide](https://levni.dev/docs/router/), MCP tool `route_design`)
+- [Promo](https://levni.dev/docs/promo/): a website or a brand file becomes a ten-second moving promo in its own colours (`levni promo`, MCP tool `render_promo`)
+- [Looks](https://levni.dev/looks/): one field, "look", redraws a scene as halftone, one line, marker, cut-out, airy line, stamp or mono ramp ([guide](https://levni.dev/docs/looks/))
+- [Zine](https://levni.dev/zine/): one JSON file becomes a small magazine, a PDF and an eight-page fold-up on one A4 sheet ([guide](https://levni.dev/docs/zine/))
+- [Folio registry](https://levni.dev/registry/) and [Levni Spaces](https://levni.dev/spaces/): drawing packs from GitHub (`levni add @owner/repo`), and small browser tools made with the engine
 - [Levni Hub](https://levni.dev/hub/): community pieces, studio picks to fork, and a [visual diff](https://levni.dev/hub/diff/) for two versions of a design
 - [Levni Pen](https://levni.dev/pen/): a live playground for scene JSON, with motion, share links and forks
 - [Your year in code](https://levni.dev/you/): a moving card from a GitHub profile

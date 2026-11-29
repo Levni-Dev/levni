@@ -4,6 +4,8 @@ import { MAKE_FOR_GROUP } from '../../data/make-links';
 import { SITE } from '../../site';
 import gallery from '../../data/gallery.json';
 import props from '../../data/props.json';
+import { LOOK_SCENE } from '../../data/look-scene.mjs';
+import { LOOKS, LOOK_IDS } from '../../../../src/looks.mjs';
 
 // Every image here was drawn by Levni from the scene shown in its dialog (scripts/render-gallery.mjs).
 type Item = { group: string; id: string; title: string; alt: string; w: number; h: number; tw: number; th: number; src?: string; code?: string; big?: string; tile?: boolean; loop?: string };
@@ -21,8 +23,31 @@ const pixelTiles: Item[] = pixelProps.filter((_, i) => i % 7 === 0).slice(0, 66)
   };
 });
 
+// 0.6 groups, added here rather than in gallery.json (render-gallery.mjs): the looks images (scripts/render-looks.mjs) and
+// the Kumru brand kit and promo (public/world/kumru, drawn with levni brand and levni promo from one brand file)
+const lookItems: Item[] = [{ id: 'riso', label: 'Riso (house)' }, ...LOOK_IDS.map((id: string) => ({ id, label: LOOKS[id].label as string }))].map(({ id, label }) => ({
+  group: 'looks', id, title: `${label} look`, alt: `The same scene, a rocket, a tulip and a cat beside the words Launch week, drawn in the ${label} look`,
+  w: 800, h: 449, tw: 800, th: 449, src: `/looks/${id}.webp`, big: `/looks/${id}.webp`,
+  code: JSON.stringify(id === 'riso' ? LOOK_SCENE : { ...LOOK_SCENE, look: id }, null, 2),
+}));
+const kumruBrand = JSON.stringify({ brand: { name: 'Kumru', tagline: 'Slow coffee, fast mornings. Roasted in Izmir.', mark: 'dove', url: 'kumru.coffee', inks: ['#14181F', '#1F3BE0', '#F0573A', '#F1EEE6'], words: ['Roast', 'Pour', 'Share', 'Brew'] } }, null, 2);
+const K = (id: string, title: string, alt: string, w: number, h: number): Item => ({ group: 'kit', id, title, alt, w, h, tw: w, th: h, src: `/world/kumru/${id}.webp`, big: `/world/kumru/${id}.webp`, code: kumruBrand });
+const kitItems: Item[] = [
+  K('board', 'brand board, levni brand', 'The Kumru brand board: mark, wordmark, web page, palette, tote, sticker and card', 1200, 800),
+  K('promo-poster', 'promo, levni promo', 'The last card of the Kumru promo: the dove on a coral disc, the address and a button', 540, 540),
+  K('story', 'story card', 'A Kumru story card in halftone blue', 480, 853),
+  K('poster-02-echo', 'poster, echo', 'A Kumru poster: POUR above an echoed dove, SHARE below', 600, 800),
+  K('poster-03-launch', 'poster, launch', 'A Kumru poster: a halftone dove on a coral disc, SHARE below', 600, 800),
+  K('poster-01-split', 'poster, split', 'A Kumru poster split between a halftone dove and a coral block', 600, 800),
+  K('og', 'link preview', 'A Kumru link preview card', 900, 473),
+  K('social', 'square post', 'A Kumru square social post', 640, 640),
+  K('palette', 'palette', 'The Kumru palette with its codes', 900, 270),
+];
+
 const intro: Record<string, [string, string, string]> = {
-  motion: ['New in 0.5: any scene as a loop. Text types itself, marks pop in, props float and sway, the camera pushes in, mesh gradients breathe, globes and 3D icons turn. Each card plays its 24-frame loop while it is on screen; open one for the scene and the levni animate command.', '/motion/', 'Every preset in the motion catalogue'],
+  looks: ['New in 0.6: one field, "look", redraws a whole scene in another illustration style. The same scene, eight hands; open one for the scene with its look.', '/looks/', 'Try a look on any drawing'],
+  kit: ['New in 0.6: one brand file, five lines, makes the whole kit (mark, board, posters, cards, story, palette) with levni brand, and a ten-second promo with levni promo. Open one for the brand file.', '/docs/brand-kits/', 'Brand kit guide'],
+  motion: ['Any scene as a loop. Text types itself, marks pop in, props float and sway, the camera pushes in, mesh gradients breathe, globes and 3D icons turn. Each card plays its 24-frame loop while it is on screen; open one for the scene and the levni animate command.', '/motion/', 'Every preset in the motion catalogue'],
   posters: ['One brand spec, { "brand": { name, tagline, mark, inks, words } }, makes eight portrait posters that share inks, type and a mark: split, map, bauhaus, echo, camo, vertical, summit and launch. The big type is drawn as paths from bundled open fonts. Three fictional brands and some single posters; open one for its scene.', doc('docs/poster.md'), 'Branding posters guide'],
   brand: ['Ordered dither fields, a print pass that reprints any scene as riso, gameboy, blueprint or newsprint, grainy mesh gradients with calm zones for text, and ASCII, block and dot-matrix fills of any drawing. Backgrounds, hero art and dev-tool cards, all from JSON.', doc('docs/scene.md#dither-recipes'), 'Dither, mesh gradient and glyph fill recipes'],
   stickers: ['seal sets a scalloped, perforated or zigzag badge with ring text and a word or drawing in the middle; stub cuts a ticket; diecut gives any drawing a thick paper outline like a printed sticker.', doc('docs/scene.md#seal-recipes'), 'Seal recipes'],
@@ -38,10 +63,12 @@ const intro: Record<string, [string, string, string]> = {
 };
 
 // items shown before "Show more": in the All view, and in a single-section view
-const firstPage: Record<string, number> = { posters: 8, icons: 12, pixel: 18, formats: 6 };
-const tabPage: Record<string, number> = { posters: 12, icons: 18, pixel: 36, formats: 12 };
-const groups = (gallery.groups as [string, string][]).map(([key, label]) => {
-  const items: Item[] = (gallery.items as Item[]).filter((i) => i.group === key);
+const firstPage: Record<string, number> = { kit: 9, looks: 8, posters: 8, icons: 12, pixel: 18, formats: 6 };
+const tabPage: Record<string, number> = { kit: 9, looks: 8, posters: 12, icons: 18, pixel: 36, formats: 12 };
+const extra: Record<string, Item[]> = { looks: lookItems, kit: kitItems };
+const groupList = (gallery.groups as [string, string][]).flatMap((g) => (g[0] === 'motion' ? [g, ['kit', 'One brand, a whole kit'], ['looks', 'Looks']] : [g])) as [string, string][];
+const groups = groupList.map(([key, label]) => {
+  const items: Item[] = extra[key] ?? (gallery.items as Item[]).filter((i) => i.group === key);
   return { key, label, items: key === 'pixel' ? [...items, ...pixelTiles] : items, first: firstPage[key] ?? 6, page: tabPage[key] ?? 12 };
 });
 // the strongest images, in the order they scroll past the title
@@ -64,7 +91,7 @@ const shape = (i: Item) => (i.tile ? 'tile' : i.w > i.h * 1.2 ? 'wide' : i.w >= 
     <div class="head-text">
       <p class="eyebrow">Gallery · every image drawn by Levni</p>
       <h1>What one JSON scene <em class="accent">becomes</em>.</h1>
-      <p class="lede">Loops first, then branding posters, brand boards, stickers and brand assets, then terrain, pixel icons, little worlds and charts. {total} images, no image model. Open one to see it large with the exact scene that drew it, copy the JSON, and change a seed or a palette.</p>
+      <p class="lede">Loops first, then a whole brand kit from one file, eight looks of one scene, branding posters, brand boards, stickers and brand assets, then terrain, pixel icons, little worlds and charts. {total} images, no image model. Open one to see it large with the exact scene that drew it, copy the JSON, and change a seed or a palette.</p>
     </div>
     <div class="show" role="region" aria-label="A few favourites">
       <div class="reel">
@@ -248,11 +275,12 @@ const shape = (i: Item) => (i.tile ? 'tile' : i.w > i.h * 1.2 ? 'wide' : i.w >= 
     }
     copy.textContent = 'Copy';
     const board = d.big!.includes('/g/boards/');
-    document.getElementById('g-file')!.textContent = board ? 'board.json' : 'scene.json';
+    const kit = d.big!.includes('/world/kumru/'); // a brand file, not a scene: levni brand / levni promo draw it
+    document.getElementById('g-file')!.textContent = board ? 'board.json' : kit ? 'kumru.json' : 'scene.json';
     const rm = document.getElementById('g-remix') as HTMLAnchorElement;
-    rm.parentElement!.hidden = !!board;
-    rm.href = `/editor/?remix=${encodeURIComponent(d.json!)}`;
-    document.getElementById('g-run')!.textContent = board ? 'npx @levni/levni board board.json out.png' : d.loop ? 'npx @levni/levni animate scene.json loop.webp --width 640' : 'npx @levni/levni render scene.json out.png';
+    rm.parentElement!.hidden = !!board || kit || !d.json;
+    if (d.json) rm.href = `/editor/?remix=${encodeURIComponent(d.json)}`;
+    document.getElementById('g-run')!.textContent = kit ? (d.big!.includes('promo') ? 'npx @levni/levni promo kumru.json promo.mp4' : 'npx @levni/levni brand kumru.json kit/') : board ? 'npx @levni/levni board board.json out.png' : d.loop ? 'npx @levni/levni animate scene.json loop.webp --width 640' : 'npx @levni/levni render scene.json out.png';
     if (!dlg.open) dlg.showModal();
   }
   document.querySelector('main')!.addEventListener('click', (e) => {

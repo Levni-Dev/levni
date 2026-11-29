@@ -1,4 +1,6 @@
 ---
+import HeroArt from '../components/HeroArt.astro';
+import MotionNav from '../components/MotionNav.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 
@@ -19,7 +21,9 @@ const jsonld = [
     <p class="eyebrow">Free tool</p>
     <h1>A README banner for your repo</h1>
     <p class="lede">Paste a GitHub link. Levni reads the repo, picks a drawing from its Folio and inks a 1280 × 640 banner for your README and social preview. Free, no sign-up, drawn right here in your browser.</p>
+      <HeroArt items={[{"src": "/features/motion-banner-still.webp", "w": 1280, "h": 640, "loop": "/features/motion-banner.webp"}]} />
     </header>
+    <MotionNav />
 
     <form class="bn-form" id="bn-form">
       <label class="sr" for="bn-repo">GitHub repository</label>

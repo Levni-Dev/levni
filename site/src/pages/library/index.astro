@@ -7,6 +7,7 @@ import CATEGORIES from '../../data/categories.json';
 import inks from '../../data/inks.json';
 import BRANDS from '../../data/brand-words.json';
 import { DRAW_STYLES } from '../../lib/draw-styles';
+import HeroArt from '../../components/HeroArt.astro';
 
 // one drawing stands for each shelf on its chip
 const icons = { film: 'film-reel', tv: 'monitor', stage: 'theater-curtain', music: 'headphones', books: 'book', tech: 'laptop', money: 'piggy-bank', law: 'scales', sport: 'soccer-ball', home: 'armchair', food: 'coffee-cup', nature: 'cat', places: 'bicycle', health: 'capsule', symbols: 'star' };
@@ -15,6 +16,8 @@ const shelves = Object.entries(CATEGORIES as Record<string, string>)
   .filter((c) => c.n > 0)
   .sort((a, b) => b.n - a.n);
 
+// four drawings from each shelf for its card below the grid (the first ones on the shelf with one variant drawn)
+const shelfPics = Object.fromEntries(shelves.map((c) => [c.key, props.filter((p) => p.category === c.key).slice(0, 4).map((p) => p.name)]));
 const total = props.reduce((n, p) => n + p.variants.length, 0);
 // pagination: the page ships the first PER tiles; the script fetches /props-index.json for search, shelves and later pages
 const PER = 120;
@@ -48,6 +51,7 @@ const description = `Browse all ${props.length.toLocaleString("en")} drawings in
         </button>
       ))}
     </div>
+    <HeroArt items={[{ src: '/props/lighthouse-0.webp', w: 240, h: 240 }, { src: '/props/tulip-0.webp', w: 240, h: 240 }, { src: '/props/cat-0.webp', w: 240, h: 240 }]} />
   </section>
 
   <section class="wrap" id="results" data-per={PER}>
@@ -138,7 +142,12 @@ const description = `Browse all ${props.length.toLocaleString("en")} drawings in
   <nav class="wrap by-shelf" aria-labelledby="shelf-title">
     <h2 id="shelf-title">Browse by shelf</h2>
     <ul>
-      {shelves.map((c) => <li><a href={`/library/category/${c.key}/`}>{c.label} <small>{c.n}</small></a></li>)}
+      {shelves.map((c) => (
+        <li><a href={`/library/category/${c.key}/`}>
+          <span class="sh-pics">{shelfPics[c.key].map((n) => <img src={`/props/${n}-0.webp`} width="240" height="240" alt="" loading="lazy" decoding="async" />)}</span>
+          <span class="sh-t"><b>{c.label}</b><small>{c.n} drawings</small></span>
+        </a></li>
+      ))}
     </ul>
   </nav>
 
@@ -807,4 +816,15 @@ const description = `Browse all ${props.length.toLocaleString("en")} drawings in
   .btn { display: inline-block; padding: 11px 20px; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-size: 1.05rem; }
   .btn:hover { color: var(--accent); border-color: var(--accent); }
   @media (max-width: 520px) { .lib { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; } }
+
+  /* 2026-11: shelves as picture cards */
+  .by-shelf ul { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; list-style: none; padding: 0; }
+  .by-shelf li a { display: flex !important; flex-direction: column; gap: 0; padding: 0 !important; background: #fff; border: 1.5px solid #dcd8ef; color: var(--indigo); text-decoration: none; height: 100%; }
+  .by-shelf li a:hover, .by-shelf li a:focus-visible { border-color: var(--indigo); }
+  .sh-pics { display: grid; grid-template-columns: repeat(4, 1fr); background: #f4f2ec; border-bottom: 1.5px solid #ece9f8; }
+  .sh-pics img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .sh-t { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 12px; }
+  .sh-t b { font-size: 0.95rem; }
+  .sh-t small { font: 0.7rem/1 var(--mono); color: var(--ink-soft); white-space: nowrap; }
+  @media (max-width: 560px) { .sh-t { flex-direction: column; gap: 4px; } .sh-t b { font-size: 0.86rem; } }
 </style>

@@ -1,5 +1,6 @@
 ---
 // The hub of the free browser tools: the four generators, the README banner maker and the editor.
+import HeroArt from '../../components/HeroArt.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../site';
 import { TOOLS, MORE_TOOLS } from '../../data/tools';
@@ -15,6 +16,7 @@ const jsonld = [
       <p class="eyebrow">Free tools</p>
       <h1>Free design tools, right in your browser.</h1>
       <p class="lede">Gradients, patterns, dividers, link preview images and README banners. No sign-up, no watermark, no upload: Levni draws every picture on your own machine. Each tool gives you the scene JSON too, so the CLI or your agent can draw the same picture again.</p>
+      <HeroArt items={[{"src": "/g/brand/07-meshgrad-hero-s.webp", "w": 640, "h": 359}, {"src": "/g/brand/08-meshgrad-orbs-s.webp", "w": 640, "h": 359}]} />
     </header>
 
     <h2 class="th-h">Generators</h2>

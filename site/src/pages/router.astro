@@ -1,6 +1,7 @@
 ---
 // Design Router: one search over drawings, fonts, palettes, patterns, motion and shots, with licences, paste-ready
 // snippets and previews drawn in your colours, all in this browser (src/router.mjs). Icons need the CLI or MCP.
+import HeroArt from '../components/HeroArt.astro';
 import Base from '../layouts/Base.astro';
 
 const examples = ['readme banner', 'coffee', 'kedi', 'poster', 'headline font', 'dots pattern', 'night palette', 'figma alternative', 'diagram'];
@@ -19,6 +20,7 @@ const faq = [
       <p class="eyebrow">Design Router</p>
       <h1>Ask for the job. Get the way.</h1>
       <p class="lede">Type a design job or a thing. The router answers with the Levni tool for it, the drawings, fonts, palettes, patterns and motion to use, and, when Levni does not do it, says so and points to the open tools that do. Licences on everything. Your agent gets the same answers as one MCP tool.</p>
+      <HeroArt items={[{"src": "/skills/levni-router.webp", "w": 800, "h": 500}, {"src": "/props/coffee-cup-0.webp", "w": 240, "h": 240}]} />
     </header>
 
     <form class="dr-search" id="dr-form" role="search">

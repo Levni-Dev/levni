@@ -10,7 +10,7 @@
 
 ### Your agent's design studio, open source
 
-Levni turns a few lines of JSON into finished design work: covers, icons, charts, brand boards and whole poster series, in one hand-inked, riso-printed style. It runs on your laptop, about 0.15 s a cover, and Claude, Codex or Cursor drive it through MCP.
+Levni turns a few lines of JSON into finished design work: covers, icons, charts, brand kits, poster series, loops and promos, in one hand-inked, riso-printed style. It runs on your laptop, about 0.15 s a cover, and Claude, Codex or Cursor drive it through MCP.
 
 ```bash
 claude mcp add levni -- npx -y @levni/levni mcp
@@ -22,7 +22,11 @@ Then ask: *"Make a launch poster series for my brand with Levni."* No image mode
 
 <sub>Every picture on this page was drawn by Levni from a JSON file. Same seed, same picture.</sub>
 
-### New in 0.5: it moves
+### New in 0.6: a promo from a website, and eight looks
+
+`levni promo https://your.site promo.mp4` turns a website or a brand file into a ten-second moving promo in its own colours. One field, `"look"`, redraws any scene as halftone, one line, marker, cut-out, airy line, stamp or mono ramp. The [Design Router](https://levni.dev/router/) answers a design job with the Levni tool for it, or names the open tool that does it. Plus [zines](https://levni.dev/zine/) that fold from one A4 sheet and [drawing packs](https://levni.dev/registry/) installed from GitHub. [Changelog →](https://levni.dev/changelog/)
+
+### Since 0.5: it moves
 
 <a href="https://levni.dev/banner/"><img src="https://raw.githubusercontent.com/Levni-Dev/levni/main/docs/img/banner-motion.gif" alt="A README banner drawing itself: the repo name is typed, a tulip pops into a yellow circle and floats, the description slides in" width="100%"></a>
 
@@ -56,7 +60,7 @@ From 0.5.0 any scene loops as a GIF, an animated WebP or an MP4 with `levni anim
 | repo | what |
 | --- | --- |
 | [**levni**](https://github.com/Levni-Dev/levni) | the engine, the Levni Folio, the CLI, the MCP server and [levni.dev](https://levni.dev) |
-| [**levni-skills**](https://github.com/Levni-Dev/levni-skills) | skills that teach an agent to art-direct what it draws: `levni-taste`, `levni-motion` and sixteen recipe cards |
+| [**levni-skills**](https://github.com/Levni-Dev/levni-skills) | nine skills that teach an agent to art-direct what it draws: taste, motion, shots, router, brand, print, critique, storyboard and looks ([gallery](https://levni.dev/skills/)) |
 
 ### No FOMO lists
 

@@ -4,8 +4,8 @@
 
 <h1>Levni</h1>
 
-**A post-AI center for designers.**<br>
-Open-source design engine for AI agents: covers, icons, brand boards and posters from a short JSON scene, drawn on your machine.<br>
+**Your agent's design studio.**<br>
+A post-AI center for designers: an open-source engine your agent drives to draw covers, brand kits, posters, loops and promos from a short JSON file, on your machine.<br>
 No image model, no API key, $0 per image; code MIT, drawings CC BY 4.0. About 0.15 s a cover, made by <a href="https://ortakalan.io">Ortak Alan</a>.
 
 [![npm](https://img.shields.io/npm/v/@levni/levni?color=4B2FD6&label=npm&labelColor=1B1340)](https://www.npmjs.com/package/@levni/levni) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-dev.levni%2Flevni-D6E521?labelColor=1B1340)](https://registry.modelcontextprotocol.io/v0/servers?search=dev.levni/levni) [![Levni MCP server](https://glama.ai/mcp/servers/BoraGkc/levni/badges/score.svg)](https://glama.ai/mcp/servers/BoraGkc/levni) [![Code: MIT](https://img.shields.io/badge/code-MIT-4B2FD6?labelColor=1B1340)](LICENSE) [![Drawings: CC BY 4.0](https://img.shields.io/badge/drawings-CC%20BY%204.0-FF3A44?labelColor=1B1340)](https://creativecommons.org/licenses/by/4.0/)
@@ -31,7 +31,7 @@ No image model, no API key, $0 per image; code MIT, drawings CC BY 4.0. About 0.
 
 ![A README banner drawing itself: the name is typed, a tulip pops in and floats, the description slides in](docs/img/banner-motion.gif)
 
-<sub>New in 0.5: any scene loops as a GIF, WebP or MP4. Every preset, with its JSON: [levni.dev/motion](https://levni.dev/motion/). This banner is 36 frames and about 0.25 MB. Make yours at [levni.dev/banner](https://levni.dev/banner/).</sub>
+<sub>New in 0.6: a ten-second promo from a website (`levni promo`), eight looks for any scene, the Design Router, zines and drawing packs from GitHub ([changelog](https://levni.dev/changelog/)). Every motion preset, with its JSON: [levni.dev/motion](https://levni.dev/motion/). This banner is 36 frames and about 0.25 MB. Make yours at [levni.dev/banner](https://levni.dev/banner/).</sub>
 
 | make | one line to start |
 | --- | --- |
@@ -40,6 +40,12 @@ No image model, no API key, $0 per image; code MIT, drawings CC BY 4.0. About 0.
 | a cover, sticker sheet or dithered hero | `npx @levni/levni render scene.json cover.webp` |
 | a looping GIF or WebP of any scene | `npx @levni/levni animate scene.json loop.gif` |
 | a whole brand kit from one name | `npx @levni/levni brand brand.json kit/` |
+| a ten-second promo from a website | `npx @levni/levni promo https://your.site promo.mp4` |
+| the same scene in another illustration style | `npx @levni/levni render scene.json out.png --look halftone` |
+| the right tool, drawing or font for a design job | `npx @levni/levni route "readme banner"` |
+| a small magazine with a fold-up A4 sheet | `npx @levni/levni zine zine.json zine/` |
+| a pack of drawings from GitHub, pinned and hashed | `npx @levni/levni add @owner/repo` |
+| a local panel that draws a folder of scenes | `npx @levni/levni desk` |
 | fork, remix and compare designs | [levni.dev/hub](https://levni.dev/hub/) |
 | a live playground for scene JSON | [levni.dev/pen](https://levni.dev/pen/) |
 | a moving card of your GitHub year | [levni.dev/you](https://levni.dev/you/) |
@@ -154,6 +160,11 @@ Each maker opens a finished example in the editor: change the words, the drawing
 | **The Levni Folio** | 1,628 drawings, 3,409 variants (481 of them pixel icons), on 15 shelves, searchable in English and Turkish through ~11,800 tags. Each drawing has its own page (`levni.dev/library/<name>/`) with every variant as SVG, the drawing in every style, copy-ready code, its search words and related drawings; the whole grid can be drawn as ink, 3D, ASCII, dots or dot lines in one click. Renamed drawings keep their old names. No brand logos. CC BY 4.0. [Browse](https://levni.dev/library/) · [In use](https://levni.dev/library/in-use/) |
 | **Scenes and the critic** | 74 element types on a 1200 × 673 canvas. Pressure-brush ink, riso plate misregistration, paper grain. Same seed, same picture. Every render returns layout notes: off-canvas, accidental crops, lopsided weight, no focal point. |
 | **Animation** | Any scene as a looping GIF, animated WebP or MP4. `t` runs 0..1: clouds drift, flags wave, mesh gradients breathe, ASCII globes and soft 3D turn. Any element takes `motion` (float, sway, pulse, spin, pop, fade, slide, wipe, typewriter) and the scene a `camera`. README banners type themselves. Same seed, same frames; no browser, and GIFs come from Levni's own encoder at about half the usual size. Also frame sequences, sprite sheets, transparent PNGs and seamless tiles. [docs/animate.md](docs/animate.md), [docs/export.md](docs/export.md) |
+| **Looks** | One field, `"look"`, redraws a whole scene in another illustration style: halftone, one line, marker, cut-out, airy line, stamp or mono ramp. Every Folio drawing works in every look; the critic names colours a look cannot reprint. [docs/looks.md](docs/looks.md) · [See them](https://levni.dev/looks/) |
+| **Promo** | `levni promo` turns a website or a brand file into a ten-second moving promo in the brand's own colours: the mark and the name, the line, the words, the inks and where to go, as GIF, WebP or MP4. [docs/promo.md](docs/promo.md) |
+| **Design Router** | One search for a design job or a thing: the Levni page, command and MCP tool for it, plus drawings, icons, open fonts, palettes, patterns, motion and shots, each with its licence. When Levni does not do it, it says so and names open tools that do. [docs/router.md](docs/router.md) · [Try it](https://levni.dev/router/) |
+| **Zines and riso plates** | `levni zine` makes a small magazine (pages, PDF and an eight-page fold-up on one A4 sheet); `levni print` separates any scene into riso plates with a proof. [docs/zine.md](docs/zine.md), [docs/print.md](docs/print.md) |
+| **Drawing packs** | `levni add @owner/repo` installs drawings from GitHub, pinned to a commit with a sha256 for every file; scenes use them as `@owner/repo:name`. [docs/registry.md](docs/registry.md) |
 | **Brand kits** | One brand (a name, or a website to read name and colours from) becomes a folder: mark, favicons, palette, link preview, cover, square, story, README banner, brand board, posters and a loop, in the same inks, with an `index.html` to look at them. [docs/brandkit.md](docs/brandkit.md) |
 | **Storyboards** | A shot list becomes a numbered sheet with titles, durations, timecodes and notes, plus full-size frames and `shots.json` for a video tool. [docs/storyboard.md](docs/storyboard.md) |
 | **Style packs and your inks** | `riso` (default), `miniature` (Tulip Era colours, with its own tulips, carnations, cypresses and medallion), or your own colour map: every drawing follows your brand. |
@@ -274,11 +285,25 @@ Drawing needs nothing: no account, no key. Two optional integrations bring your 
 
 ## Skills for your agent
 
-[Levni Skills](https://github.com/Levni-Dev/levni-skills) teach an agent how to art-direct what it draws: `levni-taste` (when to draw, one style per brand, safe areas, the render and critic loop) and `levni-motion` (loops and where each format plays), with sixteen recipe cards.
+[Levni Skills](https://github.com/Levni-Dev/levni-skills) teach an agent how to art-direct what it draws. Nine skills, each with a picture it drew and a starter prompt at [levni.dev/skills](https://levni.dev/skills/):
+
+| skill | what it teaches |
+| --- | --- |
+| `levni-taste` | art direction for drawn assets: house rules, sixteen recipe cards, the render and critic loop |
+| `levni-motion` | loops from scenes, motion on any element, and which format plays where |
+| `levni-shots` | ready-made motion shots with your words, drawing and inks |
+| `levni-router` | route a design job to Levni's tool, or say plainly what Levni does not do |
+| `levni-brand` | a consistent brand kit from a name, a brief or a website, then a promo |
+| `levni-print` | riso plates, print-ready posters and fold-up zines |
+| `levni-critique` | review a picture or loop before anyone sees it |
+| `levni-storyboard` | a short video as a drawn shot list, then a reel |
+| `levni-looks` | one scene in another illustration style, checked |
 
 ```bash
 npx skills add Levni-Dev/levni-skills
 ```
+
+As a Claude Code plugin: `claude plugin marketplace add Levni-Dev/levni-skills`. In Codex, copy the skill folders into `.agents/skills/`.
 
 ## Community: open design, together
 

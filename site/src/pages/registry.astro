@@ -1,6 +1,7 @@
 ---
 // Folio registry: drawing packs on GitHub, installed with levni add, pinned and hashed (src/registry.mjs).
 // The list of packs is read live in the browser from GitHub repositories with the topic "levni-pack".
+import HeroArt from '../components/HeroArt.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 
@@ -27,6 +28,7 @@ const faq = [
       <p class="eyebrow">Folio registry</p>
       <h1>Drawing packs, installed like code.</h1>
       <p class="lede">Anyone can publish a pack of drawings on GitHub. One command puts it in your project, pinned to a commit, every file hashed, and your scenes use it by name. No server, no account, nothing that runs.</p>
+      <HeroArt items={[{"src": "/registry/bollard.webp", "w": 240, "h": 240}, {"src": "/registry/lifebuoy.webp", "w": 240, "h": 240}, {"src": "/registry/tea-saucer.webp", "w": 240, "h": 240}]} />
     </header>
 
     <section class="rg-install" aria-labelledby="rg-i">

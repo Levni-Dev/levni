@@ -20,6 +20,8 @@ const swatches = JSON.stringify(reel.clips[2].scene.elements);
 assert.ok(swatches.includes('#7A2E1B') && !swatches.includes('#F6EBDD'), 'the palette card shows real codes, not the paper colour');
 assert.equal(reel.clips.at(-1).scene.background, 'blue', 'a light accent moves the last card onto the deep colour');
 assert.ok(promoReel(b, { look: 'stamp' }).clips.every((c) => c.scene.look === 'stamp'), 'a look reaches every clip');
+const bare = promoReel(await promoBrand({ brand: { name: 'Feneri', url: 'feneri.ferry' } }));
+assert.ok(JSON.stringify(bare.clips.at(-1).scene).includes('feneri.ferry') && !JSON.stringify(bare.clips.at(-1).scene).includes('levni.dev'), 'a bare host in a brand file is the call, not levni.dev');
 assert.equal(promoReel(await promoBrand({ brand: { name: 'Ada', words: ['Draw', 'Print', 'Share'] } })).clips.length, 4, 'words given: a word list instead of the palette when there are no inks');
 
 // from a page: the name, line and colours that page carries (fetched once, through the given fetch)

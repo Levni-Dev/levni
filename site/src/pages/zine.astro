@@ -1,6 +1,7 @@
 ---
 // Levni Zine: issues drawn by Levni, read on the page, downloaded as a PDF or printed as an eight-page fold-up.
 // Pages and PDFs come from scripts/render-zine.mjs (examples/zine-*.json).
+import HeroArt from '../components/HeroArt.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 import issues from '../data/zine.json';
@@ -29,6 +30,7 @@ const faq = [
       <p class="eyebrow">Levni Zine</p>
       <h1>A small magazine. Drawn, printed, folded.</h1>
       <p class="lede">Every issue is a handful of pages drawn by Levni from scene files. Read it here, keep the PDF, or print one A4 sheet and fold it into an eight-page booklet to pass around.</p>
+      <HeroArt items={[{"src": "/zine/01/p01.webp", "w": 874, "h": 1240}, {"src": "/zine/01/p02.webp", "w": 874, "h": 1240}]} />
     </header>
 
     <section class="zn-issue" aria-labelledby="zn-t">

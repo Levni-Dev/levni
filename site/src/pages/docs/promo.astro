@@ -15,9 +15,19 @@ const toc = parts.flatMap((p) => p.toc);
   description="levni promo turns a website or a brand into a ten-second moving promo in its own colours: the mark, the line, the inks and where to go, as GIF, WebP or MP4."
   toc={toc}
 >
-  <p class="eyebrow">Animate and export</p>
+  <p class="eyebrow">Motion</p>
   <h1>Promo</h1>
   <p class="callout"><strong>New in Levni 0.6.0</strong> <code>levni promo</code> needs 0.6.0 or newer.</p>
+  <figure class="promo-demo">
+    <video src="/world/kumru/promo.mp4" poster="/world/kumru/promo-poster.webp" width="540" height="540" controls muted loop playsinline preload="none"></video>
+    <figcaption>A promo for Kumru, a coffee roaster, from a five-line brand file: <code>levni promo kumru.json promo.mp4</code>. 11.6 s, 540 px, 140 KB.</figcaption>
+  </figure>
   <Fragment set:html={head.html} />
   {parts.map((p) => <Fragment set:html={p.html} />)}
 </Docs>
+
+<style>
+  .promo-demo { margin: 24px 0; max-width: 420px; }
+  .promo-demo video { display: block; width: 100%; height: auto; background: #14181F; }
+  .promo-demo figcaption { margin-top: 8px; font-size: 0.86rem; color: var(--ink-soft); }
+</style>

@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 import TurkishGuides from '../components/TurkishGuides.astro';
 import showcase from '../data/gallery.json';
+import HeroArt from '../components/HeroArt.astro';
+import { TOOL_GROUPS, TOOL_COUNT } from '../data/outputs';
 
 const repo = SITE.github.replace('https://github.com/', '');
 const pkg = '@levni/levni';
@@ -49,6 +51,10 @@ const strip = [
   ['brand', '12-glyphfill-og-card', 'ASCII OG card', 'Glyph fills and mono type'],
   ['lines', '05-engrave-poster', 'Etched poster', 'Engraving in blue ink'],
 ].map(([g, id, label, note]) => ({ g, id, label, note, alt: (showcase.items as { group: string; id: string; alt: string }[]).find((i) => i.group === g && i.id === id)?.alt ?? label }));
+// the tools in the same job groups as the landing page (data/outputs.ts)
+const toolInfo = new Map(tools.map((t) => [t[0], t]));
+const groups = TOOL_GROUPS.map((g) => ({ label: g.label, tools: g.tools.map(([n]) => toolInfo.get(n)).filter(Boolean) as typeof tools }));
+if (groups.reduce((n, g) => n + g.tools.length, 0) !== tools.length) throw new Error('mcp: a tool is in no group');
 const ghostTools = [
   ['ghost_drafts', 'Read-only. Drafts without images, their h2 headings and, for one draft, the full text.'],
   ['ghost_preview', 'Dry run. Renders the cover and inline images, shows where each goes, returns a token. Nothing changes.'],
@@ -69,10 +75,12 @@ const jsonld = [
 ---
 <Base og="/og/mcp.png" title="MCP server: give your agent a design studio" description="Connect Levni to Claude, Cursor or any MCP client: your agent draws covers, icons, charts, brand boards and posters, checks the layout and saves the files. Free." jsonld={jsonld}>
   <article class="wrap page">
-    <header class="brand-hero no-art">
+    <header class="brand-hero">
     <p class="eyebrow">Levni for agents</p>
     <h1>Give your agent a <em class="accent">design studio</em>.</h1>
-    <p class="lede">Connect Levni and your assistant can make branding posters, brand boards, sticker sheets, dithered heroes, ASCII cards, 3D icons and covers. It finds the drawings, writes the scene, reads the critic’s notes and saves the file. Free, local, no image model.</p>
+    <p class="lede">Connect Levni and your assistant can make covers, brand kits, posters, loops and promos. It finds the drawings, writes the scene, reads the critic’s notes and saves the file. {TOOL_COUNT} tools, free, local, no image model.</p>
+    <p class="hero-cmd"><code>{`claude mcp add levni -- npx -y ${pkg} mcp`}</code></p>
+    <HeroArt items={[{ src: '/world/kumru/board.webp', w: 1200, h: 800 }, { src: '/world/kumru/promo-poster.webp', w: 540, h: 540 }, { src: '/g/covers/cover-riso.webp', w: 1200, h: 673 }]} />
     </header>
 
     <h2 id="makes">What your agent can make</h2>
@@ -95,18 +103,23 @@ const jsonld = [
 
     <h2 id="prompts">Things to ask your agent</h2>
     <p>Paste any of these into Claude Code, Claude Desktop, Cursor or another client with Levni connected. Swap in your own title, product or colours.</p>
-    <ol class="prompts">{prompts.map(([t, p]) => (<li><h3>{t}</h3><p>{p}</p></li>))}</ol>
+    <ol class="prompts">{prompts.map(([t, p]) => (<li><h3>{t}</h3><p>{p}</p><button type="button" class="pcopy" data-copy={p}>Copy prompt</button></li>))}</ol>
 
     <h2 id="tools">What the agent can do</h2>
-    <p>Thirteen tools, <code>render_print</code>, <code>render_poster</code>, <code>render_board</code>, <code>render_animation</code> and <code>render_brand_kit</code> among them. Each takes plain JSON and returns text, an image or both, so a client that can show images lets the agent look at its own work. Nothing leaves your machine.</p>
-    <ul class="tool-list">{tools.map(([n, input, back, tag]) => (
-      <li>
-        <h3><code>{n}</code> <span class="tag">{tag}</span></h3>
-        <p><strong>Goes in.</strong> {input}</p>
-        <p><strong>Comes back.</strong> {back}</p>
-      </li>
-    ))}</ul>
-    <p class="small">With Ghost credentials in the environment, three more tools appear (<a href="#ghost">below</a>). Agents without MCP use the same features through the <code>levni</code> CLI: <code>levni render</code>, <code>levni animate</code>, <code>levni brand</code>, <code>levni storyboard</code>, <code>levni board</code> and <code>levni poster</code>.</p>
+    <p>{TOOL_COUNT} tools in five jobs. Each takes plain JSON and returns text, an image or both, so a client that can show images lets the agent look at its own work. Nothing leaves your machine. Open a tool for what goes in and what comes back.</p>
+    <div class="tgrid">{groups.map((g) => (
+      <section class="tg" aria-label={g.label}>
+        <h3 class="tg-h">{g.label} <span>{g.tools.length}</span></h3>
+        {g.tools.map(([n, input, back, tag]) => (
+          <details class="tool">
+            <summary><code>{n}</code>{tag && <span class="tag">{tag}</span>}</summary>
+            <p><strong>Goes in.</strong> {input}</p>
+            <p><strong>Comes back.</strong> {back}</p>
+          </details>
+        ))}
+      </section>
+    ))}</div>
+    <p class="small">With Ghost credentials in the environment, three more tools appear (<a href="#ghost">below</a>). Agents without MCP use the same features through the <code>levni</code> CLI: <code>levni render</code>, <code>animate</code>, <code>promo</code>, <code>brand</code>, <code>board</code>, <code>poster</code>, <code>route</code>, <code>shot</code>, <code>print</code> and <code>zine</code>.</p>
 
     <h2 id="session">How a session goes</h2>
     <ol class="session">
@@ -152,8 +165,16 @@ const jsonld = [
   </article>
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.pcopy').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => (b.textContent = 'Copy prompt'), 1500);
+  }));
+</script>
+
 <style>
-  .page { max-width: 860px; margin-top: 0; }
+  .page { margin-top: 0; }
+  .page > p, .page > details, .page > pre, .page > .rules, .page > .session, .page > .tools, .page > .setup, .page > .setup-one, .page > aside { max-width: 820px; }
   .eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 12px; }
   .lede { font-size: 1.22rem; color: var(--ink-soft); }
   h2 { margin-top: 2.2em; font-size: clamp(1.8rem, 4vw, 2.4rem); }
@@ -203,4 +224,25 @@ const jsonld = [
   .free-note b { color: var(--paper); }
   .free-note a { color: #fff; }
   .setup-one { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+
+  /* 2026-11: wide grids for prompts and tools, a command in the hero */
+  .hero-cmd code { display: inline-block; margin-top: 8px; background: #fff; color: var(--indigo); padding: 12px 16px; font-size: 0.86rem; }
+  .prompts { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .prompts li { position: relative; display: flex; flex-direction: column; background: #fff; border: 1.5px solid #dcd8ef; padding: 14px 16px 12px; }
+  .prompts p { flex: 1; font-size: 0.8rem; }
+  .pcopy { align-self: flex-start; margin-top: 10px; border: 1.5px solid var(--indigo); background: #fff; color: var(--indigo); font: 600 0.7rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 10px; cursor: pointer; }
+  .pcopy:hover { background: var(--indigo); color: var(--lime); }
+  .tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0; align-items: start; }
+  .tg { background: #fff; border: 1.5px solid #dcd8ef; padding: 0 0 6px; }
+  .tg-h { margin: 0; padding: 12px 14px; background: var(--indigo); color: #fff; font: 600 0.78rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .tg-h span { color: var(--lime); }
+  .tool { border-bottom: 1px solid #ece9f8; padding: 0 14px; }
+  .tool:last-child { border-bottom: 0; }
+  .tool summary { font: inherit; font-size: 0.9rem; padding: 10px 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+  .tool summary code { color: var(--accent-text); font-size: 0.86rem; }
+  .tool p { font-size: 0.84rem; margin: 0 0 8px; color: var(--ink-soft); }
+  .tool p strong { color: var(--ink); }
+  .strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  @media (max-width: 960px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .prompts { grid-template-columns: minmax(0, 1fr); } }
 </style>

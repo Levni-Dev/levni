@@ -8,56 +8,68 @@ type Item = [title: string, desc: string, href: string];
 type Group = { id: string; label: string; match: string[]; items: Item[]; feature: { kicker: string; title: string; text: string; href: string; cta: string } };
 const groups: Group[] = [
   {
-    id: 'make', label: 'Make', match: ['/make', '/features', '/gallery', '/library', '/banner', '/tools', '/motion', '/shots', '/you', '/pen', '/hub', '/zine', '/router', '/looks'],
+    id: 'make', label: 'Make', match: ['/make', '/features', '/banner', '/tools', '/motion', '/shots', '/you', '/pen', '/hub', '/zine', '/looks', '/editor'],
     items: [
-      ['Free makers', 'Every maker on one page', '/make/'],
-      ['Illustrations and covers', 'Scenes, styles, the critic', '/make/blog-covers-og-images/'],
-      ['Brand boards', 'Nine tiles from one spec', '/make/brand-board/'],
+      ['Covers and illustrations', 'Scenes, styles and the layout critic', '/make/blog-covers-og-images/'],
+      ['Brand kits and boards', 'A name and four inks, a whole kit', '/make/brand-board/'],
       ['Branding posters', 'Eight posters in one series', '/make/branding-posters/'],
-      ['Seals and stickers', 'Ring text, tickets, die-cuts', '/make/stickers-seals-tickets/'],
-      ['ASCII and dot-matrix', 'Glyph fills from any drawing', '/make/ascii-art/'],
-      ['3D and pixel icons', 'Soft 3D, extruded, pixel grids', '/make/3d-icons/'],
-      ['README banner', 'A banner from a GitHub link, still or moving', '/banner/'],
-      ['Free tools', 'Gradients, patterns, waves, OG images', '/tools/'],
-      ['Levni Hub', 'Fork, remix and compare designs', '/hub/'],
-      ['Design Router', 'One search for drawings, fonts, palettes', '/router/'],
-      ['Looks', 'One scene in seven illustration styles', '/looks/'],
-      ['Levni Zine', 'A small magazine to read, print and fold', '/zine/'],
-      ['Levni Pen', 'A live playground for design in JSON', '/pen/'],
-      ['Your year in code', 'A moving card from your GitHub', '/you/'],
-      ['Levni Shots', 'Ready-made motion with your words', '/shots/'],
       ['Motion catalogue', 'Every animation preset, with its JSON', '/motion/'],
-      ['Gallery', 'Every image with its scene', '/gallery/'],
-      ['Library', '1,600+ open drawings', '/library/'],
+      ['Levni Shots', 'Ready-made motion with your words', '/shots/'],
+      ['Icons: 3D, pixel, ASCII', 'Every drawing as an icon', '/make/3d-icons/'],
+      ['Looks', 'One scene in eight illustration styles', '/looks/'],
+      ['Print and zines', 'Riso plates and a fold-up magazine', '/zine/'],
+      ['README banner', 'From a GitHub link, still or moving', '/banner/'],
+      ['Editor', 'Draw in the browser, no install', '/editor/'],
+      ['All free makers', 'Stickers, charts, terrain, ASCII…', '/make/'],
+      ['Free tools', 'Gradients, patterns, waves, OG images', '/tools/'],
+      ['Levni Pen', 'A live playground for design in JSON', '/pen/'],
+      ['Levni Hub', 'Fork, remix and compare designs', '/hub/'],
+      ['Your year in code', 'A moving card from your GitHub', '/you/'],
     ],
-    feature: { kicker: 'all of it', title: 'Everything Levni draws', text: 'Covers, icons, charts, boards, posters, dither, terrain and little 3D worlds.', href: '/features/', cta: 'See all features' },
+    feature: { kicker: 'all of it', title: 'Everything Levni draws', text: 'Covers, brand kits, posters, motion, icons and print, each with the command that makes it.', href: '/features/', cta: 'See all features' },
   },
   {
-    id: 'resources', label: 'Resources', match: ['/docs', '/blog', '/lists', '/changelog', '/mcp'],
+    id: 'agents', label: 'Agents', match: ['/mcp', '/skills', '/router', '/docs/mcp', '/docs/cli', '/docs/desk'],
+    items: [
+      ['MCP server', 'Setup for Claude, Codex, Cursor, VS Code', '/mcp/'],
+      ['Skills', 'Nine skills for agents that draw', '/skills/'],
+      ['Design Router', 'Ask for a design job, get the right tool', '/router/'],
+      ['CLI', 'Every command, one table', '/docs/cli/'],
+      ['Desk', 'A local panel for a folder of scenes', '/docs/desk/'],
+    ],
+    feature: { kicker: 'one line', title: 'Give your agent an illustrator', text: 'Add the MCP server, then ask: “Illustrate this article and fix what the critic reports.”', href: '/mcp/#setup', cta: 'Set it up' },
+  },
+  {
+    id: 'library', label: 'Library', match: ['/library', '/gallery', '/registry', '/commons', '/spaces'],
+    items: [
+      ['Library', `${SITE.props.toLocaleString('en')} open drawings, CC BY 4.0`, '/library/'],
+      ['Gallery', 'Every image with its scene', '/gallery/'],
+      ['Folio registry', 'Drawing packs anyone can publish', '/registry/'],
+      ['Folio commons', 'Where drawings come from, what is wanted', '/commons/'],
+      ['Levni Spaces', 'Small tools made with Levni, by anyone', '/spaces/'],
+    ],
+    feature: { kicker: 'open', title: 'Draw for the Folio', text: 'Add one drawing to the open library and keep your name on it.', href: '/blog/contribute-drawing-open-library/', cta: 'How to add one' },
+  },
+  {
+    id: 'docs', label: 'Docs', match: ['/docs', '/blog', '/lists', '/changelog'],
     items: [
       ['Docs', 'Install, scenes, elements, API', '/docs/'],
       ['Getting started', 'Your first image in two minutes', '/docs/getting-started/'],
-      ['MCP server', 'Setup for Claude, Codex, Cursor', '/mcp/'],
-      ['Skills', 'Nine skills for agents that draw', '/skills/'],
+      ['Changelog', 'What changed, release by release', '/changelog/'],
       ['Blog', 'Guides and stories', '/blog/'],
       ['No FOMO lists', '240+ open design picks', '/lists/'],
-      ['Changelog', 'What changed, release by release', '/changelog/'],
     ],
     feature: { kicker: 'no fomo lists', title: 'Only open. Only free.', text: 'Open design tools, MCP servers for design and type resources, checked by hand.', href: '/lists/', cta: 'Browse the lists' },
   },
   {
-    id: 'community', label: 'Community', match: ['/community', '/commons', '/registry', '/spaces', '/manifesto', '/join', '/support', '/about', '/team', '/how-we-draw', '/authors', '/privacy', '/contact'],
+    id: 'community', label: 'Community', match: ['/community', '/manifesto', '/join', '/support', '/about', '/team', '/how-we-draw', '/authors', '/privacy', '/contact'],
     items: [
-      ['About Levni', 'What it is and who makes it', '/about/'],
-      ['How we draw', 'Where drawings come from, how they are checked', '/how-we-draw/'],
-      ['Five ways in', 'Draw, share, request, show', '/community/'],
-      ['Folio commons', 'The open library and what is wanted', '/commons/'],
-      ['Folio registry', 'Drawing packs anyone can publish', '/registry/'],
-      ['Levni Spaces', 'Small tools made with Levni, by anyone', '/spaces/'],
       ['Manifesto', 'A post-AI center for designers', '/manifesto/'],
+      ['Five ways in', 'Draw, share, request, show', '/community/'],
       ['Join the crew', 'Newsletter and the Wanted list', '/join/'],
       ['Keep it open', 'Four ways to support the commons', '/support/'],
-      ['Draw for the Folio', 'Add one drawing, keep your name', '/blog/contribute-drawing-open-library/'],
+      ['About Levni', 'What it is and who makes it', '/about/'],
+      ['How we draw', 'Where drawings come from, how they are checked', '/how-we-draw/'],
     ],
     feature: { kicker: 'wanted', title: 'Join the Folio crew', text: 'Illustrators, type nerds, riso printers, agent tinkerers. Leave your email, pick a role.', href: '/join/', cta: 'Join the crew' },
   },
@@ -93,8 +105,7 @@ const chevron = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="tr
             </div>
           </li>
         ))}
-        <li class="nav-plain"><a href="/editor/" aria-current={here('/editor') ? 'page' : undefined}>Editor</a></li>
-        <li class="nav-agent"><a class="agent-link" href="/mcp/#setup">Use with your agent</a></li>
+        <li class="nav-agent"><a class="agent-link" href="/mcp/#setup">Add to your agent</a></li>
       </ul>
       <ul class="nav-side">
         <li><a class="side-link" href={SITE.github} aria-label="Star Levni on GitHub"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg><span>Star<span class="long"> on GitHub</span></span></a></li>

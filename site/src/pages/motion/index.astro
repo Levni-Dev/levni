@@ -1,6 +1,8 @@
 ---
 // The motion catalogue: every motion preset, camera move, easing and self-moving element as its own small loop,
 // with the JSON that makes it. Loops and data come from scripts/render-motion.mjs (src/data/motion.json).
+import HeroArt from '../../components/HeroArt.astro';
+import MotionNav from '../../components/MotionNav.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../site';
 import entries from '../../data/motion.json';
@@ -35,7 +37,9 @@ const jsonld = [
       <p class="eyebrow">Motion catalogue</p>
       <h1>Motion, one preset at a time.</h1>
       <p class="lede">{list.length} small loops, each with the few lines of JSON that make it. Copy one into any scene and run <code>levni animate</code>. Every loop here was drawn by Levni from that JSON, on a laptop, with no browser and no video tool.</p>
+      <HeroArt items={[{"src": "/motion/float.webp", "w": 480, "h": 300, "loop": "/motion/float-loop.webp"}, {"src": "/motion/confetti.webp", "w": 480, "h": 300, "loop": "/motion/confetti-loop.webp"}, {"src": "/motion/draw.webp", "w": 480, "h": 300, "loop": "/motion/draw-loop.webp"}]} />
     </header>
+    <MotionNav />
 
     <nav class="mc-jump" aria-label="Groups">
       {GROUPS.map(([g, name]) => <a href={`#${g}`}>{name} <span>{list.filter((e) => e.group === g).length}</span></a>)}
