@@ -93,7 +93,7 @@ npx skills add Levni-Dev/levni-skills
 
 ```bash
 claude plugin marketplace add Levni-Dev/levni-skills
-claude plugin install levni-skills@levni-skills
+claude plugin install levni@levni
 ```
 
 The skills drive Levni, so the agent needs it too: `claude mcp add levni -- npx -y @levni/levni mcp`. The motion skill uses commands from Levni 0.5.0 and says how to check that the installed version has them.
