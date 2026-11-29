@@ -9,7 +9,7 @@ export const SITE = {
   github: 'https://github.com/Levni-Dev/levni',
   githubReady: true,
   npm: 'https://www.npmjs.com/package/@levni/levni',
-  version: '0.5',
+  version: '0.6',
   ortakAlan: 'https://ortakalan.io',
   // GitHub Sponsors (or similar) page; empty until it exists, and /support/ hides the button while it is
   sponsor: '',
