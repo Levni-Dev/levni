@@ -7,12 +7,12 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { PACKS } from '../data/draw-packs';
-import { EASY, FIRST, SHOWN, THEMES, wordsOf } from '../data/draw-words';
+import { EASY, FIRST, HOW, SHOWN, THEMES, wordsOf } from '../data/draw-words';
 import props from '../data/props.json';
 
 // a word that is also in the Levni library gets a peek at that drawing
 const known = new Set(props.map((p) => p.name).filter((n) => n !== 'mouse' && n !== 'bolt')); // those two are a computer mouse and lightning
-const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id), easy: EASY.has(w.id), first: FIRST.has(w.id), ...(SHOWN[w.id] && !known.has(w.id) ? { hints: [SHOWN[w.id]] } : {}) })) }));
+const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, how: HOW[w.id], pic: known.has(w.id) && !SHOWN[w.id], easy: EASY.has(w.id), first: FIRST.has(w.id), ...(SHOWN[w.id] ? { hints: [SHOWN[w.id]] } : {}) })) }));
 const offered = themes.filter((t) => t.items.filter((w) => w.easy).length >= 9); // a poster's worth; the others only keep names for old drawings
 
 import { COLORS } from '../lib/draw-ink.mjs';
@@ -132,7 +132,7 @@ const LOOKS = [
         <button type="button" id="di-aid">Show me</button>
         <button type="button" id="di-done" class="main" disabled>Done</button>
       </div>
-      <ol class="slots" id="di-slots"></ol>
+      <div class="under"><ol class="slots" id="di-slots"></ol><button type="button" id="di-pin" aria-label="Show the example again" hidden></button></div>
     </section>
 
     <section class="set" id="view-set" hidden>
@@ -231,7 +231,7 @@ const LOOKS = [
   type Pack = Omit<DrawPack, 'items'> & { items: Item[]; dealt?: boolean };
   const packs: Pack[] = JSON.parse(root.dataset.packs!).map((p: DrawPack) => ({ ...p, items: p.items.map((it) => ({ ...it, of: p.id })) }));
   const themes: Pack[] = JSON.parse(root.dataset.themes!).map((t: any) => ({
-    ...t, line: '', items: t.items.map((it: any, i: number) => ({ ...it, of: t.id, idea: t.lines[i % t.lines.length], hints: it.hints ?? [] })),
+    ...t, line: '', items: t.items.map((it: any, i: number) => ({ ...it, of: t.id, idea: it.how ?? t.lines[i % t.lines.length], hints: it.hints ?? [] })),
   }));
   const everything = [...packs, ...themes];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -432,9 +432,24 @@ const LOOKS = [
     strokes.forEach((s, i) => pen(s, pens[i]));
     afterStroke();
   }
-  /** Peek: our example covers the paper for a moment, then goes. You look, you do not trace. */
+  /** Our example draws itself over the paper, line by line, then moves to the corner below. You look, you do not trace. */
+  const pin = $<HTMLButtonElement>('di-pin');
   const endPeek = () => { clearTimeout(lookTimer); look.hidden = true; };
   look.addEventListener('click', endPeek);
+  function peek() {
+    const it = pack.items[at], art = it.pic ? `<img src="/props-svg/${it.id}-0.svg" alt="" />` : iconSvg(it.hints[peeks++ % it.hints.length], 1.5);
+    const lines = it.pic ? 0 : art.split('<path').length - 1, each = Math.min(0.55, 4 / Math.max(1, lines)), time = Math.max(4, lines * each + 2);
+    look.querySelector('i')!.innerHTML = it.pic ? art : drawn(art);
+    look.querySelectorAll<SVGPathElement>('path').forEach((p, i) => p.style.setProperty('--at', `${(i * each).toFixed(2)}s`));
+    look.style.setProperty('--each', `${each}s`);
+    look.style.setProperty('--time', `${time}s`);
+    look.hidden = false;
+    pin.innerHTML = `<i>${art}</i>`;
+    pin.hidden = false;
+    clearTimeout(lookTimer);
+    lookTimer = window.setTimeout(endPeek, time * 1000);
+  }
+  pin.addEventListener('click', () => { if (!goOn) peek(); });
   aid.addEventListener('click', () => {
     if (goOn) return;
     const back = past[past.length - 1];
@@ -444,10 +459,7 @@ const LOOKS = [
     peeked[`${pack.id}/${it.id}`] = true;
     write('levni-draw-peeked', peeked);
     showDemo(false);
-    look.querySelector('i')!.innerHTML = it.pic ? `<img src="/props-svg/${it.id}-0.svg" alt="" />` : iconSvg(it.hints[peeks++ % it.hints.length], 1.5);
-    look.hidden = false;
-    clearTimeout(lookTimer);
-    lookTimer = window.setTimeout(endPeek, 4000);
+    peek();
   });
   /** The very first time, the paper says what it is for. Words only: any shape here looks like the thing to draw. */
   demo.textContent = `Draw here, with your ${matchMedia('(any-pointer: coarse)').matches ? 'finger' : 'mouse'}`;
@@ -657,6 +669,7 @@ const LOOKS = [
     $('di-ask').parentElement!.style.minHeight = '';
     if (!calm.matches) $('di-ask').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' });
     peeks = 0;
+    pin.hidden = true;
     tool = 'pen'; // fill and erase do nothing on empty paper
     paintKit();
     endPeek();
@@ -1232,7 +1245,13 @@ const LOOKS = [
   .di .look:focus-visible { outline-offset: -6px; }
   .di .look i { width: 62%; height: 62%; }
   .di .look svg { width: 100%; height: 100%; }
-  .di .look::after { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--lime); transform-origin: 0 0; animation: di-drain 4s linear forwards; }
+  .di .look::after { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--lime); transform-origin: 0 0; animation: di-drain var(--time, 4s) linear forwards; }
+  .di .look path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: di-line var(--each) var(--at) ease-out forwards; }
+  @keyframes di-line { to { stroke-dashoffset: 0; } }
+  .di .under { position: relative; }
+  .di #di-pin { position: absolute; right: 0; top: 0; width: 60px; height: 60px; min-height: 0; padding: 11px; border: 0; background: var(--indigo-deep); color: #fff; }
+  .di #di-pin svg, .di #di-pin img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .di #di-pin:has(img) { background: var(--paper); }
   @keyframes di-drain { to { transform: scaleX(0); } }
 
   .di .slots { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 4px 20px; position: relative; }
@@ -1358,5 +1377,5 @@ const LOOKS = [
   .di button.go:focus-visible { outline-color: var(--ink); }
   .di button.plain { color: var(--coral-deep); border: 0; padding: 0; min-height: 48px; }
   .di button.plain:focus-visible, .di .use a:focus-visible { outline-color: var(--indigo); }
-  @media (prefers-reduced-motion: reduce) { .di *, .di .look::after { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .di *, .di .look::after { animation: none !important; } .di .look path { stroke-dashoffset: 0; } }
 </style>

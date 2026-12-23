@@ -105,7 +105,7 @@ rocket|planet|car|bus|bicycle|sailing boat|house|castle|phone|camera|pencil|enve
 const ring = (x: number, y: number, r: number) => `M${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}Z`;
 const dot = (x: number, y: number) => `M${x} ${y}h.01`;
 const face = (...on: string[]) => [ring(12, 12, 9), ...on], eyes = [dot(9, 9.5), dot(15, 9.5)];
-/** Simple examples for first words that the Levni library has no drawing of: paths on a 24 grid. */
+/** Simple examples: paths on a 24 grid, in the order you would draw them. They come before the library's richer pictures. */
 export const SHOWN: Record<string, string[]> = {
   dog: ['M6 7C6 4 18 4 18 7V14C18 21 6 21 6 14Z', 'M6 6C2 6 2 13 5 13', 'M18 6C22 6 22 13 19 13', 'M9.5 10.5h.01', 'M14.5 10.5h.01', 'M10.5 14.5H13.5L12 16Z'],
   rabbit: ['M12 10C5 10 5 21 12 21C19 21 19 10 12 10Z', 'M9 10.5C5 2 9 1 11 10', 'M15 10.5C19 2 15 1 13 10', 'M9.5 15h.01', 'M14.5 15h.01'],
@@ -662,4 +662,55 @@ export const SHOWN: Record<string, string[]> = {
   parcel: ['M3 5H21V20H3Z', 'M12 5V20', 'M3 12.5H21'],
   'hand-fan': ['M12 21L2 9C8 2 16 2 22 9Z', 'M12 21L8 5', 'M12 21L16 5', 'M12 21V4'],
   'spare-key': [ring(7, 7, 4), 'M10 10L20 20', 'M15 15L18 12', 'M18 18L21 15'],
+  // the shared first words: plain lines, even where the library has a richer picture
+  cat: ['M5 9L6 3L10 6H14L18 3L19 9C20 15 17 20 12 20C7 20 4 15 5 9Z', dot(9, 11.5), dot(15, 11.5), 'M10.8 15L12 16L13.2 15'],
+  fish: ['M3 12C6 5 13 5 17 12C13 19 6 19 3 12Z', 'M17 12L22 7V17Z', dot(7.5, 11)],
+  apple: ['M12 7C5 3 1 11 5 17C7 21 10 21 12 20C14 21 17 21 19 17C23 11 19 3 12 7Z', 'M12 7C12 5 13 3 15 2'],
+  carrot: ['M8 8H16L12 22Z', 'M12 8V2', 'M12 8L7 3', 'M12 8L17 3'],
+  mushroom: ['M3 12C3 1 21 1 21 12Z', 'M9 12V20H15V12', dot(9, 8), dot(14, 7)],
+  'ice-cream-cone': ['M6 10C6 1 18 1 18 10Z', 'M6 10L12 22L18 10'],
+  teapot: ['M6 9H17V16C17 21 6 21 6 16Z', 'M9 9C9 5 14 5 14 9', 'M6 16L1 9', 'M17 10C23 10 23 17 17 17'],
+  key: [ring(6.5, 12, 4.5), 'M11 12H22', 'M17 12V16', 'M21 12V16'],
+  clock: [ring(12, 12, 9), 'M12 7V12L15.5 14'],
+  umbrella: ['M3 12A9 9 0 0 1 21 12Z', 'M12 12V18.5A2 2 0 0 0 16 18.5'],
+  crown: ['M3 19V7L8 12L12 5L16 12L21 7V19Z'],
+  eye: ['M2 12C6 5 18 5 22 12C18 19 6 19 2 12Z', ring(12, 12, 3)],
+  tree: [ring(12, 8, 6), 'M12 14V22'],
+  cactus: ['M9 21V6C9 2 15 2 15 6V21', 'M9 14H4V9', 'M15 12H20V7', 'M5 21H19'],
+  leaf: ['M4 20C2 8 10 3 21 3C21 14 16 22 4 20Z', 'M4 20L15 9'],
+  mountain: ['M1 20L9 5L14 14L17 9L23 20Z'],
+  cloud: ['M7 18A4.5 4.5 0 0 1 7 9A6 6 0 0 1 18 9.5A4.3 4.3 0 0 1 18 18Z'],
+  rainbow: ['M2 18C2 2 22 2 22 18', 'M6 18C6 7 18 7 18 18', 'M10 18C10 12 14 12 14 18'],
+  'lightning-bolt': ['M14 2L5 14H11L9 22L19 9H13Z'],
+  rocket: ['M8 16V9C8 5 12 2 12 2C12 2 16 5 16 9V16Z', 'M8 12L4 18L8 16', 'M16 12L20 18L16 16', ring(12, 9, 1.5), 'M12 19V22'],
+  planet: [ring(12, 12, 6), 'M6.5 14C-1 19 3 20 12 15C22 10 24 5 17 9'],
+  car: ['M2 16V12L6 11L8 6H16L18 11L22 12V16Z', ring(7, 17.5, 2), ring(17, 17.5, 2)],
+  bus: ['M2 5H22V17H2Z', 'M2 11H22', 'M9 5V11', 'M15 5V11', ring(7, 18.5, 2), ring(17, 18.5, 2)],
+  bicycle: [ring(5.5, 16, 4), ring(18.5, 16, 4), 'M5.5 16L9 8H16L18.5 16', 'M9 8L12 16L16 8', 'M16 8V5H19'],
+  house: ['M2 12L12 3L22 12', 'M5 10V21H19V10', 'M10 21V15H14V21'],
+  phone: ['M7 2H17V22H7Z', dot(12, 19)],
+  camera: ['M3 8H7.5L9 5H15L16.5 8H21V19H3Z', ring(12, 13, 3.5)],
+  pencil: ['M7 7H17V22H7Z', 'M7 7L12 1L17 7', 'M7 18H17'],
+  envelope: ['M3 6H21V18H3Z', 'M3 6.5L12 13L21 6.5'],
+  guitar: ['M12 10C17 9 15 13 17 15C19 20 16 22 12 22C8 22 5 20 7 15C9 13 7 9 12 10Z', 'M12 15V2', 'M9.5 2H14.5'],
+  bell: ['M5 17C7 15 7 13 7 10A5 5 0 0 1 17 10C17 13 17 15 19 17Z', 'M10 20H14'],
+  balloon: ['M12 2C20 2 19 12 12 15C5 12 4 2 12 2Z', 'M12 15C10 18 14 19 12 22'],
+  hammer: ['M5 4H16V9H5Z', 'M10.5 9V21'],
+  anchor: [ring(12, 4.5, 2.2), 'M12 6.7V21', 'M8 10H16', 'M4 14C4 23 20 23 20 14'],
+};
+
+/** How to draw the first words, in one short line. Name shapes, in the order of the example. */
+export const HOW: Record<string, string> = {
+  cat: 'A round face, two pointy ears, two dots.', dog: 'A long face and two floppy ears.', rabbit: 'A circle and two very long ears.', snail: 'A spiral on a flat line.', duck: 'A big curve, a small head, a beak.',
+  fish: 'A leaf shape with a triangle for a tail.', whale: 'Half a circle and a tail. Add the spout.', octopus: 'A tall dome, then wavy legs.', apple: 'A circle with a dent on top.', banana: 'Two curves that meet at the ends.',
+  carrot: 'A long triangle, three leaves.', mushroom: 'Half a circle on a short stem.', 'slice-of-pizza': 'A triangle with a curved crust.', 'fried-egg': 'A wobbly blob, a circle inside.', 'ice-cream-cone': 'Half a circle on a triangle.',
+  cupcake: 'A cup below, a cloud on top.', 'cup-of-coffee': 'A cup, a handle, two lines of steam.', teapot: 'A round pot, a spout, a handle.', 'light-bulb': 'A circle that gets narrow at the bottom.', key: 'A ring, a line, two teeth.',
+  chair: 'A small letter h.', clock: 'A circle and two hands.', umbrella: 'Half a circle and a hook.', sock: 'A letter L with soft corners.', crown: 'A box with a zigzag on top.',
+  'pair-of-glasses': 'Two circles and a small bridge.', smile: 'A circle, two dots, one curve.', eye: 'A leaf shape, a circle inside.', hand: 'Trace the air: four fingers, one thumb.', tree: 'A circle on a stick.',
+  cactus: 'A tall body with two bent arms.', leaf: 'Two curves and a line down the middle.', mountain: 'Two pointy tops, one line.', cloud: 'Three bumps and a flat bottom.', rainbow: 'Three arches, one inside the other.',
+  'lightning-bolt': 'One sharp zigzag.', rocket: 'A pointed tube with two fins.', planet: 'A circle with a tilted ring.', car: 'A low box, a cabin, two wheels.', bus: 'One long box, windows, two wheels.',
+  bicycle: 'Two circles. Join them with triangles.', 'sailing-boat': 'A bowl, a mast, a triangle.', house: 'A box, a triangle, a door.', castle: 'A box with teeth on top.', phone: 'A tall box and a dot.',
+  camera: 'A box with a circle in it.', pencil: 'A long box with a pointy end.', envelope: 'A box with a V in it.', guitar: 'A number 8 with a long neck.', bell: 'A dome with a flat bottom.',
+  balloon: 'An upside-down drop and a string.', 'friendly-ghost': 'A dome, a wavy bottom, a face.', present: 'A box with a cross and a bow.', skull: 'A round head, two eyes, some teeth.', boot: 'A fat letter L.',
+  hammer: 'A letter T with a thick top.', anchor: 'A ring, a line, a big smile below.', die: 'A square with dots.',
 };

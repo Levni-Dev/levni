@@ -87,7 +87,7 @@ assert.ok(fewer(smooth).length < 60, `a ring keeps ${fewer(smooth).length} point
 assert.deepEqual(fewer([[5, 5]]), [[5, 5]]);
 
 // every themed word has its own key, and its article reads right
-const { THEMES, EASY, FIRST, SHOWN, wordsOf } = await import('../site/src/data/draw-words.ts').catch(() => ({ THEMES: null })); // needs a Node that reads types
+const { THEMES, EASY, FIRST, HOW, SHOWN, wordsOf } = await import('../site/src/data/draw-words.ts').catch(() => ({ THEMES: null })); // needs a Node that reads types
 if (THEMES) {
   const words = THEMES.flatMap(wordsOf), ids = words.map((w) => w.id);
   assert.equal(new Set(ids).size, ids.length, `twice: ${ids.filter((x, i) => ids.indexOf(x) !== i)}`);
@@ -96,7 +96,7 @@ if (THEMES) {
   // everything that is asked can be shown
   const library = new Set(JSON.parse(readFileSync(new URL('../site/src/data/props.json', import.meta.url), 'utf8')).map((p) => p.name));
   for (const id of EASY) assert.ok(SHOWN[id] || library.has(id), `${id} has no example`);
-  for (const id of FIRST) assert.ok(EASY.has(id), `${id} comes first but is not easy`);
+  for (const id of FIRST) assert.ok(EASY.has(id) && SHOWN[id] && HOW[id], `${id} comes first: it needs to be easy, with a line example and a how-to`);
   const say = (id) => { const w = words.find((x) => x.id === id); return `${w.ask} ${w.word}`; };
   assert.equal(say('unicorn'), 'Draw a unicorn');
   assert.equal(say('x-ray'), 'Draw an X-ray');
