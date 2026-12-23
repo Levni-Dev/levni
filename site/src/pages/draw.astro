@@ -7,12 +7,12 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { PACKS } from '../data/draw-packs';
-import { EASY, FIRST, THEMES, wordsOf } from '../data/draw-words';
+import { EASY, FIRST, SHOWN, THEMES, wordsOf } from '../data/draw-words';
 import props from '../data/props.json';
 
 // a word that is also in the Levni library gets a peek at that drawing
 const known = new Set(props.map((p) => p.name).filter((n) => n !== 'mouse' && n !== 'bolt')); // those two are a computer mouse and lightning
-const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id), easy: EASY.has(w.id), first: FIRST.has(w.id) })) }));
+const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id), easy: EASY.has(w.id), first: FIRST.has(w.id), ...(SHOWN[w.id] && !known.has(w.id) ? { hints: [SHOWN[w.id]] } : {}) })) }));
 const count = [...PACKS, ...themes].reduce((n, p) => n + p.items.length, 0).toLocaleString('en');
 
 import { COLORS } from '../lib/draw-ink.mjs';
@@ -129,7 +129,7 @@ const LOOKS = [
       </div>
       <div class="row">
         <button type="button" id="di-swap">Skip</button>
-        <button type="button" id="di-aid">Peek</button>
+        <button type="button" id="di-aid">Show me</button>
         <button type="button" id="di-done" class="main" disabled>Done</button>
       </div>
       <ol class="slots" id="di-slots"></ol>
@@ -231,7 +231,7 @@ const LOOKS = [
   type Pack = Omit<DrawPack, 'items'> & { items: Item[]; dealt?: boolean };
   const packs: Pack[] = JSON.parse(root.dataset.packs!).map((p: DrawPack) => ({ ...p, items: p.items.map((it) => ({ ...it, of: p.id })) }));
   const themes: Pack[] = JSON.parse(root.dataset.themes!).map((t: any) => ({
-    ...t, line: '', items: t.items.map((it: any, i: number) => ({ ...it, of: t.id, idea: t.lines[i % t.lines.length], hints: [] })),
+    ...t, line: '', items: t.items.map((it: any, i: number) => ({ ...it, of: t.id, idea: t.lines[i % t.lines.length], hints: it.hints ?? [] })),
   }));
   const everything = [...packs, ...themes];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -319,7 +319,7 @@ const LOOKS = [
 
   // --- drawing ---
   const pad = $<SVGSVGElement>('di-pad'), ink = $<SVGGElement>('di-ink');
-  const done = $<HTMLButtonElement>('di-done'), aid = $<HTMLButtonElement>('di-aid'); // one helper: Peek on empty paper, Undo after that
+  const done = $<HTMLButtonElement>('di-done'), aid = $<HTMLButtonElement>('di-aid'); // one helper: Show me on empty paper, Undo after that
   const swap = $<HTMLButtonElement>('di-swap'); // another word instead of this one; in a written set, one from later on
   const spare = () => (pack.dealt ? pileOf(pack.id).filter((it) => !has(it) && !pack.items.includes(it)) : pack.items.filter((it, i) => !has(it) && rowOf(i) !== rowOf(at)));
   swap.addEventListener('click', () => {
@@ -414,12 +414,12 @@ const LOOKS = [
     const drawn = hasInk(strokes), it = pack.items[at];
     done.disabled = !drawn;
     const any = !!strokes.length || !!past.length;
-    aid.textContent = any ? 'Undo' : 'Peek';
+    aid.textContent = any ? 'Undo' : 'Show me';
     aid.hidden = !any && !it.hints.length && !it.pic;
     swap.hidden = !!strokes.length || !!saved[it.id] || !spare().length;
     if (slots[at]) slots[at].innerHTML = drawn ? pic(strokes, set.tidy, 2, pens) : ''; // its place below fills in as you draw, at real size
     const said = pack.noSparkles && isSparkle(strokes) ? 'sparkle' : coach(strokes);
-    const tip = (drawn && !(pro && said === 'busy') && TIPS[said]) || it.idea;
+    const tip = (drawn && !(pro && said === 'busy') && TIPS[said]) || (it.means ? `Your “${it.means}” icon. ${it.idea}` : it.idea);
     if ($('di-idea').textContent !== tip) $('di-idea').textContent = tip;
   }
   function setPad(next: Stroke[], nextPens?: Pen[], before: typeof past = []) {
@@ -445,7 +445,7 @@ const LOOKS = [
     look.querySelector('i')!.innerHTML = it.pic ? `<img src="/props-svg/${it.id}-0.svg" alt="" />` : iconSvg(it.hints[peeks++ % it.hints.length], 1.5);
     look.hidden = false;
     clearTimeout(lookTimer);
-    lookTimer = window.setTimeout(endPeek, 2600);
+    lookTimer = window.setTimeout(endPeek, 4000);
   });
   /** The very first time, the paper says what it is for. Words only: any shape here looks like the thing to draw. */
   demo.textContent = `Draw here, with your ${matchMedia('(any-pointer: coarse)').matches ? 'finger' : 'mouse'}`;
@@ -595,7 +595,7 @@ const LOOKS = [
     } catch { $('di-people-note').textContent = 'Could not get them. Try again.'; }
   }
   $('di-things').addEventListener('click', () => { paintPeople(); $('di-people-title').focus({ preventScroll: true }); });
-  const nameOf = (d: Drawing) => everything.flatMap((p) => p.items).find((it) => key(it) === d.item)?.word ?? d.item.split('/')[1];
+  const nameOf = (d: Drawing) => everything.flatMap((p) => p.items).find((it) => key(it) === d.item)?.word ?? d.item.split('/')[1]; // what was asked for, not what it stands for
   const svgOf = (d: Drawing) => iconSvg(toIcon(d.strokes, 0.5) as string[], 2, d.pens);
   const fileOf = (d: Drawing) => `${d.item.split('/')[1]}-${d.id}.svg`;
   $('di-people-grid').addEventListener('click', (e) => {
@@ -1230,7 +1230,7 @@ const LOOKS = [
   .di .look:focus-visible { outline-offset: -6px; }
   .di .look i { width: 62%; height: 62%; }
   .di .look svg { width: 100%; height: 100%; }
-  .di .look::after { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--lime); transform-origin: 0 0; animation: di-drain 2.6s linear forwards; }
+  .di .look::after { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--lime); transform-origin: 0 0; animation: di-drain 4s linear forwards; }
   @keyframes di-drain { to { transform: scaleX(0); } }
 
   .di .slots { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 4px 20px; position: relative; }

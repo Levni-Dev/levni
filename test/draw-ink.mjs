@@ -1,7 +1,7 @@
 // Finger strokes to icon paths (/draw/): size, closing, corners, dots, and a ZIP other tools can open.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PLAIN, close, coach, corners, evenly, hasInk, oddness, iconSvg, isColored, isSparkle, pensOrNone, resample, toIcon, zip, fewer } from '../site/src/lib/draw-ink.mjs';
@@ -39,9 +39,15 @@ assert.deepEqual(oddness([[ring(300)]]), [0]);
 // every set fills rows of three, and names each file once
 const { PACKS } = await import('../site/src/data/draw-packs.ts').catch(() => ({ PACKS: [] })); // Node 22.6+ reads .ts
 for (const pack of PACKS) {
+  for (const it of pack.items) assert.ok(!/[“”]/.test(it.word), `${pack.id}/${it.id}: ask for a thing you can see, and put the idea in means`);
   assert.equal(pack.items.length % 3, 0, pack.id);
   assert.equal(new Set(pack.items.map((it) => it.id)).size, pack.items.length, pack.id);
 }
+
+// what everyone is asked first can always be shown
+const { FIRST, SHOWN } = await import('../site/src/data/draw-words.ts').catch(() => ({ FIRST: [], SHOWN: {} }));
+const library = new Set(JSON.parse(readFileSync(new URL('../site/src/data/props.json', import.meta.url), 'utf8')).map((p) => p.name));
+for (const id of FIRST) assert.ok(SHOWN[id] || library.has(id), `${id} has no example`);
 
 // blending: always n points, ends kept, a dot stays a dot
 assert.deepEqual(evenly([[0, 0], [10, 0], [100, 0]], 3), [[0, 0], [50, 0], [100, 0]]);

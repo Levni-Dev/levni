@@ -87,3 +87,32 @@ export const wordsOf = (t: Theme): Word[] => t.words.split('|').map((raw) => {
 export const FIRST = new Set(`cat|dog|rabbit|snail|duck|fish|whale|octopus|apple|banana|carrot|mushroom|slice of pizza|fried egg|ice cream cone|cupcake
 cup of coffee|teapot|light bulb|key|chair|clock|umbrella|sock|crown|pair of glasses|smile|eye|hand|tree|cactus|leaf|mountain|cloud|rainbow|lightning bolt
 rocket|planet|car|bus|bicycle|sailing boat|house|castle|phone|camera|pencil|envelope|guitar|bell|balloon|friendly ghost|present|skull|boot|hammer|anchor|die`.split(/[|\n]/).map((w) => slug(w.replace(/^[-=]/, ''))));
+
+const ring = (x: number, y: number, r: number) => `M${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}Z`;
+/** Simple examples for first words that the Levni library has no drawing of: paths on a 24 grid. */
+export const SHOWN: Record<string, string[]> = {
+  dog: ['M6 7C6 4 18 4 18 7V14C18 21 6 21 6 14Z', 'M6 6C2 6 2 13 5 13', 'M18 6C22 6 22 13 19 13', 'M9.5 10.5h.01', 'M14.5 10.5h.01', 'M10.5 14.5H13.5L12 16Z'],
+  rabbit: ['M12 10C5 10 5 21 12 21C19 21 19 10 12 10Z', 'M9 10.5C5 2 9 1 11 10', 'M15 10.5C19 2 15 1 13 10', 'M9.5 15h.01', 'M14.5 15h.01'],
+  snail: ['M2 20H18C22 20 21 13 19 11', 'M19 11L17.5 7', 'M19 11L21.5 7.5', 'M16 20C18 10 5 8 5 15C5 20 13 19 12 15C11.5 13 9 13.5 9 15'],
+  duck: ['M3 12C6 14 9 13 11 11C9 4 18 3 18 8C18 11 20 12 19 16C18 20 6 21 3 12Z', 'M18 7L22 8.5L18 10', 'M14.5 7.5h.01'],
+  whale: ['M2 13C2 6 15 6 17 13C18 14 20 13 20 9', 'M20 9L17 6', 'M20 9L23 6', 'M2 13C2 20 17 21 20 9', 'M6 13h.01', 'M9 5V2'],
+  octopus: ['M6 13V9C6 1 18 1 18 9V13', 'M6 13C6 17 3 16 3 20', 'M10 13C10 17 8 17 8 21', 'M14 13C14 17 16 17 16 21', 'M18 13C18 17 21 16 21 20', 'M10 9h.01', 'M14 9h.01'],
+  banana: ['M6 3C5 12 11 18 20 17C21 19 20 20 18 20.5C8 22 1 14 4 4Z'],
+  'slice-of-pizza': ['M3 6C9 2 15 2 21 6L12 21Z', 'M5 9C10 6.5 14 6.5 19 9', 'M10 11.5h.01', 'M14 12h.01', 'M12 15.5h.01'],
+  'fried-egg': ['M8 4C12 1 15 5 18 6C23 8 21 14 19 17C16 22 12 18 8 20C3 21 1 15 3 11C4 8 5 6 8 4Z', ring(12, 11.5, 3.5)],
+  cupcake: ['M5 13H19L17 21H7Z', 'M5 13C2 9 6 7 7 7C8 2 16 2 17 7C18 7 22 9 19 13', 'M10 16V18.5', 'M14 16V18.5'],
+  'cup-of-coffee': ['M4 9H16V15C16 21 4 21 4 15Z', 'M16 11C21 10 21 17 16 16', 'M8 6V3', 'M12 6V3'],
+  'light-bulb': ['M9 17C9 14 5 13 5 9C5 0 19 0 19 9C19 13 15 14 15 17Z', 'M10 21H14'],
+  chair: ['M7 3V21', 'M7 13H17V21'],
+  sock: ['M8 3H16V12C16 14 15 15 13 17L9 20.5C5 23 2 18 5 15.5L8 13Z', 'M8 7H16'],
+  'pair-of-glasses': [ring(6.5, 13, 4), ring(17.5, 13, 4), 'M10.5 12C11 11 13 11 13.5 12'],
+  smile: [ring(12, 12, 9), 'M9 9.5h.01', 'M15 9.5h.01', 'M7.5 14C9 18 15 18 16.5 14'],
+  hand: ['M7 21C5 18 3 15 3 13C4 11.5 6 13 7 15V6C7 4 10 4 10 6V11V4C10 2 13 2 13 4V11V5C13 3 16 3 16 5V12V8C16 6 19 6 19 8V15C19 18 18 20 17 21Z'],
+  'sailing-boat': ['M3 17H21L18 21H6Z', 'M12 17V3', 'M12 3L20 14H12', 'M9 7L4 14H9Z'],
+  castle: ['M4 21V6H7V9H10V6H14V9H17V6H20V21Z', 'M10 21V17C10 14 14 14 14 17V21'],
+  'friendly-ghost': ['M5 20V11A7 7 0 0 1 19 11V20L16.5 17.5L14.3 20L12 17.5L9.7 20L7.5 17.5Z', 'M9.5 10h.01', 'M14.5 10h.01', 'M10 13C11 14.5 13 14.5 14 13'],
+  present: ['M4 11H20V21H4Z', 'M3 7H21V11H3Z', 'M12 7V21', 'M12 7C6 7 7 1 12 7C17 1 18 7 12 7Z'],
+  skull: ['M7 16C1 12 4 3 12 3C20 3 23 12 17 16V20H7Z', 'M9 11h.01', 'M15 11h.01', 'M12 14V15', 'M10.5 20V18', 'M13.5 20V18'],
+  boot: ['M7 3H14V12C16 14 21 14 21 18V20H7Z', 'M7 17H21', 'M11 7H14', 'M11 10H14'],
+  die: ['M4 4H20V20H4Z', 'M8.5 8.5h.01', 'M15.5 8.5h.01', 'M12 12h.01', 'M8.5 15.5h.01', 'M15.5 15.5h.01'],
+};
