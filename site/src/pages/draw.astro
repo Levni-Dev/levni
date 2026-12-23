@@ -2,7 +2,7 @@
 // levni.dev/draw: pick a set, draw it with a finger, get it back as your own icon set. Drawings
 // stay in this browser; only "one more fish" is sent, to be counted (functions/api/draw.ts),
 // unless someone adds them to the wall: functions/api/wall.ts, checked by us on /draw/check/ first. Sets, prompts and peeks: data/draw-packs.ts. The big pile of themed
-// words, dealt easy ones first: data/draw-words.ts. Clean-up: lib/draw-ink.mjs.
+// words, the easy ones only: data/draw-words.ts. Clean-up: lib/draw-ink.mjs.
 // /draw/#istanbul opens a set, /draw/#animals a theme, /draw/#mix nine words from anywhere. A computer gets the wall and a QR code instead: drawing is for fingers.
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
@@ -13,7 +13,7 @@ import props from '../data/props.json';
 // a word that is also in the Levni library gets a peek at that drawing
 const known = new Set(props.map((p) => p.name).filter((n) => n !== 'mouse' && n !== 'bolt')); // those two are a computer mouse and lightning
 const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id), easy: EASY.has(w.id), first: FIRST.has(w.id), ...(SHOWN[w.id] && !known.has(w.id) ? { hints: [SHOWN[w.id]] } : {}) })) }));
-const count = [...PACKS, ...themes].reduce((n, p) => n + p.items.length, 0).toLocaleString('en');
+const offered = themes.filter((t) => t.items.filter((w) => w.easy).length >= 9); // a poster's worth; the others only keep names for old drawings
 
 import { COLORS } from '../lib/draw-ink.mjs';
 const LOOKS = [
@@ -38,7 +38,7 @@ const LOOKS = [
           <label><input type="radio" name="di-send" value="" checked /><span>All sets</span></label>
           <label style="--c:var(--lime)"><input type="radio" name="di-send" value="mix" /><span>Surprise me</span></label>
           {PACKS.map((p) => <label style={`--c:${p.color}`}><input type="radio" name="di-send" value={p.id} /><span>{p.title}</span></label>)}
-          <select id="di-theme" aria-label="Or a theme"><option value="">Or a theme…</option>{themes.map((t) => <option value={t.id}>{t.title}</option>)}</select>
+          <select id="di-theme" aria-label="Or a theme"><option value="">Or a theme…</option>{offered.map((t) => <option value={t.id}>{t.title}</option>)}</select>
         </fieldset>
         <button type="button" id="di-here">Draw here with a mouse</button>
       </div>
@@ -67,7 +67,7 @@ const LOOKS = [
       </ul>
       <h2 class="more">Or a theme</h2>
       <ul class="themes" id="di-themes">
-        {themes.map((t) => <li><button type="button" data-pack={t.id} style={`--c:${t.color}`}><b>{t.title}</b><i></i><span class="state"></span></button></li>)}
+        {offered.map((t) => <li><button type="button" data-pack={t.id} style={`--c:${t.color}`}><b>{t.title}</b><i></i><span class="state"></span></button></li>)}
       </ul>
       <p class="fine">Your drawings stay on this device unless you add them to the wall. We only count them. <a href="/privacy/">Privacy</a>.</p>
       <aside class="about">
@@ -266,11 +266,13 @@ const LOOKS = [
 
   // Themes and the mix are dealt nine words at a time. The hand is remembered, so a reload does not change it.
   const hands: Record<string, string[]> = read('levni-draw-hands', {});
-  const pileOf = (id: string) => (id === 'mix' ? themes.flatMap((t) => t.items) : themes.find((t) => t.id === id)!.items);
-  /** At random, but the shared first words come first, then the easy ones: nobody should meet "platypus" before "fish". */
+  const asked = (t: Pack) => (t.items as Item[]).filter((it) => it.easy);
+  const offered = themes.filter((t) => asked(t).length >= 9);
+  const pileOf = (id: string) => (id === 'mix' ? offered.flatMap(asked) : asked(offered.find((t) => t.id === id)!));
+  /** At random, but the shared first words come first, so that their versions pile up. */
   const pick = (from: Item[], n: number) => {
     const out: Item[] = [];
-    for (const rest of [from.filter((it) => it.first), from.filter((it) => it.easy && !it.first), from.filter((it) => !it.easy && !it.first)]) {
+    for (const rest of [from.filter((it) => it.first), from.filter((it) => !it.first)]) {
       while (out.length < n && rest.length) out.push(...rest.splice(Math.floor(Math.random() * rest.length), 1));
     }
     return out;
@@ -287,7 +289,7 @@ const LOOKS = [
     const t = themes.find((x) => x.id === id);
     return { id, title: t?.title ?? 'My icons', line: '', color: t?.color ?? '#d6e521', items, dealt: true };
   }
-  const find = (id: string) => packs.find((p) => p.id === id) ?? (id === 'mix' || themes.some((t) => t.id === id) ? deal(id) : undefined);
+  const find = (id: string) => packs.find((p) => p.id === id) ?? (id === 'mix' || offered.some((t) => t.id === id) ? deal(id) : undefined);
 
   // Riso inks: ground, line, and the second plate that prints a little out of register
   type Look = { bg: string; fg: string; plate?: string; tiles?: string[] };
@@ -817,9 +819,9 @@ const LOOKS = [
       card.querySelector('.state')!.textContent = n ? `${n} by you` : `${p.items.length} things`;
       if (p.place && place) card.querySelector('b')!.textContent = place;
     }
-    for (const t of themes) {
+    for (const t of offered) {
       const card = root.querySelector<HTMLElement>(`[data-pack="${t.id}"]`)!, n = tally(t);
-      card.querySelector('.state')!.textContent = n ? `${n} by you` : String(t.items.length);
+      card.querySelector('.state')!.textContent = n ? `${n} by you` : String(asked(t).length);
     }
     $('di-open-wall').hidden = !people.length;
     $('di-open-wall').querySelector('.three')!.innerHTML = people.slice(0, 6).map((d) => `<i>${theirs(d)}</i>`).join('');

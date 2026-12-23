@@ -44,11 +44,6 @@ for (const pack of PACKS) {
   assert.equal(new Set(pack.items.map((it) => it.id)).size, pack.items.length, pack.id);
 }
 
-// what everyone is asked first can always be shown
-const { FIRST, SHOWN } = await import('../site/src/data/draw-words.ts').catch(() => ({ FIRST: [], SHOWN: {} }));
-const library = new Set(JSON.parse(readFileSync(new URL('../site/src/data/props.json', import.meta.url), 'utf8')).map((p) => p.name));
-for (const id of FIRST) assert.ok(SHOWN[id] || library.has(id), `${id} has no example`);
-
 // blending: always n points, ends kept, a dot stays a dot
 assert.deepEqual(evenly([[0, 0], [10, 0], [100, 0]], 3), [[0, 0], [50, 0], [100, 0]]);
 assert.deepEqual(evenly([[5, 5]], 2), [[5, 5], [5, 5]]);
@@ -92,13 +87,16 @@ assert.ok(fewer(smooth).length < 60, `a ring keeps ${fewer(smooth).length} point
 assert.deepEqual(fewer([[5, 5]]), [[5, 5]]);
 
 // every themed word has its own key, and its article reads right
-const { THEMES, EASY, wordsOf } = await import('../site/src/data/draw-words.ts').catch(() => ({ THEMES: null })); // needs a Node that reads types
+const { THEMES, EASY, FIRST, SHOWN, wordsOf } = await import('../site/src/data/draw-words.ts').catch(() => ({ THEMES: null })); // needs a Node that reads types
 if (THEMES) {
   const words = THEMES.flatMap(wordsOf), ids = words.map((w) => w.id);
   assert.equal(new Set(ids).size, ids.length, `twice: ${ids.filter((x, i) => ids.indexOf(x) !== i)}`);
   assert.ok(ids.every(Boolean));
   assert.deepEqual([...EASY].filter((x) => !ids.includes(x)), [], 'easy words that are in no theme');
-  for (const t of THEMES) assert.ok(wordsOf(t).length >= 9, t.id);
+  // everything that is asked can be shown
+  const library = new Set(JSON.parse(readFileSync(new URL('../site/src/data/props.json', import.meta.url), 'utf8')).map((p) => p.name));
+  for (const id of EASY) assert.ok(SHOWN[id] || library.has(id), `${id} has no example`);
+  for (const id of FIRST) assert.ok(EASY.has(id), `${id} comes first but is not easy`);
   const say = (id) => { const w = words.find((x) => x.id === id); return `${w.ask} ${w.word}`; };
   assert.equal(say('unicorn'), 'Draw a unicorn');
   assert.equal(say('x-ray'), 'Draw an X-ray');
