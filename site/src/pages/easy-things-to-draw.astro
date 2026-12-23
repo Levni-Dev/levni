@@ -1,0 +1,130 @@
+---
+// /easy-things-to-draw/: every easy word of /draw/ with its picture, by theme, and the first words step by step.
+// Everything comes from draw-words.ts, so a new easy word shows up here on its own.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+import { AGAIN, EASY, FIRST, HOW, SHOWN, THEMES, wordsOf } from '../data/draw-words';
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const themes = THEMES.map((t) => ({ id: t.id, title: t.title, line: t.lines[0], items: wordsOf(t).filter((w) => EASY.has(w.id) && SHOWN[w.id]) })).filter((t) => t.items.length >= 9);
+const all = themes.flatMap((t) => t.items);
+const n = all.length;
+// up to four pictures per word; each adds a few lines to the one before
+const steps = (all: string[]) => {
+  // dots next to each other (two eyes) are one step
+  const lines = all.reduce<string[]>((out, l) => { const i = out.length - 1; if (l.endsWith('h.01') && out[i]?.endsWith('h.01')) out[i] += l; else out.push(l); return out; }, []);
+  const k = Math.min(4, lines.length);
+  return Array.from({ length: k }, (_, i) => { const from = Math.round((i * lines.length) / k), to = Math.round(((i + 1) * lines.length) / k); return { old: lines.slice(0, from).join(''), now: lines.slice(from, to).join('') }; });
+};
+const first = all.filter((w) => FIRST.has(w.id) && HOW[w.id]).map((w) => ({ ...w, how: HOW[w.id], steps: steps(SHOWN[w.id]), again: AGAIN[w.id] }));
+const url = `${SITE.url}/easy-things-to-draw/`;
+const title = `Easy things to draw: ${n} ideas with pictures`;
+const description = `${n} easy things to draw, each with a simple picture to copy: animals, food, space, faces and more. ${first.length} of them step by step. Free, for kids and adults.`;
+const faq = [
+  { q: 'What is the easiest thing to draw?', a: 'Something with one clear shape. A smile is a circle, two dots and one curve. A mountain is two pointy tops and one line. A chair is a small letter h.' },
+  { q: 'What can I draw when I am bored?', a: 'Press “Pick one for me” and draw whatever comes up. Give yourself one minute, then do two more. Three small drawings are more fun than one big one.' },
+  { q: 'I cannot draw. Where do I start?', a: 'With the big shape. Draw the outline first, the small parts next, and the dots for eyes last. If a line goes wrong, leave it and go on.' },
+  { q: 'Can I draw these on my phone?', a: 'Yes. On levni.dev/draw you go over a faint line with your finger. After three drawings you have a small icon set of your own. It is free and there is no sign-up.' },
+];
+const jsonld = [
+  { '@type': 'CollectionPage', name: title, url, description, isPartOf: { '@type': 'WebSite', url: `${SITE.url}/` } },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={title} description={description} jsonld={jsonld} og="/og/draw.png">
+  <header class="wrap brand-hero">
+    <p class="eyebrow">{n} ideas · a few lines each</p>
+    <h1>Easy things to draw</h1>
+    <p class="lede">You need a pen, one minute, and no talent. Every idea has a picture you can copy.</p>
+    <div class="ez-pick">
+      <button type="button" id="ez-pick">Pick one for me</button>
+      <p id="ez-out" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d=""></path></svg><b></b></p>
+    </div>
+  </header>
+
+  <section class="wrap ez-steps" aria-labelledby="ez-s">
+    <h2 id="ez-s">Step by step: {first.length} to start with</h2>
+    <p class="sub">The dark lines are new in each step.</p>
+    <ul>
+      {first.map((w) => (
+        <li>
+          <h3>{cap(w.word)}</h3>
+          <p>{w.how}</p>
+          <div class="fr" role="img" aria-label={`How to draw ${w.ask.replace(/^Draw ?/, '')} ${w.word} in ${w.steps.length} steps`}>
+            {w.steps.map((s) => <svg viewBox="0 0 24 24">{s.old && <path class="old" d={s.old}/>}<path d={s.now}/></svg>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="ez-go"><a href="/draw/#mix">Draw them with your finger</a></p>
+  </section>
+
+  <nav class="wrap ez-nav" aria-labelledby="ez-t">
+    <h2 id="ez-t">Ideas by theme</h2>
+    <ul>{themes.map((t) => <li><a href={`#${t.id}`}>{t.title} <small>{t.items.length}</small></a></li>)}</ul>
+  </nav>
+
+  {themes.map((t) => (
+    <section class="wrap ez-t" id={t.id} aria-labelledby={`h-${t.id}`}>
+      <div class="hd"><h2 id={`h-${t.id}`}>{t.title}</h2><p>{t.line}</p><a href={`/draw/#${t.id}`} aria-label={`Draw the set: ${t.title}`}>Draw this set</a></div>
+      <ul>{t.items.map((w) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={SHOWN[w.id].join('')}/></svg><span>{cap(w.word)}</span></li>)}</ul>
+    </section>
+  ))}
+
+  <section class="wrap ez-faq" aria-labelledby="ez-q">
+    <h2 id="ez-q">Questions</h2>
+    {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    <p class="note">Rather not draw? Take <a href="/hand-drawn-icons/">free hand-drawn icons</a> instead.</p>
+  </section>
+</Base>
+
+<script>
+  const out = document.getElementById('ez-out')!, items = [...document.querySelectorAll('.ez-t li')];
+  let last = -1;
+  document.getElementById('ez-pick')!.addEventListener('click', () => {
+    let i = last;
+    while (i === last) i = Math.floor(Math.random() * items.length);
+    last = i;
+    out.querySelector('path')!.setAttribute('d', items[i].querySelector('path')!.getAttribute('d')!);
+    out.querySelector('b')!.textContent = items[i].querySelector('span')!.textContent;
+    out.hidden = false;
+  });
+</script>
+
+<style>
+  svg path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ez-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 22px; min-height: 84px; }
+  .ez-pick button, .ez-go a { font: 600 1rem/1 var(--sans, inherit); min-height: 48px; padding: 0 22px; border: 0; background: var(--lime); color: var(--indigo); cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+  .ez-pick p { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 1.25rem; }
+  .ez-pick p[hidden] { display: none; }
+  .ez-pick svg { width: 84px; height: 84px; background: #fff; color: var(--indigo); padding: 8px; }
+  h2 { color: var(--indigo); font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0; }
+  .ez-steps { margin-top: 40px; }
+  .sub { color: var(--ink-soft); margin: 6px 0 16px; }
+  .ez-steps ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+  .ez-steps li { background: #fff; padding: 14px 16px 16px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); display: flex; flex-direction: column; }
+  .ez-steps h3 { margin: 0; font-size: 1.1rem; }
+  .ez-steps li p { margin: 2px 0 12px; color: var(--ink-soft); font-size: 0.92rem; flex: 1; }
+  .fr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .fr svg { width: 100%; height: auto; aspect-ratio: 1; background: #f4f2ec; color: var(--indigo); padding: 5px; box-sizing: border-box; }
+  .fr .old { stroke: #b9b2dc; }
+  .ez-go { margin: 22px 0 0; }
+  .ez-nav { margin-top: 56px; }
+  .ez-nav ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ez-nav a { display: inline-flex; gap: 6px; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); text-decoration: none; font-size: 0.92rem; }
+  .ez-nav a:hover { border-color: var(--indigo); }
+  .ez-nav small { font-family: var(--mono); color: var(--coral-deep); }
+  .ez-t { margin-top: 44px; scroll-margin-top: 16px; }
+  .hd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 14px; }
+  .hd p { margin: 0; color: var(--ink-soft); flex: 1; min-width: 180px; }
+  .hd a { font-weight: 600; min-height: 40px; display: inline-flex; align-items: center; }
+  .ez-t ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+  .ez-t li { background: #fff; padding: 12px 8px 10px; text-align: center; font-size: 0.86rem; line-height: 1.25; }
+  .ez-t svg { display: block; width: 64px; height: 64px; margin: 0 auto 8px; color: var(--indigo); }
+  .ez-faq { margin-top: 56px; max-width: 760px; }
+  .ez-faq details { border-top: 1px solid var(--rule); }
+  .ez-faq h2 { margin-bottom: 14px; }
+  .ez-faq summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+  .ez-faq details p { margin: 0 0 16px; color: var(--ink-soft); }
+  .ez-faq .note { border-top: 1px solid var(--rule); padding-top: 14px; font-size: 0.92rem; color: var(--ink-soft); }
+</style>

@@ -36,6 +36,8 @@ Install for Claude Code: the plugin (MCP server plus nine skills) with `claude p
 - [Free tools](https://levni.dev/tools/): [mesh gradient generator](https://levni.dev/tools/mesh-gradient-generator/), [SVG pattern generator](https://levni.dev/tools/svg-pattern-generator/), [blob and wave generator](https://levni.dev/tools/blob-wave-generator/), [OG image generator](https://levni.dev/tools/og-image-generator/)
 - [Gallery](https://levni.dev/gallery/): every image with the scene that drew it
 - [Library](https://levni.dev/library/): the Levni Folio, 1,600+ drawings searchable in English and Turkish; draw the whole library as ink, 3D, ASCII, dots, dot lines or echo
+- [Free hand-drawn icons](https://levni.dev/hand-drawn-icons/): the everyday icons on one page, copy or download each SVG, or all of them as a ZIP (CC BY 4.0)
+- [Easy things to draw](https://levni.dev/easy-things-to-draw/): 700+ simple ideas with pictures, by theme, the first ones step by step
 - Drawing pages: one per drawing at https://levni.dev/library/<name>/ (SVG, every style, the scene line, licence), and shelves at https://levni.dev/library/category/<shelf>/
 - [Drawings in use](https://levni.dev/library/in-use/): the drawings on a blog cover, a README, a Notion page, an empty state, a slide and a welcome card
 
@@ -51,8 +53,6 @@ Install for Claude Code: the plugin (MCP server plus nine skills) with `claude p
 - [Community](https://levni.dev/community/): five ways to add drawings, palettes, brand kits and showcases
 - [Join the crew](https://levni.dev/join/): the Levni letter and the Folio crew Wanted list
 - [Keep it open](https://levni.dev/support/): no Pro tier, nothing locked; four ways to support the commons
-- [About Levni](https://levni.dev/about/): what it is, who makes it (Bora Gökçe, maker of Levni, at Ortak Alan), how it is paid for
-- [How we draw](https://levni.dev/how-we-draw/): where the Folio's drawings come from, how AI is used, the checks, the licence and corrections
 - [About Levni](https://levni.dev/about/): what it is, who makes it (Bora Gökçe, maker of Levni, at Ortak Alan), how it is paid for
 - [How we draw](https://levni.dev/how-we-draw/): where the Folio's drawings come from, how AI is used, the checks, the licence and corrections
 - [Blog](https://levni.dev/blog/): guides and stories, RSS at https://levni.dev/blog/rss.xml

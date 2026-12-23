@@ -54,7 +54,7 @@ export default defineConfig({
         const p = propByUrl.get(item.url);
         if (p) {
           if (propDates.has(p.name)) item.lastmod = propDates.get(p.name);
-          item.img = p.variants.map((note, i) => ({ url: `https://levni.dev/props-svg/${p.name}-${i}.svg`, title: `${human(p.name)} illustration${p.variants.length > 1 ? `, variant ${i}` : ''}`, caption: note }));
+          item.img = p.variants.map((note, i) => ({ url: `https://levni.dev/props-svg/${p.name}-${i}.svg`, title: `${human(p.name)} drawing${p.variants.length > 1 ? `, variant ${i}` : ''}`, caption: note }));
         }
         return item;
       },
