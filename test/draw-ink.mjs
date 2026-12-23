@@ -1,7 +1,7 @@
 // Finger strokes to icon paths (/draw/): size, closing, corners, dots, and a ZIP other tools can open.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PLAIN, close, coach, corners, evenly, hasInk, oddness, iconSvg, isColored, isSparkle, pensOrNone, resample, toIcon, zip, fewer } from '../site/src/lib/draw-ink.mjs';
@@ -87,7 +87,7 @@ assert.ok(fewer(smooth).length < 60, `a ring keeps ${fewer(smooth).length} point
 assert.deepEqual(fewer([[5, 5]]), [[5, 5]]);
 
 // every themed word has its own key, and its article reads right
-const { THEMES, EASY, FIRST, HOW, SHOWN, wordsOf } = await import('../site/src/data/draw-words.ts').catch(() => ({ THEMES: null })); // needs a Node that reads types
+const { THEMES, AGAIN, EASY, FIRST, HOW, SHOWN, wordsOf } = await import('../site/src/data/draw-words.ts').catch(() => ({ THEMES: null })); // needs a Node that reads types
 if (THEMES) {
   const words = THEMES.flatMap(wordsOf), ids = words.map((w) => w.id);
   assert.equal(new Set(ids).size, ids.length, `twice: ${ids.filter((x, i) => ids.indexOf(x) !== i)}`);
@@ -95,7 +95,7 @@ if (THEMES) {
   assert.deepEqual([...EASY].filter((x) => !ids.includes(x)), [], 'easy words that are in no theme');
   // everything that is asked can be shown
   for (const id of EASY) assert.ok(SHOWN[id], `${id} has no lines to go over`);
-  for (const id of FIRST) assert.ok(EASY.has(id) && SHOWN[id] && HOW[id], `${id} comes first: it needs to be easy, with a line example and a how-to`);
+  for (const id of FIRST) assert.ok(EASY.has(id) && SHOWN[id] && AGAIN[id] && HOW[id], `${id} comes first: it needs to be easy, with two ways to draw it and a how-to`);
   const say = (id) => { const w = words.find((x) => x.id === id); return `${w.ask} ${w.word}`; };
   assert.equal(say('unicorn'), 'Draw a unicorn');
   assert.equal(say('x-ray'), 'Draw an X-ray');

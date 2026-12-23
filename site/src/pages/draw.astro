@@ -7,12 +7,12 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { PACKS } from '../data/draw-packs';
-import { EASY, FIRST, HOW, SHOWN, THEMES, wordsOf } from '../data/draw-words';
+import { AGAIN, EASY, FIRST, HOW, SHOWN, THEMES, wordsOf } from '../data/draw-words';
 import props from '../data/props.json';
 
 // a word that is also in the Levni library gets a peek at that drawing
 const known = new Set(props.map((p) => p.name).filter((n) => n !== 'mouse' && n !== 'bolt')); // those two are a computer mouse and lightning
-const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, how: HOW[w.id], pic: known.has(w.id) && !SHOWN[w.id], easy: EASY.has(w.id), first: FIRST.has(w.id), ...(SHOWN[w.id] ? { hints: [SHOWN[w.id]] } : {}) })) }));
+const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, how: HOW[w.id], pic: known.has(w.id) && !SHOWN[w.id], easy: EASY.has(w.id), first: FIRST.has(w.id), ...(SHOWN[w.id] ? { hints: [SHOWN[w.id], AGAIN[w.id]].filter(Boolean) } : {}) })) }));
 const offered = themes.filter((t) => t.items.filter((w) => w.easy).length >= 9); // a poster's worth; the others only keep names for old drawings
 
 import { COLORS } from '../lib/draw-ink.mjs';
@@ -228,11 +228,11 @@ const LOOKS = [
   type Pen = number[]; // [thickness, line colour, fill colour], see draw-ink.mjs
   const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
   const root = $('di');
-  type Item = DrawItem & { of: string; pic?: boolean; easy?: boolean; first?: boolean }; // `of`: the set or theme its drawing is saved with
+  type Item = DrawItem & { of: string; other?: string; pic?: boolean; easy?: boolean; first?: boolean }; // `of`: the set or theme its drawing is saved with
   type Pack = Omit<DrawPack, 'items'> & { items: Item[]; dealt?: boolean };
   const packs: Pack[] = JSON.parse(root.dataset.packs!).map((p: DrawPack) => ({ ...p, items: p.items.map((it) => ({ ...it, of: p.id })) }));
   const themes: Pack[] = JSON.parse(root.dataset.themes!).map((t: any) => ({
-    ...t, line: '', items: t.items.map((it: any, i: number) => ({ ...it, of: t.id, idea: it.how ?? t.lines[i % t.lines.length], hints: it.hints ?? [] })),
+    ...t, line: '', items: t.items.map((it: any, i: number) => ({ ...it, of: t.id, idea: it.how ?? t.lines[i % t.lines.length], other: t.lines[i % t.lines.length], hints: it.hints ?? [] })),
   }));
   const everything = [...packs, ...themes];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -419,12 +419,13 @@ const LOOKS = [
     done.disabled = !drawn;
     const any = !!strokes.length || !!past.length;
     const left = paintGuide();
+    done.classList.toggle('ready', drawn && left === 0);
     aid.textContent = any ? 'Undo' : guided() ? 'Guide off' : 'Show me';
     aid.hidden = !any && !it.hints.length && !it.pic;
     swap.hidden = !!strokes.length || !!saved[it.id] || !spare().length;
     if (slots[at]) slots[at].innerHTML = drawn ? pic(strokes, set.tidy, 2, pens) : ''; // its place below fills in as you draw, at real size
     const said = pack.noSparkles && isSparkle(strokes) ? 'sparkle' : coach(strokes);
-    const tip = (drawn && !(pro && said === 'busy') && TIPS[said]) || (guided() && !any && !drawnSoFar() && `Go over the lines with your ${touch ? 'finger' : 'mouse'}.`) || (drawn && left === 0 && 'That’s all of it. Press Done.') || (it.means ? `Your “${it.means}” icon. ${it.idea}` : it.idea);
+    const tip = (drawn && !(pro && said === 'busy') && TIPS[said]) || (guided() && !any && !drawnSoFar() && `Go over the lines with your ${touch ? 'finger' : 'mouse'}.`) || (drawn && left === 0 && 'That’s all of it. Press Done.') || (it.means ? `Your “${it.means}” icon. ${it.idea}` : (peeks % (it.hints.length || 1) && it.other) || it.idea);
     if ($('di-idea').textContent !== tip) $('di-idea').textContent = tip;
   }
   function setPad(next: Stroke[], nextPens?: Pen[], before: typeof past = []) {
@@ -440,7 +441,7 @@ const LOOKS = [
   const guide = $<SVGGElement>('di-guide'), pin = $<HTMLButtonElement>('di-pin');
   let guideOn = read('levni-draw-guide', true) !== false;
   const guided = () => { const it = pack.items[at]; return guideOn && !!it.hints.length && !saved[it.id]; };
-  let marks: { pale: SVGPathElement; points: [number, number][]; dot: boolean }[] = [];
+  let marks: { pale: SVGPathElement; points: [number, number][]; dot: boolean; did?: boolean }[] = [];
   const guideLine = (d: string, kind: string) => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     el.setAttribute('d', d);
@@ -466,13 +467,27 @@ const LOOKS = [
     const hit = m.points.filter(([x, y]) => inks.some((s) => s.some((p) => Math.hypot(p[0] - x, p[1] - y) < 80)));
     return hit.length >= m.points.length * 0.75;
   };
+  /** A finished line lights up behind your ink. */
+  function cheer(d: string) {
+    navigator.vibrate?.(6);
+    if (calm.matches) return;
+    const glow = guideLine(d, 'glow');
+    glow.addEventListener('animationend', () => glow.remove());
+  }
   /** Moves the guide on to the first line that is still open. Says how many are left, or -1 without a guide. */
   function paintGuide() {
     const it = pack.items[at];
     guide.querySelectorAll('.next, .from').forEach((el) => el.remove());
-    pin.hidden = guided() || !(it.hints.length || it.pic);
+    const n = it.hints.length, trace = guided(), busy = !!strokes.length || !!past.length;
+    pin.hidden = trace ? n < 2 || busy : !n && !it.pic;
+    pin.setAttribute('aria-label', trace ? 'Go over this one instead' : 'Show me how');
+    pin.innerHTML = n ? iconSvg(it.hints[(peeks + +trace) % n], 1.5) + (trace ? '<span>or this</span>' : '') : it.pic ? `<img src="/props-svg/${it.id}-0.svg" alt="" />` : '';
     if (!marks.length) return -1;
-    const open = marks.filter((m) => { const did = gone(m); m.pale.classList.toggle('did', did); return !did; });
+    const open = marks.filter((m) => { const did = gone(m); m.pale.classList.toggle('did', did);
+      if (did && !m.did) cheer(m.pale.getAttribute('d')!);
+      m.did = did;
+      return !did;
+    });
     if (open.length) {
       const d = open[0].pale.getAttribute('d')!, from = open[0].pale.getPointAtLength(0);
       if (!open[0].dot) guideLine(d, 'next').setAttribute('pathLength', '1');
@@ -481,7 +496,6 @@ const LOOKS = [
     return open.length;
   }
   function setGuide(on: boolean) {
-    if (on && !guideOn) peeks++; // a second look shows the other example, if there is one
     guideOn = on;
     write('levni-draw-guide', on);
     showDemo(!on && !drawnSoFar());
@@ -499,7 +513,13 @@ const LOOKS = [
     lookTimer = window.setTimeout(endPeek, 4000);
   }
   const help = () => (pack.items[at].hints.length ? setGuide(!guideOn) : peek());
-  pin.addEventListener('click', () => { if (!goOn) help(); });
+  pin.addEventListener('click', () => {
+    if (goOn) return;
+    if (!guided()) return help();
+    peeks++;
+    layGuide();
+    afterStroke();
+  });
   aid.addEventListener('click', () => {
     if (goOn) return;
     const back = past[past.length - 1];
@@ -714,8 +734,7 @@ const LOOKS = [
     $('di-ask').classList.toggle('long', it.ask.length + it.word.length > 15);
     $('di-ask').parentElement!.style.minHeight = '';
     if (!calm.matches) $('di-ask').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' });
-    peeks = 0;
-    pin.innerHTML = it.hints.length ? iconSvg(it.hints[0], 1.5) : it.pic ? `<img src="/props-svg/${it.id}-0.svg" alt="" />` : '';
+    peeks = Math.floor(Math.random() * it.hints.length); // some get one way to draw it, some the other
     layGuide();
     tool = 'pen'; // fill and erase do nothing on empty paper
     paintKit();
@@ -1300,6 +1319,12 @@ const LOOKS = [
   .di #di-guide .did { opacity: 0.35; }
   .di #di-guide .next { stroke: var(--indigo); stroke-width: 0.45; stroke-dasharray: 1; animation: di-lead 2.2s ease-in-out infinite; }
   @keyframes di-lead { from { stroke-dashoffset: 1; } 65%, 90% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
+  .di #di-guide .glow { stroke: var(--lime); animation: di-glow 0.7s ease-out forwards; }
+  @keyframes di-glow { from { stroke-width: 1.5; } 35% { stroke-width: 3.6; opacity: 1; } to { stroke-width: 2.6; opacity: 0; } }
+  .di #di-done.ready { animation: di-ready 1.1s ease-in-out infinite alternate; }
+  @keyframes di-ready { to { background: #fff; } }
+  .di #di-pin span { position: absolute; inset: auto 0 5px; font: 500 0.68rem/1 var(--mono); text-align: center; text-transform: none; letter-spacing: 0; }
+  .di #di-pin:has(span) { padding: 6px 13px 20px; }
   .di #di-guide .from { stroke: var(--indigo); stroke-width: 1.7; }
   .di .under { position: relative; }
   .di #di-pin { position: absolute; right: 0; top: 0; width: 60px; height: 60px; min-height: 0; padding: 11px; border: 0; background: var(--indigo-deep); color: #fff; }
