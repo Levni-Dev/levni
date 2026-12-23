@@ -1,0 +1,48 @@
+{
+ "name": "chili-pepper",
+ "category": "food",
+ "tags": [
+  "temperature",
+  "spicy",
+  "hot",
+  "sıcaklık",
+  "acı biber"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "curved chili pepper with a green stem",
+   "paths": [
+    {
+     "d": "M31 30 Q52 22 61 38 Q66 70 94 82 Q60 96 38 70 Q24 50 31 30 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M28 28 Q48 20 57 36 Q62 68 91 80 Q56 92 35 68 Q20 48 28 28 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M26 31 Q32 22 43 24 Q52 24 58 34 Q48 36 42 32 Q36 40 26 31 Z",
+     "fill": "green",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M39 23 Q36 12 24 10",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M38 48 Q42 60 50 67",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "name": "life-ring",
+ "category": "places",
+ "tags": [
+  "support",
+  "help",
+  "rescue",
+  "onboarding",
+  "destek",
+  "can simidi"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "life ring with four coral bands and a rope",
+   "paths": [
+    {
+     "d": "M50 10 A40 40 0 1 0 50.1 10 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M41 11 L59 11 L56 33 L44 33 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M41 89 L59 89 L56 67 L44 67 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M11 41 L11 59 L33 56 L33 44 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M89 41 L89 59 L67 56 L67 44 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M41 11 L44 33 M59 11 L56 33 M41 89 L44 67 M59 89 L56 67 M11 41 L33 44 M11 59 L33 56 M89 41 L67 44 M89 59 L67 56",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M50 32 A18 18 0 1 0 50.1 32 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M50 10 A40 40 0 1 0 50.1 10 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

@@ -1,9 +1,10 @@
 ---
-// /hand-drawn-icons/: the everyday icons of the Folio on one page, each with its SVG, and all of them as one ZIP.
-// To add one, put its library name in a group below; the build stops if a name is not in the library.
+// /hand-drawn-icons/: the everyday icons of the Folio on one page. To add one, put its library name in a group below;
+// the build stops if a name is not in the library.
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site';
-import { PROPS, human, isPixel, sourceOf } from '../lib/library';
+import IconPage from '../components/IconPage.astro';
+import { PROPS } from '../lib/library';
+import { iconFaq, iconJsonld } from '../lib/icon-pages';
 
 const GROUPS: [id: string, title: string, names: string][] = [
   ['interface', 'Interface', 'check cross arrow-curved arrow-loop arrow-split bookmark heart star magnifier settings bell link location-pin question exclamation warning-sign infinity hashtag at-sign'],
@@ -17,123 +18,15 @@ const GROUPS: [id: string, title: string, names: string][] = [
   ['health', 'Health and sport', 'heart-pulse stethoscope pill-bottle bandage thermometer tooth glasses soccer-ball basketball tennis-racket barbell trophy medal whistle puzzle-piece'],
   ['media', 'Music, film and books', 'guitar headphones microphone music-notes vinyl radio film-camera clapperboard film-reel ticket palette book'],
 ];
-const groups = GROUPS.map(([id, title, names]) => ({ id, title, items: names.split(' ').map((name) => {
-  const p = PROPS.find((x) => x.name === name);
-  if (!p || isPixel(p) || sourceOf(p)) throw new Error(`hand-drawn-icons: "${name}" is not a hand-inked drawing in the library`);
-  return p;
-}) }));
+const groups = GROUPS.map(([id, title, names]) => ({ id, title, items: names.split(' ').map((name) => ({ name })) }));
 const n = groups.reduce((sum, g) => sum + g.items.length, 0);
-const url = `${SITE.url}/hand-drawn-icons/`;
+const path = '/hand-drawn-icons/';
 const title = 'Free hand-drawn icons (SVG)';
 const description = `${n} free hand-drawn icons in one ink style: arrows, tech, food, travel and more. Copy the SVG or download the whole set. No sign-up, CC BY 4.0.`;
-const faq = [
-  { q: 'Are the icons free for commercial work?', a: 'Yes. They are CC BY 4.0: use them in apps, sites, slides and print, paid work included, and credit “drawings by Ortak Alan” somewhere people can find it.' },
-  { q: 'Are they really drawn by hand?', a: 'They are drawn to look like ink on paper, but not on paper. A person decides what to draw and how it should read, and an AI agent helps write many of the lines as vector paths. No image model is used.' },
-  { q: 'How do I put one on a website?', a: 'Download the SVG and use it like any picture: <img src="coffee-cup.svg" width="64" alt="">. It stays sharp at every size.' },
-  { q: 'The lines look different in my design app. Why?', a: 'The rough edge is an SVG filter inside the file. Browsers draw it; some design apps leave it out and show clean lines instead.' },
-  { q: 'What if the icon I need is missing?', a: `The library has ${PROPS.length.toLocaleString('en')} drawings in all. If it is not there either, draw it yourself with a finger on levni.dev/draw.` },
-];
-const jsonld = [
-  { '@type': 'CollectionPage', name: title, url, description, license: 'https://creativecommons.org/licenses/by/4.0/', isPartOf: { '@type': 'WebSite', url: `${SITE.url}/` } },
-  { '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Library', item: `${SITE.url}/library/` },
-    { '@type': 'ListItem', position: 2, name: 'Hand-drawn icons', item: url },
-  ] },
-  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-];
+const faq = [...iconFaq, { q: 'What if the icon I need is missing?', a: `The library has ${PROPS.length.toLocaleString('en')} drawings in all. If it is not there either, draw it yourself with a finger on levni.dev/draw.` }];
 ---
-<Base title={title} description={description} jsonld={jsonld} og="/og/library.png">
-  <header class="wrap brand-hero">
-    <p class="eyebrow">{n} icons · one ink style</p>
-    <h1>Free <span class="nb">hand-drawn</span> icons</h1>
-    <p class="lede">A wobbly line, a splash of colour, and no two corners the same. Copy one as SVG, or take them all.</p>
-    <p class="hi-cta"><button type="button" id="hi-zip">Download all {n}</button> <span id="hi-note" role="status">SVG files in one ZIP. No sign-up.</span></p>
-  </header>
-
-  <nav class="wrap hi-nav" aria-label="Groups"><ul>{groups.map((g) => <li><a href={`#${g.id}`}>{g.title} <small>{g.items.length}</small></a></li>)}</ul></nav>
-
-  {groups.map((g) => (
-    <section class="wrap hi-g" id={g.id} aria-labelledby={`h-${g.id}`}>
-      <h2 id={`h-${g.id}`}>{g.title}</h2>
-      <ul class="hi-grid">
-        {g.items.map((p) => (
-          <li>
-            <a class="pic" href={`/library/${p.name}/`}><img src={`/props/${p.name}-0.webp`} width="240" height="240" alt={`${human(p.name)} hand-drawn icon`} loading="lazy" decoding="async" /><span>{human(p.name)}</span></a>
-            <p><a href={`/props-svg/${p.name}-0.svg`} download={`${p.name}.svg`} aria-label={`Download ${human(p.name)} as SVG`}>SVG</a><button type="button" data-copy={p.name} aria-label={`Copy the ${human(p.name)} SVG code`}>Copy</button></p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
-
-  <section class="wrap hi-more">
-    <div>
-      <h2>Not this style? Draw your own.</h2>
-      <p>Three icons, one finger, no sign-up. Your wobbly lines come back as a clean set.</p>
-      <p><a class="go" href="/draw/">Draw your icons</a></p>
-    </div>
-    <div>
-      <h2>Need a different icon?</h2>
-      <p>The library has {PROPS.length.toLocaleString('en')} drawings, pixel icons too. Or try another open set.</p>
-      <p><a href="/library/">Search the library</a> <a href="/lists/open-design/#open-icon-sets">Other open icon sets</a></p>
-    </div>
-  </section>
-
-  <section class="wrap hi-faq" aria-labelledby="hi-q">
-    <h2 id="hi-q">Questions</h2>
-    {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-    <p class="note">More on where the drawings come from: <a href="/how-we-draw/">How we draw</a>.</p>
-  </section>
+<Base title={title} description={description} jsonld={iconJsonld(path, title, description, faq)} og="/og/library.png">
+  <IconPage path={path} zip="levni-hand-drawn-icons" eyebrow="one ink style" lede="A wobbly line, a splash of colour, and no two corners the same. Copy one as SVG, or take them all." groups={groups} faq={faq}>
+    <Fragment slot="title">Free <span style="white-space: nowrap">hand-drawn</span> icons</Fragment>
+  </IconPage>
 </Base>
-
-<script>
-  import { zip } from '../lib/draw-ink.mjs';
-  const svg = async (name: string) => { const r = await fetch(`/props-svg/${name}-0.svg`); if (!r.ok) throw new Error(name); return r.text(); };
-  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(await svg(b.dataset.copy!)); b.textContent = 'Copied'; } catch { b.textContent = 'Try SVG'; }
-    setTimeout(() => { b.textContent = 'Copy'; }, 1600);
-  }));
-  const all = document.getElementById('hi-zip') as HTMLButtonElement, note = document.getElementById('hi-note')!;
-  all.addEventListener('click', async () => {
-    all.disabled = true; note.textContent = 'Packing…';
-    try {
-      const names = [...document.querySelectorAll<HTMLElement>('[data-copy]')].map((b) => b.dataset.copy!);
-      const files: Record<string, string> = {};
-      for (let i = 0; i < names.length; i += 12) await Promise.all(names.slice(i, i + 12).map(async (name) => { files[`${name}.svg`] = await svg(name); }));
-      files['LICENSE.txt'] = 'Hand-drawn icons from levni.dev/hand-drawn-icons/\nCC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nCredit: drawings by Ortak Alan\n';
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([zip(files) as BlobPart], { type: 'application/zip' })); a.download = 'levni-hand-drawn-icons.zip'; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-      note.textContent = 'Done. The licence is in the ZIP.';
-    } catch { note.textContent = 'That did not work. Try again, or take them one by one.'; }
-    all.disabled = false;
-  });
-</script>
-
-<style>
-  .nb { white-space: nowrap; }
-  .hi-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 22px 0 0; font-size: 0.92rem; }
-  .hi-cta button, .hi-more .go { font: 600 1rem/1 var(--sans, inherit); min-height: 48px; padding: 0 22px; border: 0; background: var(--lime); color: var(--indigo); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
-  .hi-cta button:disabled { opacity: 0.6; cursor: default; }
-  .hi-nav { margin-top: 24px; }
-  .hi-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .hi-nav a { display: inline-flex; gap: 6px; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); text-decoration: none; font-size: 0.92rem; }
-  .hi-nav a:hover { border-color: var(--indigo); }
-  .hi-nav small { font-family: var(--mono); color: var(--coral-deep); }
-  .hi-g { margin-top: 44px; scroll-margin-top: 16px; }
-  .hi-g h2, .hi-more h2, .hi-faq h2 { color: var(--indigo); font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 14px; }
-  .hi-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 12px; }
-  .hi-grid li { background: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); display: flex; flex-direction: column; }
-  .hi-grid .pic { display: block; color: var(--ink); text-decoration: none; text-align: center; font-size: 0.92rem; flex: 1; }
-  .hi-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #f4f2ec; margin-bottom: 8px; }
-  .hi-grid .pic:hover span { text-decoration: underline; }
-  .hi-grid p { display: flex; justify-content: center; margin: 2px 0 6px; }
-  .hi-grid p a, .hi-grid p button { font: 600 0.74rem/1 var(--mono); color: var(--indigo); background: none; border: 0; padding: 0 12px; min-height: 40px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  .hi-more { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
-  .hi-more p a:not(.go) { margin-right: 16px; }
-  .hi-faq { margin-top: 48px; max-width: 760px; }
-  .hi-faq details { border-top: 1px solid var(--rule); }
-  .hi-faq summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
-  .hi-faq details p { margin: 0 0 16px; color: var(--ink-soft); }
-  .hi-faq .note { border-top: 1px solid var(--rule); padding-top: 14px; font-size: 0.92rem; color: var(--ink-soft); }
-</style>

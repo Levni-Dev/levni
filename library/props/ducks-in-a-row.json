@@ -1,0 +1,61 @@
+{
+ "name": "ducks-in-a-row",
+ "category": "nature",
+ "tags": [
+  "multi-agent",
+  "subagents",
+  "swarm",
+  "ducks",
+  "çoklu ajan",
+  "ördek"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "one big duck with two small ones behind it",
+   "paths": [
+    {
+     "d": "M46 49 Q56 56 66 47 Q61 25 77 25 Q90 26 88 41 Q95 57 84 69 Q56 76 46 49 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M43 47 Q54 54 63 45 Q59 23 75 22 Q88 23 86 39 Q93 55 82 67 Q53 74 43 47 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M87 32 L97 35 L87 40",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M76 33 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M25 59 Q30 62 34 58 Q32 48 40 48 Q47 49 45 57 Q49 65 42 71 Q28 73 25 59 Z",
+     "fill": "tone-mustard",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M4 61 Q9 64 13 60 Q11 50 18 50 Q25 51 24 58 Q28 66 21 71 Q7 74 4 61 Z",
+     "fill": "tone-mustard",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M4 85 Q16 79 28 85 Q40 91 52 85 Q64 79 76 85 Q86 90 95 85",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

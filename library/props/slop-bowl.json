@@ -1,0 +1,60 @@
+{
+ "name": "slop-bowl",
+ "category": "food",
+ "tags": [
+  "ai slop",
+  "goo",
+  "bowl",
+  "çorba",
+  "vıcık"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "bowl with goo running over the rim and a spoon",
+   "paths": [
+    {
+     "d": "M12 50 L92 50 Q88 86 52 88 Q16 86 12 50 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M9 48 L90 48 Q86 84 50 86 Q14 84 9 48 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M66 42 L88 10",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M8 46 Q18 28 34 34 Q46 20 60 33 Q80 28 92 46 L88 52 Q84 70 78 54 L46 53 Q42 78 35 54 L24 53 Q20 64 16 53 Z",
+     "fill": "green",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M38 42 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M56 42 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M30 92 L70 92",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

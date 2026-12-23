@@ -1,0 +1,42 @@
+{
+ "name": "ammonite",
+ "category": "nature",
+ "tags": [
+  "legacy code",
+  "fossil",
+  "old",
+  "fosil",
+  "eski kod"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "coiled fossil shell with ribs",
+   "paths": [
+    {
+     "d": "M56 14 Q90 18 91 54 Q88 90 50 91 Q14 88 14 54 Q18 24 46 24 Z",
+     "fill": "tone-mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M50 90 Q12 88 11 52 Q13 14 50 12 Q88 14 88 50 Q86 76 58 76 Q30 74 29 50 Q32 32 50 31 Q68 33 68 49 Q66 61 53 60 Q44 57 47 49",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M50 90 Q62 90 66 76",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M12 48 L28 50 M20 26 L34 36 M42 13 L46 31 M66 15 L60 33 M84 34 L67 43 M86 60 L67 53 M17 70 L33 62 M32 85 L42 71",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

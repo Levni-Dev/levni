@@ -1,0 +1,43 @@
+{
+ "name": "sleep-mask",
+ "category": "home",
+ "tags": [
+  "dark mode",
+  "night",
+  "sleep",
+  "gece modu",
+  "uyku bandı",
+  "karanlık mod"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "sleep mask with two closed eyelids and a strap",
+   "paths": [
+    {
+     "d": "M14 46 Q-2 24 30 16 M86 46 Q102 24 70 16",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M14 42 Q52 30 92 42 Q98 78 74 80 Q60 80 53 66 Q46 80 32 80 Q8 76 14 42 Z",
+     "fill": "blue",
+     "stroke": "none"
+    },
+    {
+     "d": "M11 40 Q50 28 89 40 Q95 76 71 78 Q57 78 50 64 Q43 78 29 78 Q5 74 11 40 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M22 54 Q31 63 41 54 M59 54 Q69 63 78 54",
+     "fill": "none",
+     "stroke": "white",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

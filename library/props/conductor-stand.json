@@ -1,0 +1,55 @@
+{
+ "name": "conductor-stand",
+ "category": "music",
+ "tags": [
+  "orchestrator",
+  "conductor",
+  "baton",
+  "music stand",
+  "orkestratör",
+  "nota sehpası"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "music stand with a sheet and a baton",
+   "paths": [
+    {
+     "d": "M16 20 L82 20 L78 56 L20 56 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M12 17 L80 17 L75 54 L17 54 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M46 55 L46 84 M46 80 L26 92 M46 80 L66 92",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M26 29 L52 29 M27 40 L46 40",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M56 47 L94 6",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M52 51 L59 43",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 11
+    }
+   ]
+  }
+ ]
+}

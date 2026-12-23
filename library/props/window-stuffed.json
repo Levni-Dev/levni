@@ -1,0 +1,66 @@
+{
+ "name": "window-stuffed",
+ "category": "home",
+ "tags": [
+  "context window",
+  "window",
+  "full",
+  "bağlam penceresi",
+  "pencere"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "sash window with papers piled up behind the glass",
+   "paths": [
+    {
+     "d": "M22 13 L84 13 L84 78 L22 78 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M28 76 L27 56 L52 53 L54 76 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M44 76 L48 44 L74 48 L72 76 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M33 63 L46 62 M54 56 L67 58 M53 65 L65 66",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M18 11 L81 11 L81 76 L18 76 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M50 11 L50 76",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M18 40 L81 40",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M10 84 L90 84",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    }
+   ]
+  }
+ ]
+}

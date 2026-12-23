@@ -1,0 +1,42 @@
+{
+ "name": "battery-flat",
+ "category": "tech",
+ "tags": [
+  "out of tokens",
+  "empty battery",
+  "limit",
+  "token bitti",
+  "boş pil"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "empty battery with one thin coral sliver left",
+   "paths": [
+    {
+     "d": "M20 40 L29 40 L29 66 L20 66 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M12 29 L78 28 Q83 28 83 34 L83 67 Q83 73 78 73 L12 73 Q7 73 7 67 L7 35 Q7 29 12 29 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M93 43 L93 58",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M46 42 L62 59 M62 42 L46 59",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

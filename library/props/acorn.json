@@ -1,0 +1,59 @@
+{
+ "name": "acorn",
+ "category": "nature",
+ "tags": [
+  "cache",
+  "store",
+  "squirrel",
+  "önbellek",
+  "palamut"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "acorn with a crosshatched cap",
+   "paths": [
+    {
+     "d": "M26 46 L80 46 Q82 76 54 92 Q26 76 26 46 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M23 44 L77 44 Q79 74 50 90 Q21 74 23 44 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M17 44 Q20 22 52 21 Q84 22 87 44 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M14 43 Q17 19 50 18 Q83 19 86 43 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M30 40 L40 24 M46 41 L56 23 M62 40 L70 28",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M50 18 Q49 10 56 5",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M35 56 Q37 68 45 76",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

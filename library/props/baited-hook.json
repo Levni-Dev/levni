@@ -1,0 +1,80 @@
+{
+ "name": "baited-hook",
+ "category": "sport",
+ "tags": [
+  "prompt injection",
+  "phishing",
+  "bait",
+  "hook",
+  "olta",
+  "yem",
+  "kanca"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "fish hook hidden in a wedge of cheese",
+   "paths": [
+    {
+     "d": "M66 4 L66 20",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M66 21 A6 6 0 1 0 66.1 21 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M66 34 L66 48",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M14 70 L58 44 L90 56 L90 84 L14 84 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M11 67 L55 41 L87 53 L87 81 L11 81 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M12 67 L86 66",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M34 74 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M70 74 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M56 55 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M50 82 Q50 96 36 95 Q24 94 24 84 M24 84 L18 91",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

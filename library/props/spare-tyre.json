@@ -1,0 +1,75 @@
+{
+ "name": "spare-tyre",
+ "category": "places",
+ "tags": [
+  "backup",
+  "spare",
+  "tire",
+  "wheel",
+  "yedek",
+  "stepne",
+  "lastik"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "spare wheel with a thick tyre and five bolts",
+   "paths": [
+    {
+     "d": "M50 9 A41 41 0 1 0 50.1 9 Z",
+     "fill": "ink",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M50 25 A25 25 0 1 0 50.1 25 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M50 43 A7 7 0 1 0 50.1 43 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M50 34 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M65 45 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M59 63 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M41 63 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M35 45 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M22 30 Q28 21 37 17",
+     "fill": "none",
+     "stroke": "white",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

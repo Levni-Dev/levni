@@ -1,0 +1,48 @@
+{
+ "name": "burning-wall",
+ "category": "tech",
+ "tags": [
+  "firewall",
+  "bricks",
+  "fire",
+  "security",
+  "güvenlik duvarı",
+  "tuğla"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "brick wall with a flame on top",
+   "paths": [
+    {
+     "d": "M52 8 Q74 24 70 42 Q66 50 52 50 Q34 50 34 36 Q36 26 44 24 Q48 18 52 8 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M50 6 Q72 22 68 40 Q64 49 50 49 Q32 49 32 34 Q34 24 42 22 Q46 16 50 6 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M10 52 L94 52 L94 91 L10 91 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M7 49 L91 49 L91 88 L7 88 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M7 62 L91 62 M7 75 L91 75 M34 50 L34 62 M64 50 L64 62 M20 62 L20 75 M49 62 L49 75 M78 62 L78 75 M34 75 L34 88 M64 75 L64 88",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

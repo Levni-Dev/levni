@@ -1,0 +1,67 @@
+{
+ "name": "spy-hat",
+ "category": "tech",
+ "tags": [
+  "ai agent",
+  "spy",
+  "detective",
+  "hat",
+  "glasses",
+  "ajan",
+  "şapka"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "spy hat with a coral band over a pair of dark glasses",
+   "paths": [
+    {
+     "d": "M31 44 L37 17 Q52 25 67 15 L73 44 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M29 45 L31 35 Q52 41 71 34 L74 45 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M28 42 L34 15 Q50 23 65 13 L72 42",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M31 33 Q50 39 69 32",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M8 45 Q50 55 92 43",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M18 64 Q31 58 44 64 Q45 82 31 83 Q18 82 18 64 Z",
+     "fill": "ink",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M56 64 Q69 58 82 64 Q82 82 69 83 Q55 82 56 64 Z",
+     "fill": "ink",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M44 67 Q50 62 56 67",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

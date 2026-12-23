@@ -1,0 +1,43 @@
+{
+ "name": "kettlebell",
+ "category": "sport",
+ "tags": [
+  "training",
+  "weights",
+  "gym",
+  "eğitim",
+  "antrenman",
+  "ağırlık"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "round kettlebell with a thick handle",
+   "paths": [
+    {
+     "d": "M34 45 Q53 38 73 45 Q88 60 80 79 L73 89 L36 89 Q18 70 34 45 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M32 42 Q24 14 50 13 Q76 14 68 42",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    },
+    {
+     "d": "M31 42 Q50 35 69 42 Q86 57 76 77 L69 87 L31 87 L24 77 Q14 57 31 42 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M30 62 Q31 54 37 51",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

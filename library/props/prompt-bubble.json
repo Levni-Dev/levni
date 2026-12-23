@@ -1,0 +1,44 @@
+{
+ "name": "prompt-bubble",
+ "category": "tech",
+ "tags": [
+  "prompt",
+  "speech bubble",
+  "cursor",
+  "ask",
+  "chat",
+  "istem",
+  "konuşma balonu"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "speech bubble with a waiting text cursor and one short line",
+   "paths": [
+    {
+     "d": "M18 19 L88 18 L89 69 L52 70 L36 89 L35 70 L17 70 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M14 16 L85 15 L86 66 L49 67 L33 86 L32 67 L14 67 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M26 42 L52 41",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M64 29 L64 53",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

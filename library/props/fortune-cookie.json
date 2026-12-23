@@ -1,0 +1,49 @@
+{
+ "name": "fortune-cookie",
+ "category": "food",
+ "tags": [
+  "output",
+  "answer",
+  "fortune",
+  "response",
+  "çıktı",
+  "şans kurabiyesi"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "fortune cookie with a paper slip hanging out",
+   "paths": [
+    {
+     "d": "M60 50 L95 60 L91 76 L56 66 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M68 60 L84 65",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M10 60 Q10 22 48 21 Q78 24 78 52 Q66 66 50 50 Q42 86 24 82 Q12 76 10 60 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M7 58 Q7 20 46 18 Q76 21 76 50 Q64 62 47 47 Q40 84 22 80 Q9 74 7 58 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M47 47 Q38 40 34 30",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

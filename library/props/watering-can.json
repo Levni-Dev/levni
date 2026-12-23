@@ -1,0 +1,61 @@
+{
+ "name": "watering-can",
+ "category": "home",
+ "tags": [
+  "streaming",
+  "pour",
+  "water",
+  "garden",
+  "akış",
+  "sulama kabı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "watering can pouring drops",
+   "paths": [
+    {
+     "d": "M35 40 L78 40 L82 88 L33 88 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M32 37 L75 37 L79 86 L29 86 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M31 62 L12 34",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M4 38 L20 27",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M75 42 Q98 42 92 62 Q88 74 78 76",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M38 36 Q42 14 62 16 Q72 20 71 36",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M4 52 L4 59 M13 48 L13 55 M5 72 L5 79 M15 66 L15 73",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

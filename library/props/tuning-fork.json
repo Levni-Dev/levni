@@ -1,0 +1,42 @@
+{
+ "name": "tuning-fork",
+ "category": "music",
+ "tags": [
+  "fine-tuning",
+  "tune",
+  "pitch",
+  "ince ayar",
+  "diyapazon"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "tuning fork ringing",
+   "paths": [
+    {
+     "d": "M36 13 L45 13 L45 45 Q53 53 60 45 L60 13 L69 13 L69 49 Q65 60 57 61 L57 90 L48 90 L48 61 Q38 58 36 49 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M33 10 L42 10 L42 42 Q50 50 58 42 L58 10 L67 10 L67 46 Q63 57 55 59 L55 89 L45 89 L45 59 Q35 56 33 46 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M22 18 Q16 28 22 38 M78 18 Q84 28 78 38",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M11 12 Q2 28 11 44 M89 12 Q98 28 89 44",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

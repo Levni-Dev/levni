@@ -1,0 +1,68 @@
+{
+ "name": "falling-dominoes",
+ "category": "sport",
+ "tags": [
+  "chain of thought",
+  "reasoning",
+  "dominoes",
+  "chain",
+  "akıl yürütme",
+  "domino"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "four dominoes, each tipping the next",
+   "paths": [
+    {
+     "d": "M78 22 L93 22 L93 80 L78 80 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M52 25 L66 20 L82 74 L68 80 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M27 39 L39 29 L67 71 L55 80 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M6 60 L14 47 L52 69 L45 82 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M85.5 36 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M85.5 65 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M80 51 L91 51",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M4 88 L96 88",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

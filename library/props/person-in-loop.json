@@ -1,0 +1,49 @@
+{
+ "name": "person-in-loop",
+ "category": "symbols",
+ "tags": [
+  "human in the loop",
+  "approval",
+  "person",
+  "loop",
+  "insan onayı",
+  "döngü"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "faceless figure inside a round arrow",
+   "paths": [
+    {
+     "d": "M36 74 Q36 53 52 53 Q68 53 69 74 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M50 30 A9 9 0 1 0 50.1 30 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M33 72 Q33 51 50 51 Q66 51 67 72 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M80 27 A40 40 0 1 0 90 53",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M83 9 L82 29 L62 27",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

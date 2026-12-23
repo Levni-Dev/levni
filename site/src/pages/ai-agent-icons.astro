@@ -1,0 +1,67 @@
+---
+// /ai-agent-icons/: AI ideas as things you can see. No sparkles, no robots. `say` is the idea, `name` the drawing in the library.
+import Base from '../layouts/Base.astro';
+import IconPage from '../components/IconPage.astro';
+import { iconFaq, iconJsonld } from '../lib/icon-pages';
+
+const groups = [
+  { id: "agents", title: "Agents at work", items: [
+    { name: 'spy-hat', say: 'Agent', why: "Works for you. Says little." },
+    { name: 'ducks-in-a-row', say: 'Multi-agent', why: "One leads. The rest follow, mostly." },
+    { name: 'conductor-stand', say: 'Orchestrator', why: "Plays nothing. Runs everything." },
+    { name: 'pocket-knife', say: 'Tool use', why: "Forty tools. It opened the corkscrew." },
+    { name: 'power-strip', say: 'Connectors', why: "One more plug. It will be fine." },
+    { name: 'treasure-map', say: 'Planning', why: "A dashed line and a lot of hope." },
+    { name: 'person-in-loop', say: 'Human in the loop', why: "You, clicking Allow." },
+    { name: 'sandbox-shovel', say: 'Sandbox', why: "Dig here. Only here." },
+    { name: 'road-cone', say: 'Guardrails', why: "Please do not drive into the sea." },
+  ] },
+  { id: "talking", title: "Talking to it", items: [
+    { name: 'prompt-bubble', say: 'Prompt', why: "You are a world-class expert in…" },
+    { name: 'house-rules-sign', say: 'System prompt', why: "The rules it read before you came in." },
+    { name: 'goldfish-bowl', say: 'Memory', why: "You told it yesterday." },
+    { name: 'window-stuffed', say: 'Context window', why: "It was big. Then you pasted the PDF." },
+    { name: 'slow-hourglass', say: 'Thinking', why: "Any second now." },
+    { name: 'falling-dominoes', say: 'Chain of thought', why: "One leads to the next. Hopefully." },
+    { name: 'fortune-cookie', say: 'Output', why: "Short, confident, open to reading." },
+    { name: 'watering-can', say: 'Streaming', why: "A little at a time." },
+    { name: 'snail', say: 'Latency', why: "It is on its way." },
+    { name: 'sheet-ghost', say: 'Hallucination', why: "Very confident. Not there." },
+  ] },
+  { id: "models", title: "Models and data", items: [
+    { name: 'black-box', say: 'Model', why: "Nobody is quite sure what is inside." },
+    { name: 'kettlebell', say: 'Training', why: "The same thing, a billion times." },
+    { name: 'tuning-fork', say: 'Fine-tuning', why: "Almost in tune." },
+    { name: 'marble-jar', say: 'Dataset', why: "All kinds. Mostly round." },
+    { name: 'pincushion', say: 'Embeddings', why: "Everything gets a place." },
+    { name: 'token-stack', say: 'Tokens', why: "They go faster than you think." },
+    { name: 'battery-flat', say: 'Out of tokens', why: "Come back at 5 pm." },
+    { name: 'chili-pepper', say: 'Temperature', why: "Turn it up at your own risk." },
+    { name: 'book-lookup', say: 'Retrieval', why: "It looked it up this time." },
+    { name: 'open-crate', say: 'Open weights', why: "The lid is off. Help yourself." },
+    { name: 'hot-toaster', say: 'GPU', why: "Also warms the room." },
+  ] },
+  { id: "life", title: "Life with AI", items: [
+    { name: 'clipboard-checks', say: 'Evals', why: "Two out of three. Ship it?" },
+    { name: 'finish-flag', say: 'Benchmark', why: "First place, on this one track." },
+    { name: 'baited-hook', say: 'Prompt injection', why: "Free cheese is never free." },
+    { name: 'tagged-key', say: 'API key', why: "Do not paste it in the chat." },
+    { name: 'lava-lamp', say: 'Vibe coding', why: "No plan. Nice glow." },
+    { name: 'slop-bowl', say: 'Slop', why: "Plenty for everyone." },
+  ] },
+];
+const n = groups.reduce((sum, g) => sum + g.items.length, 0);
+const path = '/ai-agent-icons/';
+const title = "AI agent icons, no sparkles";
+const description = `${n} free AI icons without a sparkle or a robot: agent, prompt, memory, hallucination, tokens and more. Hand-inked SVG, one ZIP, CC BY 4.0.`;
+const faq = [
+  { q: 'Why no sparkles?', a: 'Because every AI button already has one. A sparkle says “AI is here” but not what it does. A goldfish bowl for memory or a ghost for hallucination says a bit more.' },
+  { q: 'Which AI ideas have an icon?', a: groups.flatMap((g) => g.items.map((i) => i.say)).join(', ') + '.' },
+  ...iconFaq,
+];
+---
+<Base title={title} description={description} jsonld={iconJsonld(path, title, description, faq)} og="/og/library.png">
+  <IconPage path={path} zip="levni-ai-agent-icons" eyebrow="no sparkles, no robots" lede="An agent is a spy hat. A GPU is a toaster. A hallucination is, of course, a ghost." groups={groups} faq={faq}>
+    <Fragment slot="title">AI agent icons, no sparkles</Fragment>
+  </IconPage>
+</Base>

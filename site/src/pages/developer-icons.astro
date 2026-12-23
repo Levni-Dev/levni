@@ -1,0 +1,53 @@
+---
+// /developer-icons/: words developers use every day, as things you can see. `say` is the idea, `name` the drawing in the library.
+import Base from '../layouts/Base.astro';
+import IconPage from '../components/IconPage.astro';
+import { iconFaq, iconJsonld } from '../lib/icon-pages';
+
+const groups = [
+  { id: "code", title: "Writing code", items: [
+    { name: 'forked-twig', say: 'Branch', why: "It looked tidy at first." },
+    { name: 'half-zipper', say: 'Merge', why: "Do not force it." },
+    { name: 'marked-page', say: 'Code review', why: "One small comment." },
+    { name: 'fly-swatter', say: 'Bug fix', why: "It moved." },
+    { name: 'rubber-duck', say: 'Rubber duck', why: "Listens. Never interrupts." },
+    { name: 'test-tubes', say: 'Tests', why: "Two pass. One is thinking about it." },
+    { name: 'spaghetti-bowl', say: 'Spaghetti code', why: "Pull one end and see." },
+    { name: 'wobbly-tower', say: 'Tech debt', why: "Do not touch the bottom one." },
+    { name: 'ammonite', say: 'Legacy code', why: "Old, and still holding." },
+  ] },
+  { id: "ship", title: "Shipping it", items: [
+    { name: 'skateboard', say: 'MVP', why: "It rolls. That is enough." },
+    { name: 'signpost', say: 'Roadmap', why: "Both ways are Q3." },
+    { name: 'growing-snowball', say: 'Scope creep', why: "It started as a button." },
+    { name: 'conveyor-belt', say: 'Pipeline', why: "Step 4 of 9." },
+    { name: 'paper-boat', say: 'Ship it', why: "On a Friday, too." },
+    { name: 'boomerang', say: 'Rollback', why: "Back already?" },
+  ] },
+  { id: "run", title: "Keeping it up", items: [
+    { name: 'standing-stone', say: 'Monolith', why: "One piece. Still standing." },
+    { name: 'beehive', say: 'Microservices', why: "Busy. Do not shake." },
+    { name: 'acorn', say: 'Cache', why: "Saved for later. Forgot where." },
+    { name: 'burning-wall', say: 'Firewall', why: "The name was always odd." },
+    { name: 'warning-siren', say: 'Incident', why: "Of course it is 3 am." },
+    { name: 'spare-tyre', say: 'Backup', why: "When did we last check it?" },
+    { name: 'life-ring', say: 'Support', why: "Have you tried a refresh?" },
+    { name: 'bitten-cookie', say: 'Cookies', why: "Accept all." },
+    { name: 'sleep-mask', say: 'Dark mode', why: "For eyes and for moods." },
+  ] },
+];
+const n = groups.reduce((sum, g) => sum + g.items.length, 0);
+const path = '/developer-icons/';
+const title = "Free developer icons, hand-drawn (SVG)";
+const description = `${n} free developer icons with a sense of humour: branch, merge, tech debt, legacy code, rollback, MVP. Hand-inked SVG, one ZIP, CC BY 4.0.`;
+const faq = [
+  { q: 'Do you have logos of languages and tools?', a: 'No, Levni does not draw logos. For those, look at Devicon or SVGL in our list of open icon sets.' },
+  { q: 'Which ideas have an icon?', a: groups.flatMap((g) => g.items.map((i) => i.say)).join(', ') + '.' },
+  ...iconFaq,
+];
+---
+<Base title={title} description={description} jsonld={iconJsonld(path, title, description, faq)} og="/og/library.png">
+  <IconPage path={path} zip="levni-developer-icons" eyebrow="for README files, docs and slides" lede="Tech debt is a tower about to fall. Legacy code is a fossil. You know the rest." groups={groups} faq={faq}>
+    <Fragment slot="title">Developer icons</Fragment>
+  </IconPage>
+</Base>

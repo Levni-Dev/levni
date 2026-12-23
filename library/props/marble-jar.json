@@ -1,0 +1,63 @@
+{
+ "name": "marble-jar",
+ "category": "home",
+ "tags": [
+  "dataset",
+  "data",
+  "jar",
+  "samples",
+  "veri seti",
+  "kavanoz",
+  "bilye"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "glass jar half full of marbles",
+   "paths": [
+    {
+     "d": "M28 24 Q17 32 17 45 L17 80 Q18 90 28 90 L72 90 Q82 90 83 80 L83 45 Q83 32 72 24 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M26 12 L74 12 L74 23 L26 23 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M31 68 A8 8 0 1 0 31.1 68 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M50 69 A8 8 0 1 0 50.1 69 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M69 68 A8 8 0 1 0 69.1 68 Z",
+     "fill": "green",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M41 52 A8 8 0 1 0 41.1 52 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M60 52 A8 8 0 1 0 60.1 52 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

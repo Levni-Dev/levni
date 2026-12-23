@@ -1,0 +1,67 @@
+{
+ "name": "open-crate",
+ "category": "places",
+ "tags": [
+  "open weights",
+  "open source",
+  "crate",
+  "free",
+  "açık kaynak",
+  "sandık"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "wooden crate with the front board off",
+   "paths": [
+    {
+     "d": "M16 34 L88 34 L88 88 L16 88 Z",
+     "fill": "tone-mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M13 31 L85 31 L85 86 L13 86 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M14 49 L84 49 M14 67 L84 67",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M8 22 L74 6 L78 17 L12 33 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M21 40 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M77 40 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M21 77 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M77 77 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

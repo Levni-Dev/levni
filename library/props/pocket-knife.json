@@ -1,0 +1,61 @@
+{
+ "name": "pocket-knife",
+ "category": "home",
+ "tags": [
+  "tool use",
+  "tools",
+  "multitool",
+  "penknife",
+  "araç kullanımı",
+  "çakı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "open pocket knife with a blade, a corkscrew and a small hook",
+   "paths": [
+    {
+     "d": "M20 61 Q20 51 31 51 L78 51 Q90 52 90 62 Q90 73 78 73 L31 73 Q20 72 20 61 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M26 49 L10 22 Q26 18 42 48",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M56 48 L56 38 Q63 36 56 31 Q49 27 56 23 Q63 20 56 14",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M76 49 L86 28 Q88 18 78 20",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M16 59 Q16 49 27 49 L75 48 Q87 49 87 59 Q87 70 75 71 L27 71 Q16 70 16 59 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M30 60 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M73 60 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

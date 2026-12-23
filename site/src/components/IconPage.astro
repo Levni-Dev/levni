@@ -1,0 +1,112 @@
+---
+// The body of an icon page: groups of library drawings with SVG, Copy and one ZIP, then links and questions.
+// Used by /hand-drawn-icons/, /ai-agent-icons/ and /developer-icons/. `say` names the idea when it is not the drawing's own name.
+import { PROPS, human, isPixel, sourceOf } from '../lib/library';
+export interface Icon { name: string; say?: string; why?: string }
+interface Props { path: string; zip: string; eyebrow: string; lede: string; groups: { id: string; title: string; items: Icon[] }[]; faq: { q: string; a: string }[] }
+const { path, zip, eyebrow, lede, groups, faq } = Astro.props;
+const items = groups.flatMap((g) => g.items), n = items.length;
+for (const { name } of items) {
+  const p = PROPS.find((x) => x.name === name);
+  if (!p || isPixel(p) || sourceOf(p)) throw new Error(`${path}: "${name}" is not a hand-inked drawing in the library`);
+}
+const title = (i: Icon) => i.say || human(i.name);
+const file = (i: Icon) => (i.say || i.name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const PAGES = [['/hand-drawn-icons/', 'Everyday icons'], ['/ai-agent-icons/', 'AI agent icons'], ['/developer-icons/', 'Developer icons']].filter(([p]) => p !== path);
+---
+<header class="wrap brand-hero">
+  <p class="eyebrow">{n} icons · {eyebrow}</p>
+  <h1><slot name="title" /></h1>
+  <p class="lede">{lede}</p>
+  <p class="hi-cta"><button type="button" id="hi-zip" data-zip={zip} data-page={`levni.dev${path}`}>Download all {n}</button> <span id="hi-note" role="status">SVG files in one ZIP. No sign-up.</span></p>
+</header>
+
+<nav class="wrap hi-nav" aria-label="Groups"><ul>{groups.map((g) => <li><a href={`#${g.id}`}>{g.title} <small>{g.items.length}</small></a></li>)}</ul></nav>
+
+{groups.map((g) => (
+  <section class="wrap hi-g" id={g.id} aria-labelledby={`h-${g.id}`}>
+    <h2 id={`h-${g.id}`}>{g.title}</h2>
+    <ul class:list={['hi-grid', { said: g.items[0].why }]}>
+      {g.items.map((i) => (
+        <li>
+          <a class="pic" href={`/library/${i.name}/`}><img src={`/props/${i.name}-0.webp`} width="240" height="240" alt={i.say ? `${i.say} icon: ${human(i.name).toLowerCase()}` : `${human(i.name)} hand-drawn icon`} loading="lazy" decoding="async" /><span>{title(i)}</span></a>
+          {i.why && <p class="why">{i.why}</p>}
+          <p class="get"><a href={`/props-svg/${i.name}-0.svg`} download={`${file(i)}.svg`} aria-label={`Download ${title(i)} as SVG`}>SVG</a><button type="button" data-copy={i.name} data-file={file(i)} aria-label={`Copy the ${title(i)} SVG code`}>Copy</button></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+
+<section class="wrap hi-more">
+  <div>
+    <h2>Not this style? Draw your own.</h2>
+    <p>Three icons, one finger, no sign-up. Your wobbly lines come back as a clean set.</p>
+    <p><a class="go" href="/draw/">Draw your icons</a></p>
+  </div>
+  <div>
+    <h2>More icons</h2>
+    <p>The library has {PROPS.length.toLocaleString('en')} drawings, pixel icons too. Or try another open set.</p>
+    <p>{PAGES.map(([href, t]) => <a href={href}>{t}</a>)}<a href="/library/">Search the library</a><a href="/lists/open-design/#open-icon-sets">Other open icon sets</a></p>
+  </div>
+</section>
+
+<section class="wrap hi-faq" aria-labelledby="hi-q">
+  <h2 id="hi-q">Questions</h2>
+  {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  <p class="note">More on where the drawings come from: <a href="/how-we-draw/">How we draw</a>.</p>
+</section>
+
+<script>
+  import { zip } from '../lib/draw-ink.mjs';
+  const svg = async (name: string) => { const r = await fetch(`/props-svg/${name}-0.svg`); if (!r.ok) throw new Error(name); return r.text(); };
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(await svg(b.dataset.copy!)); b.textContent = 'Copied'; } catch { b.textContent = 'Try SVG'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+  }));
+  const all = document.getElementById('hi-zip') as HTMLButtonElement, note = document.getElementById('hi-note')!;
+  all.addEventListener('click', async () => {
+    all.disabled = true; note.textContent = 'Packing…';
+    try {
+      const icons = [...document.querySelectorAll<HTMLElement>('[data-copy]')].map((b) => [b.dataset.copy!, b.dataset.file!]);
+      const files: Record<string, string> = {};
+      for (let i = 0; i < icons.length; i += 12) await Promise.all(icons.slice(i, i + 12).map(async ([name, file]) => { files[`${file}.svg`] = await svg(name); }));
+      files['LICENSE.txt'] = `Icons from ${all.dataset.page}\nCC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nCredit: drawings by Ortak Alan\n`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([zip(files) as BlobPart], { type: 'application/zip' })); a.download = `${all.dataset.zip}.zip`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      note.textContent = 'Done. The licence is in the ZIP.';
+    } catch { note.textContent = 'That did not work. Try again, or take them one by one.'; }
+    all.disabled = false;
+  });
+</script>
+
+<style>
+  .hi-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 22px 0 0; font-size: 0.92rem; }
+  .hi-cta button, .hi-more .go { font: 600 1rem/1 var(--sans, inherit); min-height: 48px; padding: 0 22px; border: 0; background: var(--lime); color: var(--indigo); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+  .hi-cta button:disabled { opacity: 0.6; cursor: default; }
+  .hi-nav { margin-top: 24px; }
+  .hi-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hi-nav a { display: inline-flex; gap: 6px; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); text-decoration: none; font-size: 0.92rem; }
+  .hi-nav a:hover { border-color: var(--indigo); }
+  .hi-nav small { font-family: var(--mono); color: var(--coral-deep); }
+  .hi-g { margin-top: 44px; scroll-margin-top: 16px; }
+  .hi-g h2, .hi-more h2, .hi-faq h2 { color: var(--indigo); font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 14px; }
+  .hi-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 12px; }
+  .hi-grid li { background: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); display: flex; flex-direction: column; }
+  .hi-grid .pic { display: block; color: var(--ink); text-decoration: none; text-align: center; font-size: 0.92rem; flex: 1; }
+  .hi-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #f4f2ec; margin-bottom: 8px; }
+  .hi-grid .pic:hover span { text-decoration: underline; }
+  .hi-grid .get { display: flex; justify-content: center; margin: 2px 0 6px; }
+  .hi-grid .get a, .hi-grid .get button { font: 600 0.74rem/1 var(--mono); color: var(--indigo); background: none; border: 0; padding: 0 12px; min-height: 40px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .hi-grid.said { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); }
+  .said .pic { flex: none; font-weight: 600; }
+  .hi-grid .why { margin: 2px 12px 0; text-align: center; font-size: 0.84rem; line-height: 1.35; color: var(--ink-soft); flex: 1; }
+  .hi-more { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+  .hi-more p a:not(.go) { display: inline-block; margin: 0 16px 8px 0; }
+  .hi-faq { margin-top: 48px; max-width: 760px; }
+  .hi-faq details { border-top: 1px solid var(--rule); }
+  .hi-faq summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+  .hi-faq details p { margin: 0 0 16px; color: var(--ink-soft); }
+  .hi-faq .note { border-top: 1px solid var(--rule); padding-top: 14px; font-size: 0.92rem; color: var(--ink-soft); }
+</style>

@@ -1,0 +1,61 @@
+{
+ "name": "wobbly-tower",
+ "category": "sport",
+ "tags": [
+  "tech debt",
+  "blocks",
+  "unstable",
+  "teknik borç",
+  "kule"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "tower of wooden blocks about to fall",
+   "paths": [
+    {
+     "d": "M24 76 L74 76 L74 90 L24 90 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M30 61 L78 62 L78 75 L30 75 Z",
+     "fill": "tone-mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M24 46 L56 48 L55 61 L23 59 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M36 32 L84 38 L82 51 L34 45 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M40 16 L88 25 L85 38 L37 29 Z",
+     "fill": "tone-mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M12 90 L90 90",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M14 22 Q8 30 12 38 M24 14 Q17 24 22 34",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

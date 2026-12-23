@@ -1,0 +1,55 @@
+{
+ "name": "marked-page",
+ "category": "books",
+ "tags": [
+  "code review",
+  "feedback",
+  "red pen",
+  "inceleme",
+  "kırmızı kalem"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "page with a red circle and a pencil",
+   "paths": [
+    {
+     "d": "M12 10 L66 10 L66 90 L12 90 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M22 24 L54 24 M22 38 L46 38 M22 70 L44 70",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M20 54 Q22 44 40 45 Q58 46 56 55 Q52 64 36 63 Q20 62 20 54 Z",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 6
+    },
+    {
+     "d": "M28 54 L46 54",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M58 70 L84 28 L95 35 L69 77 L56 83 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M80 35 L91 42",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

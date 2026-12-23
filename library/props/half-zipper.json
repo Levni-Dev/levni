@@ -1,0 +1,53 @@
+{
+ "name": "half-zipper",
+ "category": "home",
+ "tags": [
+  "merge",
+  "zip",
+  "join",
+  "birleştir",
+  "fermuar"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "zipper closed half way",
+   "paths": [
+    {
+     "d": "M16 10 L42 10 L52 48 L52 92 L16 92 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M88 10 L62 10 L52 48 L52 92 L88 92 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M13 8 L36 8 L49 48 L49 91 M87 8 L64 8 L51 48",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M38 18 L46 16 M42 30 L49 28 M62 18 L54 16 M58 30 L51 28",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M43 62 L57 62 M43 72 L57 72 M43 82 L57 82",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M42 42 L58 42 L56 56 L44 56 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

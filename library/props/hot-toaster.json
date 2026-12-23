@@ -1,0 +1,61 @@
+{
+ "name": "hot-toaster",
+ "category": "home",
+ "tags": [
+  "gpu",
+  "heat",
+  "toaster",
+  "compute",
+  "ekran kartı",
+  "tost makinesi"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "toaster with a slice popping up and heat above it",
+   "paths": [
+    {
+     "d": "M34 42 L34 24 Q32 14 44 15 L58 15 Q70 14 67 25 L67 42 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M16 46 Q17 40 26 40 L78 40 Q88 40 89 48 L89 84 L16 84 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M12 45 Q13 38 22 38 L76 38 Q85 38 86 46 L86 82 L12 82 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M20 83 L20 91 M78 83 L78 91",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M86 54 L95 54",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M26 66 L50 66",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M20 14 Q15 21 20 28 M82 12 Q77 20 82 28",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

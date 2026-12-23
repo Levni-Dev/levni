@@ -1,0 +1,67 @@
+{
+ "name": "pincushion",
+ "category": "home",
+ "tags": [
+  "embeddings",
+  "vectors",
+  "pins",
+  "needle",
+  "iğnelik",
+  "vektör"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "round pincushion with five pins in it",
+   "paths": [
+    {
+     "d": "M16 66 Q18 46 53 45 Q88 47 88 68 Q86 90 53 90 Q17 90 16 66 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M30 48 L21 22 M43 44 L40 14 M56 44 L62 20 M70 48 L84 26",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M13 65 Q15 43 50 42 Q85 44 86 66 Q84 88 50 88 Q14 87 13 65 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M50 43 Q44 64 50 87 M20 58 Q50 72 80 58",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M20 14 A5 5 0 1 0 20.1 14 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M40 6 A5 5 0 1 0 40.1 6 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M63 12 A5 5 0 1 0 63.1 12 Z",
+     "fill": "green",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M86 18 A5 5 0 1 0 86.1 18 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

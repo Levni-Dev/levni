@@ -1,0 +1,53 @@
+{
+ "name": "snail",
+ "category": "nature",
+ "tags": [
+  "latency",
+  "slow",
+  "gecikme",
+  "yavaş",
+  "salyangoz"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "snail with a big spiral shell",
+   "paths": [
+    {
+     "d": "M8 84 L78 84 Q93 82 92 62 L90 48 L80 50 Q82 68 68 72 L20 76 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M6 85 L78 85 Q93 83 91 60 Q89 48 80 50 Q74 52 76 62 Q74 72 66 73",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M81 49 L77 34 M88 50 L93 36",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M47 24 A27 27 0 1 0 47.1 24 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M44 21 A27 27 0 1 0 44.1 21 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M44 62 Q30 60 32 47 Q36 35 49 38 Q59 44 53 53 Q47 57 43 50",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

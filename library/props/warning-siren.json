@@ -1,0 +1,49 @@
+{
+ "name": "warning-siren",
+ "category": "law",
+ "tags": [
+  "incident",
+  "alert",
+  "on call",
+  "siren",
+  "alarm",
+  "olay"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "round siren with light rays",
+   "paths": [
+    {
+     "d": "M28 66 L28 48 Q30 28 53 28 Q76 30 76 49 L76 66 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M25 64 L25 46 Q27 25 50 25 Q73 27 74 46 L74 64 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M15 66 L85 66 L85 84 L15 84 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M38 56 L38 46 Q40 38 48 37",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M50 6 L50 14 M18 16 L25 24 M82 16 L75 24 M5 42 L14 44 M95 42 L86 44",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "standing-stone",
+ "category": "places",
+ "tags": [
+  "monolith",
+  "menhir",
+  "stone",
+  "monolit",
+  "dikilitaş"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "one tall standing stone on grass",
+   "paths": [
+    {
+     "d": "M34 86 L38 18 Q52 6 68 20 L76 86 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M30 85 L35 16 Q48 4 64 17 L73 85 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M46 28 L42 48 M58 40 L61 58",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M6 88 L94 88",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M14 86 L11 76 M20 86 L22 74 M82 86 L80 74 M88 86 L92 77",
+     "fill": "none",
+     "stroke": "green",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

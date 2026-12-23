@@ -1,0 +1,60 @@
+{
+ "name": "growing-snowball",
+ "category": "nature",
+ "tags": [
+  "scope creep",
+  "snowball",
+  "bigger",
+  "kartopu",
+  "kapsam"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "snowball rolling down a slope, bigger each time",
+   "paths": [
+    {
+     "d": "M6 40 L94 90",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M17 27 A7 7 0 1 0 17.1 27 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M36 27 A11 11 0 1 0 36.1 27 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M71 24 A23 23 0 1 0 71.1 24 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M68 22 A23 23 0 1 0 68.1 22 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M57 40 Q61 31 70 30 M68 59 Q77 58 81 50",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M8 62 L20 69 M16 78 L34 88",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

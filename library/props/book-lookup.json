@@ -1,0 +1,55 @@
+{
+ "name": "book-lookup",
+ "category": "books",
+ "tags": [
+  "retrieval",
+  "rag",
+  "search",
+  "magnifier",
+  "arama",
+  "kitap"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "open book with a magnifying glass over the right page",
+   "paths": [
+    {
+     "d": "M10 19 Q30 12 48 23 L48 72 Q30 63 10 69 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M7 16 Q28 9 46 21 Q64 9 86 16 L86 66 Q64 60 46 70 Q28 60 7 67 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M46 21 L46 70",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M16 30 L35 33 M16 42 L35 45 M56 28 L74 25",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M67 35 A18 18 0 1 0 67.1 35 Z",
+     "fill": "tone-mustard",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M80 67 L94 87",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 12
+    }
+   ]
+  }
+ ]
+}

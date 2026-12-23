@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="340 76 520 520">
+<defs>
+  <filter id="crayon" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="673" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="wobble"/>
+    <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="10" result="tooth"/>
+    <feDisplacementMap in="w1" in2="tooth" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="w2"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1 0.8" numOctaves="2" seed="16" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.0 2.3" result="speckle"/>
+    <feComposite in="w2" in2="speckle" operator="in" result="inked"/>
+    <!-- ink mottle: faint horizontal streaks where the drum laid down a little less ink, as on a riso print -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.003 0.035" numOctaves="2" seed="34" result="mot"/>
+    <feColorMatrix in="mot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.55 0 0 0 0.74" result="mota"/>
+    <feComposite in="inked" in2="mota" operator="in"/>
+  </filter>
+  <filter id="paper" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="673">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="24" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0.06 0"/>
+  </filter></defs>
+<rect width="1200" height="673" fill="#F4F2EC"/>
+<rect width="1200" height="673" filter="url(#paper)"/>
+<!--levni:body--><g filter="url(#crayon)">
+<g transform="translate(370 106) scale(4.6)"><path d="M47 15 L62 15 L83 80 L27 80 Z" fill="#F2603F" transform="translate(0.13 -0.60)"/><path d="M40 38 L68 37 L73 52 L35 53 Z" fill="#F4F2EC"/><path d="M66.1,41.3L66.3,43.6L66.9,45.7L67.5,47.8L68.1,49.9L68.8,52L69.4,54.1L70,56.2L70.6,58.3L71.3,60.4L71.9,62.5L72.5,64.6L73.2,66.7L73.8,68.8L74.5,70.9L75.1,73L75.8,75.1L76.5,77.2L77.3,78.5L75.8,78.1L73.7,78.1L71.5,78.2L69.4,78.2L67.2,78.2L65.1,78.2L62.9,78.3L60.8,78.3L58.6,78.3L56.5,78.3L54.3,78.3L52.2,78.3L50,78.3L47.8,78.3L45.7,78.3L43.5,78.2L41.4,78.2L39.2,78.2L37.1,78.2L34.9,78.2L32.8,78.2L30.6,78.2L28.5,78.1L26.3,78.1L24.2,78.2L22.8,79.2L43.8,12.3L45,12.8L47,12.8L49,12.8L51,12.8L53,12.8L55,12.8L56.5,12.6L56.9,14.3L57.6,16.4L58.2,18.5L58.9,20.6L59.5,22.7L60.2,24.8L60.8,26.9L61.5,29L62.1,31.1L62.8,33.2L63.4,35.3L64.1,37.4L64.8,39.5L65.4,41.4L66.3,43.7L67.1,46.2L68,47.2L68.2,47.2L68.4,45.8L67.7,43.2L66.9,40.9L66.3,39L65.7,36.9L65,34.8L64.4,32.7L63.7,30.6L63,28.5L62.4,26.4L61.7,24.3L61,22.2L60.4,20.1L59.7,18.1L59,16L58.4,13.9L57.5,11.4L55,11.2L53,11.2L51,11.2L49,11.2L47,11.2L45,11.2L42.2,11.7L21.2,78.8L24.2,79.8L26.3,79.9L28.5,79.9L30.6,79.8L32.8,79.8L34.9,79.8L37.1,79.8L39.2,79.8L41.4,79.8L43.5,79.8L45.7,79.7L47.8,79.7L50,79.7L52.2,79.7L54.3,79.7L56.5,79.7L58.6,79.7L60.8,79.7L62.9,79.7L65.1,79.8L67.2,79.8L69.4,79.8L71.5,79.8L73.7,79.9L75.8,79.9L78.7,79.5L78.2,76.6L77.6,74.5L76.9,72.4L76.3,70.3L75.6,68.3L74.9,66.2L74.3,64.1L73.6,62L72.9,59.9L72.2,57.8L71.5,55.7L70.9,53.6L70.2,51.6L69.5,49.5L68.8,47.4L68.1,45.3L67.4,43.2L66.3,41.3Z" fill="#0A3FB0"/><path d="M36,36.1L38.2,36.3L40.3,36.4L42.5,36.4L44.6,36.4L46.8,36.3L48.9,36.1L51.1,36.1L53.3,36L55.4,35.9L57.6,35.7L59.7,35.5L61.9,35.4L64,35.1L64,34.9L61.8,34.8L59.7,34.8L57.5,34.8L55.4,34.8L53.2,34.8L51.1,34.8L48.9,34.9L46.7,35L44.6,35L42.4,35.1L40.3,35.3L38.1,35.5L36,35.9Z" fill="#0A3FB0"/><path d="M31,52.1L33.1,52.3L35.2,52.3L37.3,52.3L39.5,52.2L41.6,52.2L43.7,52.2L45.8,52.2L47.9,52.1L50,52L52.1,52L54.2,51.9L56.3,51.9L58.5,51.9L60.6,51.8L62.7,51.8L64.8,51.6L66.9,51.4L69,51.1L69,50.9L66.9,50.7L64.8,50.6L62.7,50.6L60.5,50.6L58.4,50.7L56.3,50.8L54.2,50.9L52.1,50.9L50,51L47.9,51L45.8,51.1L43.7,51.2L41.5,51.3L39.4,51.4L37.3,51.4L35.2,51.5L33.1,51.6L31,51.9Z" fill="#0A3FB0"/><path d="M8,85.1L10.2,85.4L12.3,85.5L14.5,85.6L16.6,85.7L18.8,85.8L20.9,85.9L23.1,86L25.2,86L27.4,86.1L29.5,86.1L31.7,86.1L33.8,86.1L36,86.1L38.2,86.1L40.3,86.1L42.5,86.1L44.6,86.1L46.8,86.1L48.9,86.1L51.1,86.1L53.2,86.2L55.4,86.2L57.5,86.1L59.7,86.1L61.8,86L64,86L66.2,85.9L68.3,85.8L70.5,85.7L72.6,85.7L74.8,85.7L76.9,85.6L79.1,85.6L81.2,85.6L83.4,85.6L85.5,85.6L87.7,85.5L89.8,85.4L92,85.1L92,84.9L89.8,84.6L87.7,84.5L85.5,84.4L83.4,84.4L81.2,84.4L79.1,84.4L76.9,84.4L74.8,84.3L72.6,84.3L70.5,84.3L68.3,84.2L66.2,84.1L64,84L61.8,84L59.7,83.9L57.5,83.9L55.4,83.8L53.2,83.8L51.1,83.9L48.9,83.9L46.8,83.9L44.6,83.9L42.5,83.9L40.3,83.9L38.2,83.9L36,83.9L33.8,83.9L31.7,83.9L29.5,83.9L27.4,83.9L25.2,84L23.1,84L20.9,84.1L18.8,84.2L16.6,84.3L14.5,84.4L12.3,84.5L10.2,84.6L8,84.9Z" fill="#0A3FB0"/></g>
+</g><!--/levni:body-->
+</svg>

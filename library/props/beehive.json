@@ -1,0 +1,67 @@
+{
+ "name": "beehive",
+ "category": "nature",
+ "tags": [
+  "microservices",
+  "bees",
+  "swarm",
+  "hive",
+  "mikroservis",
+  "arı kovanı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "round woven beehive with one bee",
+   "paths": [
+    {
+     "d": "M32 20 Q54 8 74 20 Q92 48 86 88 L20 88 Q14 48 32 20 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M29 17 Q50 5 71 17 Q90 46 83 86 L17 86 Q10 46 29 17 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M24 30 Q50 40 76 30 M17 48 Q50 58 83 48 M16 67 L36 70 M64 70 L84 67",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M40 86 L40 76 Q50 64 60 76 L60 86 Z",
+     "fill": "ink",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M84 20 Q82 10 88 8 Q93 12 89 20 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M79 23 Q88 14 96 23 Q88 32 79 23 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M74 34 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M80 38 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    }
+   ]
+  }
+ ]
+}

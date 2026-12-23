@@ -1,0 +1,60 @@
+{
+ "name": "sandbox-shovel",
+ "category": "home",
+ "tags": [
+  "sandbox",
+  "play",
+  "safe",
+  "shovel",
+  "kum havuzu",
+  "kürek"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "wooden sandbox with a sand pile and a small shovel",
+   "paths": [
+    {
+     "d": "M14 62 Q34 26 58 44 Q74 48 88 62 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M12 60 Q32 24 56 42 Q72 46 86 60",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M74 52 L88 16",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M81 13 L95 19",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M9 63 L95 63 L95 89 L9 89 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M6 60 L92 60 L92 87 L6 87 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M7 74 L91 74",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

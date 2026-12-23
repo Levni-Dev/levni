@@ -1,0 +1,66 @@
+{
+ "name": "house-rules-sign",
+ "category": "home",
+ "tags": [
+  "system prompt",
+  "rules",
+  "instructions",
+  "kurallar",
+  "tabela"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "wooden rules board hanging from a nail",
+   "paths": [
+    {
+     "d": "M50 12 L20 34 M50 12 L80 34",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M50 11 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 11
+    },
+    {
+     "d": "M13 37 L93 35 L92 90 L15 91 Z",
+     "fill": "tone-mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M9 34 L90 32 L89 87 L11 88 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M22 47 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M22 61 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M22 75 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M34 47 L76 46 M34 61 L68 60 M34 75 L74 74",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

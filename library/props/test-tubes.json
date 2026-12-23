@@ -1,0 +1,64 @@
+{
+ "name": "test-tubes",
+ "category": "health",
+ "tags": [
+  "tests",
+  "unit test",
+  "lab",
+  "testler",
+  "deney tüpü"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "rack with three test tubes",
+   "paths": [
+    {
+     "d": "M22 14 L36 14 L36 64 Q29 74 22 64 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M43 14 L57 14 L57 64 Q50 74 43 64 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M64 14 L78 14 L78 64 Q71 74 64 64 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M24 44 L34 44 L34 62 Q29 69 24 62 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M45 34 L55 34 L55 62 Q50 69 45 62 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M66 52 L76 52 L76 62 Q71 69 66 62 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M8 30 L92 30",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M13 31 L13 88 M87 31 L87 88 M6 89 L94 89",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

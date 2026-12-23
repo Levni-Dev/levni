@@ -1,0 +1,54 @@
+{
+ "name": "fly-swatter",
+ "category": "home",
+ "tags": [
+  "bug fix",
+  "debug",
+  "swat",
+  "sineklik",
+  "hata düzeltme"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "fly swatter over a small bug",
+   "paths": [
+    {
+     "d": "M16 12 L50 10 L54 46 L20 50 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M12 9 L47 7 L51 44 L16 47 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M24 9 L27 45 M35 8 L39 44 M13 21 L48 19 M14 34 L49 32",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M48 44 L84 92",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M80 29 A7 7 0 1 0 80.1 29 Z",
+     "fill": "ink",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M70 28 L74 31 M69 38 L73 37 M90 28 L86 31 M91 38 L87 37 M75 48 L77 43 M86 47 L84 43",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    }
+   ]
+  }
+ ]
+}

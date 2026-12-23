@@ -1,0 +1,55 @@
+{
+ "name": "signpost",
+ "category": "places",
+ "tags": [
+  "roadmap",
+  "direction",
+  "next",
+  "yol haritası",
+  "tabela",
+  "yön"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "signpost with two boards pointing opposite ways",
+   "paths": [
+    {
+     "d": "M50 8 L50 92",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    },
+    {
+     "d": "M24 18 L78 18 L94 30 L78 42 L24 42 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M22 15 L76 15 L92 27 L76 39 L22 39 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M78 47 L26 47 L10 58 L26 70 L78 70 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M34 27 L62 27 M36 58 L64 58",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M28 92 L72 92",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

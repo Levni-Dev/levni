@@ -1,0 +1,66 @@
+{
+ "name": "forked-twig",
+ "category": "nature",
+ "tags": [
+  "branch",
+  "fork",
+  "git",
+  "twig",
+  "dal",
+  "çatal"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "twig that splits in two, a leaf on each end",
+   "paths": [
+    {
+     "d": "M50 94 L50 58 Q50 44 28 32 M50 58 Q52 42 74 28",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    },
+    {
+     "d": "M28 34 Q6 34 10 10 Q32 10 28 34 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M27 32 Q4 32 8 8 Q30 8 27 32 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M27 31 L15 17",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M76 30 Q74 6 96 8 Q98 30 76 30 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M74 28 Q72 4 94 6 Q96 28 74 28 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M75 27 L87 14",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M50 76 L64 68",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

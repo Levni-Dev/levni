@@ -1,0 +1,61 @@
+{
+ "name": "tagged-key",
+ "category": "home",
+ "tags": [
+  "api key",
+  "secret",
+  "access",
+  "token",
+  "anahtar",
+  "erişim"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "key with a paper tag on a string",
+   "paths": [
+    {
+     "d": "M31 12 A20 20 0 1 0 31.1 12 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M28 9 A20 20 0 1 0 28.1 9 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M28 23 A6 6 0 1 0 28.1 23 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M42 43 L82 82 M70 70 L79 60 M80 80 L90 70",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M28 49 Q24 60 26 66",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M16 68 L26 62 L36 68 L36 92 L16 92 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M26 72 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "name": "finish-flag",
+ "category": "sport",
+ "tags": [
+  "benchmark",
+  "race",
+  "finish",
+  "checkered flag",
+  "yarış",
+  "bitiş bayrağı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "waving checkered flag on a pole",
+   "paths": [
+    {
+     "d": "M20 8 L20 93",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    },
+    {
+     "d": "M22 14 Q42 4 58 14 Q74 24 91 14 L91 58 Q74 68 58 58 Q42 48 22 58 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M23 14 Q32 9 40 9 L40 24 Q31 24 23 29 Z",
+     "fill": "ink",
+     "stroke": "none"
+    },
+    {
+     "d": "M58 14 Q66 19 74 19 L74 34 Q66 34 58 29 Z",
+     "fill": "ink",
+     "stroke": "none"
+    },
+    {
+     "d": "M40 24 Q50 24 58 29 L58 44 Q50 38 40 38 Z",
+     "fill": "ink",
+     "stroke": "none"
+    },
+    {
+     "d": "M74 34 Q83 33 91 29 L91 44 Q83 48 74 49 Z",
+     "fill": "ink",
+     "stroke": "none"
+    },
+    {
+     "d": "M23 43 Q31 38 40 38 L40 52 Q31 52 23 57 Z",
+     "fill": "ink",
+     "stroke": "none"
+    },
+    {
+     "d": "M58 44 Q66 49 74 49 L74 64 Q66 63 58 58 Z",
+     "fill": "ink",
+     "stroke": "none"
+    }
+   ]
+  }
+ ]
+}

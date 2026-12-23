@@ -1,0 +1,49 @@
+{
+ "name": "treasure-map",
+ "category": "places",
+ "tags": [
+  "planning",
+  "plan",
+  "route",
+  "treasure",
+  "planlama",
+  "hazine haritası"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "folded map with a dashed route to a cross",
+   "paths": [
+    {
+     "d": "M10 26 L36 16 L64 28 L92 16 L92 78 L64 90 L36 78 L10 90 Z",
+     "fill": "tone-mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M8 24 L35 13 L63 25 L91 13 L91 76 L63 88 L35 76 L8 88 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M35 14 L35 75 M63 26 L63 87",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M18 72 L22 66 M27 60 L32 55 M40 52 L46 51 M53 50 L58 46",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M70 32 L82 44 M82 31 L70 45",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

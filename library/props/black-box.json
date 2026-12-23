@@ -1,0 +1,40 @@
+{
+ "name": "black-box",
+ "category": "tech",
+ "tags": [
+  "ai model",
+  "closed box",
+  "kapalı kutu"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "dark box with the lid open a crack",
+   "paths": [
+    {
+     "d": "M18 40 L82 40 L80 86 L20 86 Z",
+     "fill": "ink",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M20 33 L83 23 L83 33 L22 38 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M13 32 L83 15 L87 27 L16 43 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M36 62 L64 62",
+     "fill": "none",
+     "stroke": "white",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

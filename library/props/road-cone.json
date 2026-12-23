@@ -1,0 +1,48 @@
+{
+ "name": "road-cone",
+ "category": "places",
+ "tags": [
+  "guardrails",
+  "traffic cone",
+  "safety",
+  "limits",
+  "güvenlik",
+  "trafik konisi"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "traffic cone with two paper bands",
+   "paths": [
+    {
+     "d": "M47 15 L62 15 L83 80 L27 80 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M40 38 L68 37 L73 52 L35 53 Z",
+     "fill": "paper",
+     "stroke": "none"
+    },
+    {
+     "d": "M43 12 L57 12 L78 79 L22 79 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M36 36 L64 35 M31 52 L69 51",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M8 85 L92 85",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    }
+   ]
+  }
+ ]
+}

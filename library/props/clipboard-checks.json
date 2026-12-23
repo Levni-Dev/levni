@@ -1,0 +1,55 @@
+{
+ "name": "clipboard-checks",
+ "category": "books",
+ "tags": [
+  "evals",
+  "test",
+  "checklist",
+  "score",
+  "değerlendirme",
+  "kontrol listesi"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "clipboard with two ticks and one cross",
+   "paths": [
+    {
+     "d": "M22 18 L84 18 L84 92 L22 92 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M18 15 L81 15 L81 90 L18 90 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M36 8 L64 8 L64 22 L36 22 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M29 38 L34 44 L43 32 M29 57 L34 63 L43 51",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M30 71 L41 82 M41 71 L30 82",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M52 39 L70 39 M52 58 L70 58 M52 77 L70 77",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

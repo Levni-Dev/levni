@@ -1,0 +1,59 @@
+{
+ "name": "rubber-duck",
+ "category": "home",
+ "tags": [
+  "debugging",
+  "bath",
+  "lastik ördek",
+  "hata ayıklama"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "bath duck with a coral beak and two bubbles",
+   "paths": [
+    {
+     "d": "M14 56 Q26 66 44 56 Q34 18 62 18 Q88 22 80 50 Q98 66 82 86 L30 86 Q10 78 14 56 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M11 53 Q24 63 41 53 Q31 16 59 15 Q85 19 77 48 Q95 64 79 84 L27 84 Q7 76 11 53 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M80 32 Q92 28 96 36 Q92 46 79 43 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M65 32 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M36 66 Q48 78 62 66",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M14 18 A6 6 0 1 0 14.1 18 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M26 8 A4 4 0 1 0 26.1 8 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 4
+    }
+   ]
+  }
+ ]
+}

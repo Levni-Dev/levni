@@ -1,0 +1,54 @@
+{
+ "name": "skateboard",
+ "category": "sport",
+ "tags": [
+  "mvp",
+  "start small",
+  "skate",
+  "kaykay",
+  "ilk sürüm"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "skateboard from the side with two wheels",
+   "paths": [
+    {
+     "d": "M6 40 Q14 40 20 50 L84 50 Q90 40 98 40 L96 48 Q90 62 82 62 L22 62 Q12 62 6 48 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M4 36 Q12 37 18 46 L82 46 Q88 37 96 36 Q94 58 80 58 L20 58 Q6 58 4 36 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M28 59 L28 66 M72 59 L72 66",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M28 65 A9 9 0 1 0 28.1 65 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M72 65 A9 9 0 1 0 72.1 65 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M36 24 L62 24 M44 12 L78 12",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

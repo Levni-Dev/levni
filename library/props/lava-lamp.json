@@ -1,0 +1,56 @@
+{
+ "name": "lava-lamp",
+ "category": "home",
+ "tags": [
+  "vibe coding",
+  "vibes",
+  "retro",
+  "lav lambası"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "lava lamp with three blobs",
+   "paths": [
+    {
+     "d": "M40 18 L64 18 L75 66 L31 66 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M39 14 L61 14 L73 64 L27 64 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M39 13 L42 5 L58 5 L61 13 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M27 65 L73 65 L64 77 L74 92 L26 92 L36 77 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M48 22 A6 6 0 1 0 48.1 22 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M55 36 A7 7 0 1 0 55.1 36 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M34 63 Q38 48 50 53 Q62 50 66 63 Z",
+     "fill": "coral",
+     "stroke": "none"
+    }
+   ]
+  }
+ ]
+}

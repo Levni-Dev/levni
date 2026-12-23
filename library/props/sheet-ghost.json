@@ -1,0 +1,48 @@
+{
+ "name": "sheet-ghost",
+ "category": "symbols",
+ "tags": [
+  "hallucination",
+  "ghost",
+  "made up",
+  "halüsinasyon",
+  "hayalet"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "bedsheet ghost with both arms up and a trailing hem",
+   "paths": [
+    {
+     "d": "M42 20 Q58 10 70 24 Q76 34 76 44 Q86 42 91 33 Q97 54 80 61 Q80 80 92 90 Q62 97 44 86 Q32 80 34 60 Q17 62 12 44 Q22 50 33 45 Q33 28 42 20 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M39 17 Q55 7 67 21 Q73 31 73 41 Q83 39 88 30 Q94 51 77 58 Q77 77 89 87 Q59 94 41 83 Q29 77 31 57 Q14 59 9 41 Q19 47 30 42 Q30 25 39 17 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M44 32 L44 39",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M59 31 L59 38",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M52 50 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

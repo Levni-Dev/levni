@@ -1,0 +1,65 @@
+{
+ "name": "token-stack",
+ "category": "money",
+ "tags": [
+  "tokens",
+  "coins",
+  "arcade",
+  "jeton"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "stack of tokens with one standing next to it",
+   "paths": [
+    {
+     "d": "M10 76 Q30 86 50 76 L50 86 Q30 96 10 86 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M12 62 Q32 72 52 62 L52 74 Q32 84 12 74 Z",
+     "fill": "tone-mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M9 48 Q29 58 49 48 L49 60 Q29 70 9 60 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M12 32 L52 32 L52 44 Q32 55 12 44 Z",
+     "fill": "tone-mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M12 32 Q32 20 52 32 Q32 44 12 32 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M77 56 A18 18 0 1 0 77.1 56 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M75 54 A18 18 0 1 0 75.1 54 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M70 67 L80 67 L80 77 L70 77 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

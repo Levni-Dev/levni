@@ -1,0 +1,49 @@
+{
+ "name": "boomerang",
+ "category": "sport",
+ "tags": [
+  "rollback",
+  "revert",
+  "undo",
+  "return",
+  "geri al",
+  "bumerang"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "boomerang with a curved arrow behind it",
+   "paths": [
+    {
+     "d": "M44 14 Q54 8 60 18 L68 46 L95 58 Q101 68 90 74 L54 66 Q48 62 46 54 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M40 11 Q50 5 56 15 L64 43 L91 55 Q97 65 86 71 L50 63 Q44 59 42 51 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M45 24 L57 21 M78 66 L82 53",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M20 34 Q12 78 58 90",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M9 46 L21 31 L31 46",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}
