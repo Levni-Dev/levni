@@ -1,0 +1,936 @@
+---
+// levni.dev/draw: pick a set, draw it with a finger, get it back as your own icon set. Nothing is
+// sent anywhere, drawings stay in this browser. Sets, prompts and peeks: data/draw-packs.ts. The big pile of themed
+// words, dealt nine at a time: data/draw-words.ts. Clean-up: lib/draw-ink.mjs.
+// /draw/#istanbul opens a set, /draw/#animals a theme, /draw/#mix nine words from anywhere. A computer gets the wall and a QR code instead: drawing is for fingers.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { PACKS } from '../data/draw-packs';
+import { THEMES, wordsOf } from '../data/draw-words';
+import props from '../data/props.json';
+
+// a word that is also in the Levni library gets a peek at that drawing
+const known = new Set(props.map((p) => p.name).filter((n) => n !== 'mouse' && n !== 'bolt')); // those two are a computer mouse and lightning
+const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id) })) }));
+const count = [...PACKS, ...themes].reduce((n, p) => n + p.items.length, 0).toLocaleString('en');
+
+const LOOKS = [
+  { id: 'mix', name: 'Mix', dot: 'conic-gradient(#ff39b4 0 25%, #d6e521 0 50%, #58c4f6 0 75%, #f28c38 0)' },
+  { id: 'indigo', name: 'Indigo', dot: '#4b2fd6' },
+  { id: 'lime', name: 'Lime', dot: '#d6e521' },
+  { id: 'paper', name: 'Paper', dot: '#f3f1ea' },
+  { id: 'red', name: 'Red', dot: '#ff3a44' },
+  { id: 'ink', name: 'Ink', dot: '#1b1340' },
+];
+---
+<Base bare noindex title="Draw your icons" description="Pick a set, draw it with your finger and keep the icons.">
+  <div class="di" id="di" data-packs={JSON.stringify(PACKS)} data-themes={JSON.stringify(themes)}>
+    <section class="wall" id="view-wall" hidden>
+      <div class="side">
+        <p class="brand"><Logo size={34} /><b>levni</b></p>
+        <h1 tabindex="-1">Draw your icons. <em>Your way.</em></h1>
+        <p class="lede">{count} things to draw. Start with one.</p>
+        <div class="scan"><div id="di-qr"></div><p><b>Your turn.<br />On your phone.</b><span id="di-url"></span></p></div>
+        <fieldset class="pick">
+          <legend>Send your phone to</legend>
+          <label><input type="radio" name="di-send" value="" checked /><span>All sets</span></label>
+          <label style="--c:var(--lime)"><input type="radio" name="di-send" value="mix" /><span>Surprise me</span></label>
+          {PACKS.map((p) => <label style={`--c:${p.color}`}><input type="radio" name="di-send" value={p.id} /><span>{p.title}</span></label>)}
+          <select id="di-theme" aria-label="Or a theme"><option value="">Or a theme…</option>{themes.map((t) => <option value={t.id}>{t.title}</option>)}</select>
+        </fieldset>
+        <button type="button" id="di-here">Draw here with a mouse</button>
+      </div>
+      <ul class="tiles" id="di-tiles" aria-hidden="true"></ul>
+    </section>
+
+    <section class="cover" id="view-cover">
+      <p class="brand"><Logo size={34} /><b>levni</b></p>
+      <h1 tabindex="-1" id="di-cover-title">Draw your icons. <em>Your way.</em></h1>
+      <p class="lede">Pick a set. Use your finger. Keep the SVGs. Wobbly is the point.</p>
+      <button type="button" class="shuffle" data-pack="mix"><b>Surprise me</b>Nine random things. Then nine more. {count} in the pile.</button>
+      <button type="button" id="di-open-mine" hidden></button>
+      <ul class="packs" id="di-packs">
+        {PACKS.map((p) => (
+          <li>
+            <button type="button" data-pack={p.id} style={`--c:${p.color}`}>
+              <span class="three"></span><b>{p.title}</b><span class="line">{p.line}</span><span class="state"></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <h2 class="more">Or a theme</h2>
+      <ul class="themes" id="di-themes">
+        {themes.map((t) => <li><button type="button" data-pack={t.id} style={`--c:${t.color}`}><b>{t.title}</b><i></i><span class="state"></span></button></li>)}
+      </ul>
+      <p class="fine">Your drawings stay on this device. <a href="/">What is Levni?</a></p>
+    </section>
+
+    <section class="cover" id="view-place" hidden>
+      <p><button type="button" data-back>← Sets</button></p>
+      <form id="di-place-form">
+        <h1>Which city <em>is yours?</em></h1>
+        <p class="lede">Or town, or village, or that one street.</p>
+        <label class="name" for="di-place">Its name <input id="di-place" type="text" maxlength="20" required autocomplete="off" /></label>
+        <button type="submit" class="main">Start drawing</button>
+      </form>
+    </section>
+
+    <section class="pad" id="view-draw" hidden>
+      <header class="top">
+        <button type="button" data-back>← Sets</button>
+        <b id="di-title"></b>
+        <p id="di-count"></p>
+      </header>
+      <div class="hold">
+      <div class="sheet" id="di-sheet">
+        <svg id="di-pad" viewBox="0 0 1000 1000" role="img" aria-label="Drawing area. Draw with a finger, a pen or the mouse.">
+          <g class="keys"><path d="M500 0V1000M0 500H1000" /><rect x="125" y="125" width="750" height="750" /><circle cx="500" cy="500" r="375" /></g>
+          <path id="di-ghost" pathLength="1" d="M190 560C250 260 380 260 420 500S560 760 620 500S760 300 820 440" hidden />
+          <defs>
+            <clipPath id="di-below"><rect x="-50" y="0" width="1100" height="1100" /></clipPath>
+            <clipPath id="di-above"><rect x="-50" y="-100" width="1100" height="0" /></clipPath>
+          </defs>
+          <g clip-path="url(#di-below)"><g id="di-ink"></g></g>
+          <g id="di-show"></g>
+        </svg>
+        <p class="demo" id="di-demo" hidden>Draw with your finger</p>
+        <button type="button" class="over look" id="di-look" hidden><span>One way to do it</span><i></i><span>Now do yours</span></button>
+        <button type="button" class="over" id="di-flash" tabindex="-1" aria-hidden="true" hidden></button>
+      </div>
+      </div>
+      <div class="ask">
+        <h2 aria-live="polite" id="di-ask"></h2>
+        <p id="di-idea" role="status"></p>
+      </div>
+      <div class="row">
+        <button type="button" id="di-swap">Skip</button>
+        <button type="button" id="di-aid">Peek</button>
+        <button type="button" id="di-done" class="main" disabled>Done</button>
+      </div>
+      <ol class="slots" id="di-slots"></ol>
+    </section>
+
+    <section class="set" id="view-set" hidden>
+      <header>
+        <p class="back"><button type="button" data-back>← Sets</button><button type="button" class="main" data-more>Nine more →</button></p>
+        <h1 tabindex="-1" id="di-set-title">All yours. <em>Hang it up.</em></h1>
+      </header>
+      <div class="poster" id="di-poster">
+        <h2 id="di-poster-title"></h2>
+        <ul class="grid" id="di-grid"></ul>
+        <p class="sign"><b id="di-by">Drawn by hand</b><Logo size={26} tone="indigo" /></p>
+      </div>
+      <p class="tapnote">Tap an icon to draw it again.</p>
+
+      <fieldset class="looks">
+        <legend>Print it in</legend>
+        {LOOKS.map((l, i) => <label><input type="radio" name="di-look" value={l.id} checked={i === 0} /><i style={`background:${l.dot}`}></i><span>{l.name}</span></label>)}
+      </fieldset>
+      <div class="knobs">
+        <label for="di-tidy"><span>Hand</span><input type="range" id="di-tidy" min="0" max="1" step="0.25" value="0.5" aria-label="Tidy: from your raw hand to neat" /><span>Neat</span></label>
+        <label for="di-weight"><span>Thin</span><input type="range" id="di-weight" min="1" max="3" step="0.25" value="2" aria-label="Line weight: from thin to bold" /><span>Bold</span></label>
+      </div>
+      <label class="name" for="di-name">Sign it <input id="di-name" type="text" maxlength="24" autocomplete="nickname" placeholder="Your name, if you like" /></label>
+      <div class="row out">
+        <button type="button" class="main" id="di-share">Share the poster</button>
+        <button type="button" id="di-zip">Get the SVGs</button>
+      </div>
+      <p class="note" id="di-note" role="status"></p>
+
+      <div class="use">
+        <div id="di-app">
+        <h2>They already work in an app.</h2>
+        <div class="app" aria-hidden="true">
+          <div class="bar"><i data-use="search"></i><b>Today</b><i data-use="bell"></i></div>
+          <div class="photo"><i data-use="camera"></i></div>
+          <div class="acts"><i data-use="heart"></i><i data-use="star"></i><i data-use="mail"></i><i data-use="save"></i></div>
+          <div class="line"><i data-use="lock"></i><span>Private album</span><i data-use="trash"></i></div>
+          <div class="tabs"><i data-use="home"></i><i data-use="search"></i><i data-use="cart"></i><i data-use="settings"></i></div>
+        </div>
+        </div>
+        <h2 id="di-left"></h2>
+        <p class="row"><button type="button" class="go" data-more>Nine more</button><button type="button" class="go" data-back>All sets</button></p>
+        <button type="button" class="plain" id="di-reset">Start this set over</button>
+      </div>
+    </section>
+
+    <section class="set" id="view-mine" hidden>
+      <p class="back"><button type="button" data-back>← Sets</button></p>
+      <h1 tabindex="-1" id="di-mine-title"></h1>
+      <ul class="mine" id="di-mine"></ul>
+      <button type="button" class="main wide" id="di-zip-all">Get all the SVGs</button>
+      <p class="note" id="di-mine-note" role="status"></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { coach, evenly, hasInk, iconSvg, fewer, isSparkle, toIcon, zip } from '../lib/draw-ink.mjs';
+  import { qrSvg } from '../lib/qr.mjs';
+  import type { DrawItem, DrawPack } from '../data/draw-packs';
+
+  type Stroke = [number, number][];
+  const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
+  const root = $('di');
+  type Item = DrawItem & { of: string; pic?: boolean }; // `of`: the set or theme its drawing is saved with
+  type Pack = Omit<DrawPack, 'items'> & { items: Item[]; dealt?: boolean };
+  const packs: Pack[] = JSON.parse(root.dataset.packs!).map((p: DrawPack) => ({ ...p, items: p.items.map((it) => ({ ...it, of: p.id })) }));
+  const themes: Pack[] = JSON.parse(root.dataset.themes!).map((t: any) => ({
+    ...t, line: '', items: t.items.map((it: any, i: number) => ({ ...it, of: t.id, idea: t.lines[i % t.lines.length], hints: [] })),
+  }));
+  const everything = [...packs, ...themes];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const read = (key: string, empty: any) => { try { return JSON.parse(localStorage.getItem(key) || 'null') || empty; } catch { return empty; } };
+  const write = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch { return false; } }; // private mode or full: it all still works until the tab closes
+
+  // Raw strokes are what we keep; every icon is made from them again, so "Hand" always goes back to the real line.
+  type Drawings = Record<string, Stroke[]>;
+  const all: Record<string, Drawings> = Object.fromEntries(everything.map((p) => [p.id, read(`levni-draw-${p.id}`, {})]));
+  // Who looked at our example first. A crowd average must leave these out, or it only averages our own drawing.
+  const peeked: Record<string, true> = read('levni-draw-peeked', {});
+  let place: string = read('levni-draw-place', '');
+  let pack = packs[0], total = pack.items.length;
+  let saved: Drawings = {}; // the open set's drawings, wherever each one is kept
+  let full = false;
+  const keep = (it: Item, s?: Stroke[]) => {
+    if (s) saved[it.id] = all[it.of][it.id] = s;
+    else { delete saved[it.id]; delete all[it.of][it.id]; }
+    full = !write(`levni-draw-${it.of}`, all[it.of]);
+  };
+  const title = () => (pack.place && place ? place : pack.title);
+  const has = (it: Item) => !!all[it.of][it.id];
+  const tally = (p: Pack) => p.items.filter(has).length;
+  const drawnSoFar = () => everything.reduce((n, p) => n + tally(p), 0);
+  const COUNT = everything.reduce((n, p) => n + p.items.length, 0);
+
+  // Themes and the mix are dealt nine words at a time. The hand is remembered, so a reload does not change it.
+  const hands: Record<string, string[]> = read('levni-draw-rounds', {});
+  const key = (it: Item) => `${it.of}/${it.id}`;
+  const pileOf = (id: string) => (id === 'mix' ? themes.flatMap((t) => t.items) : themes.find((t) => t.id === id)!.items);
+  const pick = (from: Item[], n: number) => {
+    const rest = [...from], out: Item[] = [];
+    while (out.length < n && rest.length) out.push(...rest.splice(Math.floor(Math.random() * rest.length), 1));
+    return out;
+  };
+  function deal(id: string, fresh = false): Pack {
+    const pile = pileOf(id), old = (hands[id] || []).map((k) => pile.find((it) => key(it) === k)).filter((it) => !!it) as Item[];
+    let items = old;
+    if (fresh || old.length !== 9) {
+      items = pick(pile.filter((it) => !has(it)), 9);
+      if (items.length < 9) items.push(...pick(pile.filter((it) => !items.includes(it)), 9 - items.length)); // the last hand is filled up with ones you drew
+      hands[id] = items.map(key);
+      write('levni-draw-rounds', hands);
+    }
+    const t = themes.find((x) => x.id === id);
+    return { id, title: t?.title ?? 'Nine things', line: '', color: t?.color ?? '#d6e521', items, dealt: true };
+  }
+  const find = (id: string) => packs.find((p) => p.id === id) ?? (id === 'mix' || themes.some((t) => t.id === id) ? deal(id) : undefined);
+
+  // Riso inks: ground, line, and the second plate that prints a little out of register
+  type Look = { bg: string; fg: string; plate?: string; tiles?: string[] };
+  const INKS: Record<string, Look> = {
+    mix: { bg: '#f3f1ea', fg: '#1b1340', plate: '#ffffff', tiles: ['#ff39b4', '#d6e521', '#58c4f6', '#f7c744', '#66dcc2', '#f28c38', '#f3c2f5', '#ff39b4', '#d6e521', '#58c4f6', '#f28c38', '#66dcc2'] },
+    indigo: { bg: '#2b1a8f', fg: '#ffffff', plate: '#ff39b4' },
+    lime: { bg: '#d6e521', fg: '#4b2fd6', plate: '#ffffff' },
+    paper: { bg: '#f3f1ea', fg: '#4b2fd6', plate: '#ff8f96' },
+    red: { bg: '#ff3a44', fg: '#1b1340', plate: '#ffd0d3' },
+    ink: { bg: '#1b1340', fg: '#d6e521', plate: '#6a4ff0' },
+  };
+  const tile = (k: Look, i: number) => (k.tiles ? k.tiles[i % k.tiles.length] : '');
+  const set = { look: INKS.mix, tidy: 0.5, weight: 2, name: '' };
+  const paths = (id: string) => toIcon(saved[id] || [], set.tidy) as string[];
+  const markup = (id: string) => (saved[id] ? iconSvg(paths(id), set.weight) : '');
+  const printed = (id: string) => {
+    const p = paths(id).map((d) => `<path d="${d}"/>`).join('');
+    return `<svg viewBox="-1 -1 26 26" aria-hidden="true" stroke-width="${set.weight}"><g class="plate" transform="translate(.8 .8)">${p}</g><g>${p}</g></svg>`;
+  };
+
+  // --- drawing ---
+  const pad = $<SVGSVGElement>('di-pad'), ink = $<SVGGElement>('di-ink'), ghost = $<SVGPathElement>('di-ghost');
+  const done = $<HTMLButtonElement>('di-done'), aid = $<HTMLButtonElement>('di-aid'); // one helper: Peek on empty paper, Undo after that
+  const swap = $<HTMLButtonElement>('di-swap'); // only in a dealt hand: another word instead of this one
+  const spare = () => pileOf(pack.id).filter((it) => !has(it) && !pack.items.includes(it));
+  swap.addEventListener('click', () => {
+    if (goOn) return;
+    const [it] = pick(spare(), 1);
+    if (!it) return;
+    pack.items[at] = it;
+    hands[pack.id] = pack.items.map(key);
+    write('levni-draw-rounds', hands);
+    ask(at);
+  });
+  const flash = $<HTMLButtonElement>('di-flash'), demo = $('di-demo'), look = $<HTMLButtonElement>('di-look');
+  let at = 0, peeks = 0, lookTimer = 0;
+  let strokes: Stroke[] = [];
+  let live: Stroke | null = null, liveEl: SVGPathElement | null = null, finger = -1;
+  const TIPS: Record<string, string> = {
+    small: 'Go bigger. Fill the square.',
+    busy: 'Fewer lines read better this small.',
+    sparkle: 'That’s a sparkle. We said please.',
+    edge: 'You ran off the page. Undo if it looks cut.',
+  };
+  const line = (s: Stroke) => `M${s.map((p) => p.join(' ')).join('L')}${s.length === 1 ? 'h.1' : ''}`;
+  const pen = (s: Stroke) => { const el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); el.setAttribute('d', line(s)); ink.append(el); return el; };
+
+  function afterStroke() {
+    const drawn = hasInk(strokes), it = pack.items[at];
+    done.disabled = !drawn;
+    aid.textContent = strokes.length ? 'Undo' : 'Peek';
+    aid.hidden = !strokes.length && !it.hints.length && !it.pic;
+    swap.hidden = !!strokes.length || !pack.dealt || !!saved[it.id] || !spare().length;
+    if (slots[at]) slots[at].innerHTML = drawn ? iconSvg(toIcon(strokes, set.tidy), 2) : ''; // its place below fills in as you draw, at real size
+    const tip = (drawn && TIPS[pack.noSparkles && isSparkle(strokes) ? 'sparkle' : coach(strokes)]) || it.idea;
+    if ($('di-idea').textContent !== tip) $('di-idea').textContent = tip;
+  }
+  function setPad(next: Stroke[]) {
+    strokes = next; live = null; finger = -1;
+    ink.replaceChildren();
+    strokes.forEach(pen);
+    afterStroke();
+  }
+  /** Peek: our example covers the paper for a moment, then goes. You look, you do not trace. */
+  const endPeek = () => { clearTimeout(lookTimer); look.hidden = true; };
+  look.addEventListener('click', endPeek);
+  aid.addEventListener('click', () => {
+    if (goOn) return;
+    if (strokes.length) return setPad(strokes.slice(0, -1));
+    const it = pack.items[at];
+    peeked[`${pack.id}/${it.id}`] = true;
+    write('levni-draw-peeked', peeked);
+    showDemo(false);
+    look.querySelector('i')!.innerHTML = it.pic ? `<img src="/props-svg/${it.id}-0.svg" alt="" />` : iconSvg(it.hints[peeks++ % it.hints.length], 1.5);
+    look.hidden = false;
+    clearTimeout(lookTimer);
+    lookTimer = window.setTimeout(endPeek, 2600);
+  });
+  /** The very first time, a line draws itself until a finger lands. */
+  function showDemo(on: boolean) { demo.hidden = !on; ghost.toggleAttribute('hidden', !on); }
+  const spot = (e: PointerEvent, box: DOMRect): [number, number] => [
+    Math.round(Math.min(1000, Math.max(0, ((e.clientX - box.left) / box.width) * 1000))),
+    Math.round(Math.min(1000, Math.max(0, ((e.clientY - box.top) / box.height) * 1000))),
+  ];
+  pad.addEventListener('pointerdown', (e) => {
+    if (goOn || finger !== -1 || e.button) return; // a palm or a second finger does not draw
+    e.preventDefault();
+    showDemo(false);
+    finger = e.pointerId;
+    pad.setPointerCapture(finger);
+    live = [spot(e, pad.getBoundingClientRect())];
+    liveEl = pen(live);
+  });
+  pad.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== finger || !live) return;
+    const box = pad.getBoundingClientRect();
+    const all = e.getCoalescedEvents?.() ?? [];
+    for (const ev of all.length ? all : [e]) {
+      const p = spot(ev, box), last = live[live.length - 1];
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) >= 3) live.push(p);
+    }
+    liveEl!.setAttribute('d', line(live));
+  });
+  const lift = (e: PointerEvent) => {
+    if (e.pointerId !== finger || !live) return;
+    strokes.push(live);
+    live = null; finger = -1;
+    afterStroke();
+  };
+  pad.addEventListener('pointerup', lift);
+  pad.addEventListener('pointercancel', lift);
+
+  let slots: HTMLButtonElement[] = [];
+  function paintSlots() {
+    slots.forEach((b, i) => {
+      const it = pack.items[i];
+      b.innerHTML = markup(it.id);
+      b.setAttribute('aria-label', `${it.ask} ${it.word}${saved[it.id] ? ', drawn' : ''}`);
+      if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    $('di-count').textContent = `${tally(pack)}/${total}`;
+    const strip = $('di-slots'), now = slots[at];
+    strip.scrollLeft = now.offsetLeft - strip.clientWidth / 2 + now.offsetWidth / 2;
+  }
+  function ask(i: number) {
+    at = i;
+    const it = pack.items[i];
+    const word = document.createElement('em');
+    word.textContent = it.word;
+    $('di-ask').replaceChildren(`${it.ask} `, word);
+    $('di-ask').classList.toggle('long', it.ask.length + it.word.length > 15);
+    $('di-ask').parentElement!.style.minHeight = '';
+    if (!calm.matches) $('di-ask').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' });
+    peeks = 0;
+    endPeek();
+    setPad([...(saved[it.id] || [])]);
+    paintSlots();
+    showDemo(!drawnSoFar());
+  }
+  $('di-slots').addEventListener('click', (e) => {
+    const i = slots.indexOf((e.target as Element).closest('button') as HTMLButtonElement);
+    if (i >= 0 && !goOn) ask(i);
+  });
+
+  // Done, in under two seconds: a line scans the drawing into points, the points settle into the icon, it prints in two
+  // inks and flies to its place while the next word comes in. A tap skips all of it.
+  const show$ = $<SVGGElement>('di-show'), sheet = $('di-sheet');
+  const GRID_PX = 1000 / 24, NODES = 18;
+  const PRAISE = ['That’s the one.', 'Nice wobble.', 'Printed.', 'Look at that.', 'Oh, that’s good.', 'Very you.'];
+  let goOn: (() => void) | null = null, frame = 0;
+  const wipe = (y: number) => { // ink stays below the scan line, points show above it
+    $('di-below').firstElementChild!.setAttribute('y', String(y));
+    $('di-above').firstElementChild!.setAttribute('height', String(Math.max(0, y + 100)));
+  };
+  function clearShow() { cancelAnimationFrame(frame); show$.replaceChildren(); wipe(-100); sheet.classList.remove('busy', 'inked'); flash.hidden = true; }
+  const skip = () => { clearShow(); const f = goOn; goOn = null; f?.(); };
+  flash.addEventListener('click', skip);
+  const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+  const part = (t: number, from: number, ms: number) => Math.min(1, Math.max(0, (t - from) / ms));
+
+  function perform(id: string, i: number, rest: number) {
+    const icon = paths(id);
+    const p = icon.map((d) => `<path d="${d}"/>`).join('');
+    show$.innerHTML = `<g clip-path="url(#di-above)"><path class="wire"/><path class="nodes"/></g><path class="beam"/><g class="print" transform="scale(${GRID_PX})" hidden><g class="plate">${p}</g><g class="key">${p}</g></g>`;
+    const [wire, nodes, beam] = ['.wire', '.nodes', '.beam'].map((c) => show$.querySelector(c)!);
+    const print = show$.querySelector('.print')!, plate = print.querySelector('.plate')!;
+    const ends = [...print.querySelectorAll<SVGPathElement>('.key path')].map((el) => {
+      const len = el.getTotalLength();
+      return Array.from({ length: NODES }, (_, k) => { const q = el.getPointAtLength((len * k) / (NODES - 1)); return [q.x * GRID_PX, q.y * GRID_PX]; });
+    });
+    // each stroke becomes one line of the icon; if one was dropped as a slip, start from the icon itself
+    const starts = strokes.length === ends.length ? strokes.map((s) => evenly(s, NODES)) : ends;
+    const wires = (f: number, size: number) => {
+      const pts = ends.map((line, a) => line.map(([x, y], b) => [starts[a][b][0] + (x - starts[a][b][0]) * f, starts[a][b][1] + (y - starts[a][b][1]) * f]));
+      wire.setAttribute('d', pts.map((l) => `M${l.map((q) => q.join(' ')).join('L')}`).join(''));
+      nodes.setAttribute('d', pts.flat().map(([x, y]) => `M${x - size} ${y - size}h${2 * size}v${2 * size}h${-2 * size}z`).join(''));
+    };
+    sheet.classList.add('busy');
+    flash.hidden = false;
+    $('di-ask').parentElement!.style.minHeight = `${$('di-ask').parentElement!.offsetHeight}px`; // the paper must not jump when the words change
+    let t0 = 0, inked = false;
+    const tick = (now: number) => {
+      t0 ||= now;
+      const t = now - t0;
+      const scan = part(t, 0, 430), settle = ease(part(t, 500, 400)), press = part(t, 900, 220);
+      const y = -30 + 1080 * scan;
+      wipe(y);
+      beam.setAttribute('d', scan < 1 ? `M0 ${y}H1000` : '');
+      wires(settle, 9);
+      if (press > 0) {
+        if (!inked) {
+          inked = true;
+          sheet.classList.add('inked');
+          print.removeAttribute('hidden');
+          wire.remove(); nodes.remove();
+          navigator.vibrate?.(14);
+          $('di-ask').textContent = tally(pack) === total ? 'That’s the set.' : PRAISE[i % PRAISE.length];
+          $('di-ask').classList.remove('long');
+          $('di-idea').textContent = pack.noSparkles && isSparkle(saved[id]) ? 'Fine. Keep your sparkle.' : '';
+        }
+        const out = 1 - (1 - press) ** 3;
+        print.setAttribute('stroke-width', String(0.3 + (set.weight - 0.3) * out));
+        plate.setAttribute('transform', `translate(${0.8 * out} ${0.8 * out})`);
+      }
+      if (t < 1120 + rest) { frame = requestAnimationFrame(tick); return; }
+      const from = sheet.getBoundingClientRect(), last = tally(pack) === total;
+      skip();
+      if (!last) fly(id, i, from);
+    };
+    frame = requestAnimationFrame(tick);
+  }
+  /** The printed icon shrinks into its place in the row while the next question is already there. */
+  function fly(id: string, i: number, from: DOMRect) {
+    const slot = slots[i], to = slot.getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = 'flying';
+    el.innerHTML = markup(id);
+    el.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px`;
+    root.append(el);
+    slot.classList.add('waiting');
+    const land = () => { el.remove(); slot.classList.remove('waiting'); };
+    const k = to.width / from.width;
+    const trip = el.animate([
+      { transform: 'none' },
+      { transform: `translate(${(to.left - from.left) * 0.55}px, ${(to.top - from.top) * 0.3}px) scale(${(1 + k) / 2.6}) rotate(-7deg)`, offset: 0.45 },
+      { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${k})` },
+    ], { duration: 420, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' });
+    trip.onfinish = () => { land(); slot.animate([{ transform: 'scale(1.28)' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); };
+    trip.oncancel = land;
+  }
+  done.addEventListener('click', () => {
+    if (goOn || live || !hasInk(strokes)) return;
+    const i = at, id = pack.items[i].id;
+    keep(pack.items[i], strokes.map((s) => fewer(s) as Stroke));
+    navigator.vibrate?.(8);
+    const next = pack.items.map((_, k) => (i + 1 + k) % total).find((k) => !saved[pack.items[k].id]);
+    goOn = () => (next === undefined ? show('set') : ask(next));
+    if (calm.matches) return skip();
+    paintSlots();
+    perform(id, i, pack.noSparkles && isSparkle(strokes) ? 1300 : 480);
+  });
+
+  // --- the set ---
+  function paintSet() {
+    const k = set.look, poster = $('di-poster');
+    poster.style.setProperty('--bg', k.bg);
+    poster.style.setProperty('--fg', k.fg);
+    poster.style.setProperty('--plate', k.plate || 'transparent');
+    poster.classList.toggle('tiled', !!k.tiles);
+    $('di-grid').innerHTML = pack.items.map((it, i) => `<li style="--i:${i};--tile:${tile(k, i) || 'transparent'}"><button type="button" data-id="${it.id}" aria-label="Draw ${it.word} again">${printed(it.id)}</button></li>`).join('');
+    const big = $('di-poster-title');
+    big.hidden = total > 9; // twelve drawings fill the poster on their own
+    big.textContent = title();
+    const sparkles = pack.items.filter((it) => isSparkle(saved[it.id] || [])).length;
+    $('di-by').textContent = `Drawn by ${set.name || 'hand'}${pack.noSparkles ? ` · ${sparkles} sparkle${sparkles === 1 ? '' : 's'}` : ''}`;
+    const n = drawnSoFar();
+    $('di-left').textContent = n < COUNT ? `${n.toLocaleString('en')} down, ${(COUNT - n).toLocaleString('en')} to go.` : `All ${COUNT.toLocaleString('en')}. Are you okay?`;
+    $('di-app').hidden = pack.id !== 'everyday';
+    if (pack.id === 'everyday') root.querySelectorAll<HTMLElement>('[data-use]').forEach((el) => { el.innerHTML = markup(el.dataset.use!); });
+  }
+  $('di-grid').addEventListener('click', (e) => {
+    const id = (e.target as Element).closest<HTMLElement>('[data-id]')?.dataset.id;
+    if (!id) return;
+    show('draw');
+    ask(pack.items.findIndex((it) => it.id === id));
+  });
+  const onInput = (id: string, f: (v: string) => void) => $<HTMLInputElement>(id).addEventListener('input', (e) => { f((e.target as HTMLInputElement).value); $('di-poster').classList.remove('fresh'); paintSet(); });
+  onInput('di-tidy', (v) => { set.tidy = +v; });
+  onInput('di-weight', (v) => { set.weight = +v; });
+  onInput('di-name', (v) => { set.name = v.trim(); });
+  root.querySelectorAll<HTMLInputElement>('[name="di-look"]').forEach((r) => r.addEventListener('change', () => { set.look = INKS[r.value]; $('di-poster').classList.remove('fresh'); paintSet(); }));
+
+  // --- choosing a set ---
+  /** The same icon, but it draws itself in. */
+  const drawn = (svg: string) => svg.replaceAll('<path', '<path pathLength="1"');
+  function paintPacks() {
+    for (const p of packs) {
+      const card = root.querySelector<HTMLElement>(`[data-pack="${p.id}"]`)!, n = tally(p), mine = all[p.id];
+      // your own drawings take over the card as soon as there are any
+      const own = p.items.filter((it) => mine[it.id]).map((it) => iconSvg(toIcon(mine[it.id], set.tidy) as string[], 2));
+      const ours = p.items.filter((it) => !mine[it.id]).map((it) => (it.hints[0] ? iconSvg(it.hints[0], 2) : ''));
+      card.querySelector('.three')!.innerHTML = [...own, ...ours].slice(0, card.closest('li')!.matches(':first-child, :last-child') ? 5 : 3).map((x, i) => `<i style="--i:${i + packs.indexOf(p) * 2}">${drawn(x)}</i>`).join('');
+      card.querySelector('.state')!.textContent = n === p.items.length ? 'Done' : n ? `${n}/${p.items.length}` : `${p.items.length} drawings`;
+      if (p.place && place) card.querySelector('b')!.textContent = place;
+    }
+    for (const t of themes) {
+      const card = root.querySelector<HTMLElement>(`[data-pack="${t.id}"]`)!, mine = t.items.filter(has), last = mine[mine.length - 1];
+      card.querySelector('i')!.innerHTML = last ? iconSvg(toIcon(all[t.id][last.id], set.tidy) as string[], 2) : '';
+      card.querySelector('.state')!.textContent = mine.length ? `${mine.length}/${t.items.length}` : String(t.items.length);
+    }
+    const n = drawnSoFar();
+    $('di-open-mine').hidden = !n;
+    $('di-open-mine').textContent = `${n.toLocaleString('en')} of ${COUNT.toLocaleString('en')} drawn. See yours →`;
+  }
+  function open(p: Pack) {
+    pack = p; total = p.items.length;
+    saved = Object.fromEntries(p.items.filter(has).map((it) => [it.id, all[it.of][it.id]]));
+    history.replaceState(null, '', `#${p.id}`);
+    root.style.setProperty('--c', p.color);
+    if (p.place && !place) { show('place'); $('di-place').focus(); return; }
+    $('di-title').textContent = title();
+    $('di-slots').innerHTML = '<li><button type="button"></button></li>'.repeat(total);
+    slots = [...$('di-slots').querySelectorAll('button')];
+    const next = p.items.findIndex((it) => !saved[it.id]);
+    if (next === -1) show('set'); else { show('draw'); ask(next); }
+  }
+  /** A finished hand is not opened again from the cover: you get the next one. */
+  const start = (id: string) => { const p = find(id)!; open(p.dealt && p.items.every(has) ? deal(id, true) : p); };
+  $('view-cover').addEventListener('click', (e) => {
+    const id = (e.target as Element).closest<HTMLElement>('[data-pack]')?.dataset.pack;
+    if (id) start(id);
+  });
+  root.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', () => open(deal(pack.dealt ? pack.id : 'mix', true))));
+  $('di-place-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    place = $<HTMLInputElement>('di-place').value.trim();
+    if (!place) return;
+    write('levni-draw-place', place);
+    open(pack);
+  });
+  root.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => {
+    if (goOn) { goOn = null; clearShow(); }
+    history.replaceState(null, '', location.pathname);
+    show('cover');
+    $('di-cover-title').focus({ preventScroll: true });
+  }));
+
+  // The poster leans toward the mouse, like something you could pick up
+  $('di-poster').addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || calm.matches) return;
+    const b = $('di-poster').getBoundingClientRect();
+    $('di-poster').style.transform = `perspective(900px) rotateX(${((b.top - e.clientY) / b.height + 0.5) * 9}deg) rotateY(${((e.clientX - b.left) / b.width - 0.5) * 11}deg)`;
+  });
+  $('di-poster').addEventListener('pointerleave', () => { $('di-poster').style.transform = ''; });
+
+  // --- on a computer: every icon on the wall, and a QR code to take a set to your phone ---
+  const tiles = $('di-tiles');
+  let beat = 0, sent = '';
+  function sendTo(id: string) {
+    const url = `${location.origin}${location.pathname}${id && `#${id}`}`;
+    $('di-qr').innerHTML = qrSvg(url);
+    $('di-url').textContent = url.replace(/^https?:\/\//, '');
+    const chip = root.querySelector<HTMLInputElement>(`[name="di-send"][value="${id}"]`);
+    if (chip) chip.checked = true; else root.querySelectorAll<HTMLInputElement>('[name="di-send"]').forEach((el) => { el.checked = false; });
+    $<HTMLSelectElement>('di-theme').value = chip ? '' : id;
+    sent = id;
+    tiles.querySelectorAll<HTMLElement>('li').forEach((li) => li.classList.toggle('off', !!id && li.dataset.of !== id && packs.some((p) => p.id === id && !p.place)));
+  }
+  function paintWall() {
+    const shown = packs.filter((p) => !p.place), most = Math.max(...shown.map((p) => p.items.length));
+    const mixed = Array.from({ length: most }, (_, i) => shown.flatMap((p) => (p.items[i] ? [{ p, it: p.items[i] }] : []))).flat();
+    tiles.innerHTML = mixed.map(({ p, it }, i) => {
+      const mine = all[p.id][it.id];
+      return `<li data-of="${p.id}" style="--c:${p.color};--i:${i}">${drawn(iconSvg(mine ? (toIcon(mine, set.tidy) as string[]) : it.hints[0], 2))}</li>`;
+    }).join('');
+    const fit = () => { // the column count that gives the biggest squares
+      const { clientWidth: w, clientHeight: h } = tiles, n = mixed.length;
+      const size = (c: number) => Math.min(w / c, h / Math.ceil(n / c));
+      const best = [4, 6, 8, 12].reduce((a, b) => (size(b) > size(a) ? b : a));
+      tiles.style.setProperty('--cols', String(best));
+    };
+    fit();
+    addEventListener('resize', fit);
+    clearInterval(beat);
+    if (!calm.matches) beat = window.setInterval(() => { // somewhere, someone is always drawing
+      if (document.hidden || $('view-wall').hidden) return;
+      const li = tiles.children[Math.floor(Math.random() * tiles.children.length)] as HTMLElement;
+      li.style.setProperty('--i', '0');
+      li.innerHTML = li.innerHTML; // a fresh copy starts its animation again
+    }, 650);
+  }
+  root.querySelectorAll<HTMLInputElement>('[name="di-send"]').forEach((el) => el.addEventListener('change', () => sendTo(el.value)));
+  $('di-theme').addEventListener('change', () => sendTo($<HTMLSelectElement>('di-theme').value));
+  $('di-here').addEventListener('click', () => {
+    try { sessionStorage.setItem('levni-draw-here', '1'); } catch { /* the wall comes back on reload */ }
+    if (sent) start(sent); else show('cover');
+  });
+
+  type View = 'wall' | 'cover' | 'place' | 'draw' | 'set' | 'mine';
+  function show(view: View) {
+    for (const v of ['wall', 'cover', 'place', 'draw', 'set', 'mine']) $(`view-${v}`).hidden = v !== view;
+    if (view === 'wall') paintWall();
+    scrollTo(0, 0);
+    if (view === 'cover') paintPacks();
+    if (view === 'set') {
+      $('di-note').textContent = full ? 'This browser is out of room, so the last drawings are not saved. Get the SVGs before you leave.' : '';
+      $('di-poster').classList.add('fresh');
+      paintSet();
+      $('di-set-title').focus({ preventScroll: true });
+    }
+  }
+
+  // --- everything you drew ---
+  const icon = (it: Item) => iconSvg(toIcon(all[it.of][it.id], set.tidy) as string[], set.weight);
+  $('di-open-mine').addEventListener('click', () => {
+    show('mine');
+    const n = drawnSoFar(), h = $('di-mine-title'), em = document.createElement('em');
+    em.textContent = 'All yours.';
+    h.replaceChildren(`${n.toLocaleString('en')} icon${n === 1 ? '' : 's'}. `, em);
+    $('di-mine').innerHTML = everything.flatMap((p) => p.items.filter(has).map((it) => `<li style="--c:${p.color}">${icon(it)}</li>`)).join('');
+    $('di-mine-note').textContent = '';
+    h.focus({ preventScroll: true });
+  });
+  $('di-zip-all').addEventListener('click', () => {
+    const files = Object.fromEntries(everything.flatMap((p) => p.items.filter(has).map((it) => [`my-icons/${p.id}/${it.id}.svg`, icon(it)])));
+    save(new Blob([zip(files) as BlobPart], { type: 'application/zip' }), 'my-icons.zip');
+    $('di-mine-note').textContent = `${Object.keys(files).length} SVGs saved to your downloads.`;
+  });
+
+  // --- taking it with you ---
+  function save(blob: Blob, name: string) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+  }
+  /** The poster as a 1080 × 1350 picture: same grid, same inks, same second plate. */
+  async function poster(): Promise<Blob> {
+    const W = 1080, H = 1350, M = 54, gap = 14, w = (W - 2 * M - 2 * gap) / 3, k = set.look;
+    const head = total > 9 ? 0 : 170, rows = total / 3, h = (H - 150 - M - head - (rows - 1) * gap) / rows;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d')!;
+    g.fillStyle = k.bg; g.fillRect(0, 0, W, H);
+    g.lineCap = g.lineJoin = 'round';
+    pack.items.forEach((it, i) => {
+      const x = M + (i % 3) * (w + gap), y = M + head + Math.floor(i / 3) * (h + gap), z = 8.6;
+      if (k.tiles) {
+        g.fillStyle = tile(k, i);
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h - 26); g.lineTo(x + w - 26, y + h); g.lineTo(x, y + h); g.fill();
+      }
+      const shapes = paths(it.id).map((d) => new Path2D(d));
+      for (const [color, off] of [[k.plate, 0.8], [k.fg, 0]] as const) {
+        if (!color) continue;
+        g.save();
+        g.translate(x + (w - 24 * z) / 2 + off * z, y + (h - 24 * z) / 2 + off * z);
+        g.scale(z, z);
+        g.lineWidth = set.weight; g.strokeStyle = color;
+        shapes.forEach((p) => g.stroke(p));
+        g.restore();
+      }
+    });
+    await Promise.all(['500 50px "Bricolage Grotesque"', '500 26px "IBM Plex Mono"'].map((f) => document.fonts.load(f))).catch(() => {});
+    const by = k.tiles ? '#1b1340' : k.fg;
+    g.fillStyle = by;
+    const words = (text: string, size: number, y: number, room: number) => { // shrinks to fit, never squashes
+      do g.font = `500 ${size}px "Bricolage Grotesque", sans-serif`; while (g.measureText(text).width > room && (size -= 2) > 20);
+      g.fillText(text, M, y);
+    };
+    if (head) words(title(), 150, M + 118, W - 2 * M);
+    words($('di-by').textContent!, 50, H - 58, 620);
+    g.font = '500 26px "IBM Plex Mono", monospace';
+    g.textAlign = 'right';
+    g.fillText('levni.dev/draw', W - M - 74, H - 64);
+    // the Levni mark, from the brand kit's shape
+    const mark = $('di-poster').querySelector('.sign svg')!, m = 54 / 30;
+    g.save();
+    g.translate(W - M - 54, H - 54 - 54 + 8); g.scale(m, m);
+    g.fill(new Path2D(mark.querySelector('path')!.getAttribute('d')!));
+    g.fillStyle = k.bg; g.translate(8, 5.5); g.scale(2, 2);
+    mark.querySelectorAll('rect').forEach((r) => g.fillRect(...(['x', 'y', 'width', 'height'].map((a) => +r.getAttribute(a)!) as [number, number, number, number])));
+    g.restore();
+    return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('no image'))), 'image/png'));
+  }
+  $('di-share').addEventListener('click', async () => {
+    const note = $('di-note');
+    try {
+      const file = new File([await poster()], `${pack.id}-icons.png`, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
+      else { save(file, file.name); note.textContent = 'Poster saved to your downloads.'; }
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') note.textContent = 'The poster could not be shared. Try again.';
+    }
+  });
+  $('di-zip').addEventListener('click', () => {
+    const files = Object.fromEntries(pack.items.map((it) => [`${pack.id}-icons/${it.id}.svg`, markup(it.id)]));
+    save(new Blob([zip(files) as BlobPart], { type: 'application/zip' }), `${pack.id}-icons.zip`);
+    $('di-note').textContent = `${total} SVGs saved to your downloads.`;
+  });
+  $('di-reset').addEventListener('click', () => {
+    if (!confirm(`Delete these ${total} drawings and start the set over?`)) return;
+    pack.items.forEach((it) => keep(it));
+    if (pack.place) { place = ''; write('levni-draw-place', ''); $<HTMLInputElement>('di-place').value = ''; }
+    open(pack);
+  });
+
+  const wanted = find(location.hash.slice(1));
+  let here = matchMedia('(any-pointer: coarse)').matches;
+  try { here ||= !!sessionStorage.getItem('levni-draw-here'); } catch { /* fine */ }
+  if (!here) { show('wall'); sendTo(wanted?.id || ''); }
+  else if (wanted) start(wanted.id);
+  else show('cover');
+</script>
+
+<style is:global>
+  body:has(.di) { background: var(--indigo); }
+  .di { overflow-x: clip; min-height: 100dvh; background: var(--indigo); color: #fff; line-height: 1.4; padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+  .di section:not(.wall) { max-width: 460px; margin: 0 auto; }
+  .di [hidden] { display: none !important; }
+  .di h1, .di h2 { color: #fff; margin: 0; font-weight: 400; letter-spacing: -0.045em; line-height: 0.98; }
+  .di h1 { font-size: clamp(2.7rem, 13vw, 3.6rem); }
+  .di h1 em, .di h2 em { font-style: normal; color: var(--lime); }
+  .di h1:focus { outline: 0; }
+  .di p { margin: 0; }
+  .di ul, .di ol { list-style: none; margin: 0; padding: 0; }
+  .di svg { display: block; }
+  .di button, .di .pad { user-select: none; -webkit-user-select: none; }
+  html:has(#view-draw:not([hidden])) { overscroll-behavior: none; }
+  .di button { font: 600 0.8rem/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: #fff; background: transparent; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 0; min-height: 50px; padding: 0 14px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .di button:disabled { color: var(--mute-indigo); border-color: rgb(255 255 255 / 0.2); cursor: default; }
+  .di button.main { background: var(--lime); color: var(--indigo-deep); border: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+  .di button.main:disabled { background: rgb(255 255 255 / 0.14); color: var(--mute-indigo); }
+  .di button:active:not(:disabled) { transform: translateY(1px); }
+  .di button[aria-pressed='true'] { background: #fff; color: var(--indigo); }
+  .di :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+  .di button.main:focus-visible { outline-color: var(--indigo-deep); outline-offset: -6px; }
+  .di .row { display: flex; gap: 8px; }
+  .di .row .main { flex: 1; }
+
+  /* cover */
+  .di .brand { display: flex; align-items: center; gap: 10px; }
+  .di .brand b { font-size: 1.5rem; letter-spacing: -0.05em; line-height: 1; }
+  .di .packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .di .packs li:first-child, .di .packs li:last-child { grid-column: 1 / -1; }
+  .di .packs button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 14px; border: 0; background: var(--c); color: var(--ink); text-align: left; text-transform: none; letter-spacing: 0; font: 400 0.95rem/1.3 var(--serif); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); }
+  .di .packs button:focus-visible { outline-color: var(--ink); outline-offset: -6px; }
+  .di .packs b { font-size: 1.55rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1.05; margin: 14px 0 5px; overflow-wrap: anywhere; }
+  .di .packs li:first-child b { font-size: 2.3rem; }
+  .di .three { display: flex; gap: 8px; }
+  .di .three i { width: 38px; height: 38px; }
+  .di .three i:empty { border: 1.5px dashed currentColor; }
+  .di .three svg { width: 100%; height: 100%; }
+  .di .packs li:first-child i { width: 48px; height: 48px; }
+  .di .three path, .di .tiles path { animation: di-write 0.8s calc(var(--i) * 0.06s) ease-in-out backwards; }
+  @keyframes di-write { from { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+  .di .state { margin-top: auto; padding-top: 12px; font: 500 0.78rem/1 var(--mono); }
+  .di .more { font-size: 2.1rem; margin: 34px 0 14px !important; }
+  .di .shuffle { width: 100%; min-height: 0 !important; padding: 18px 16px !important; margin-bottom: 8px; background: var(--lime) !important; color: var(--indigo-deep) !important; border: 0 !important; text-align: left; text-transform: none !important; letter-spacing: 0 !important; font: 400 1rem/1.3 var(--serif) !important; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); }
+  .di .shuffle b { display: block; font-size: 2.3rem; font-weight: 500; letter-spacing: -0.045em; line-height: 1.05; margin-bottom: 4px; }
+  .di .shuffle:focus-visible, .di .themes button:focus-visible { outline-color: var(--ink); outline-offset: -6px; }
+  .di #di-open-mine { width: 100%; margin-bottom: 8px; text-transform: none; letter-spacing: 0; }
+  .di .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .di .themes button { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 92px; padding: 11px 12px; border: 0; background: var(--c); color: var(--ink); text-align: left; text-transform: none; letter-spacing: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+  .di .themes b { display: block; font: 500 1.18rem/1.1 var(--serif); letter-spacing: -0.03em; }
+  .di .themes .state { position: absolute; left: 12px; bottom: 12px; padding: 0; }
+  .di .themes i { position: absolute; right: 14px; bottom: 12px; width: 34px; height: 34px; }
+  .di .themes svg { width: 100%; height: 100%; }
+  .di .mine { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 0 0 18px; }
+  .di .mine li { aspect-ratio: 1; padding: 16%; background: var(--c); color: var(--ink); content-visibility: auto; }
+  .di .mine svg { width: 100%; height: 100%; }
+  .di .wide { width: 100%; }
+  .di .look img { width: 100%; height: 100%; object-fit: contain; }
+  .di .look:has(img) { background: var(--paper); color: var(--indigo); }
+  .di #di-swap { min-width: 74px; }
+  .di #di-swap:not([hidden]) + #di-aid { min-width: 74px; }
+  .di .set .back { display: flex; justify-content: space-between; }
+  .di .back .main { min-height: 44px; }
+  .di .wall .lede { margin: -10px 0 auto; }
+  .di .pick select { height: 38px; padding: 0 10px; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 0; background: transparent; color: #fff; font: 400 0.95rem/1 var(--serif); }
+  .di .pick option { color: var(--ink); }
+  .di .fine { color: var(--mute-indigo); font-size: 0.95rem; margin-top: 20px; }
+  .di .fine a { color: #fff; }
+  .di .lede { color: var(--mute-indigo); font-size: 1.1rem; margin: 14px 0 22px; max-width: 32ch; }
+  .di .brand { margin-bottom: 26px; }
+  .di [data-back]:not(.go) { min-height: 44px; padding: 0 12px; text-transform: none; letter-spacing: 0; }
+  .di #di-place-form { margin-top: 15vh; }
+  .di #di-place-form .main { width: 100%; min-height: 58px; font-size: 0.92rem; }
+
+  /* the wall, on a computer */
+  .di .wall { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 40px; height: calc(100dvh - 32px); min-height: 640px; }
+  .di .wall .side { display: flex; flex-direction: column; gap: 22px; padding: 12px 0 12px 12px; }
+  .di .wall h1 { font-size: clamp(2.8rem, 4.6vw, 4.2rem); margin-bottom: 0; }
+  .di .scan { display: flex; align-items: center; gap: 18px; }
+  .di #di-qr { flex: none; width: 168px; height: 168px; background: #fff; color: var(--ink); }
+  .di .scan b { display: block; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+  .di .scan span { display: block; margin-top: 10px; font: 400 0.8rem/1.35 var(--mono); color: var(--mute-indigo); overflow-wrap: anywhere; }
+  .di .pick { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .di .pick legend { font: 500 0.82rem/1.3 var(--mono); padding: 0 0 10px; }
+  .di .pick label { position: relative; }
+  .di .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .di .pick span { display: block; padding: 10px 12px; border: 1px solid rgb(255 255 255 / 0.45); font: 400 0.95rem/1 var(--serif); }
+  .di .pick :checked + span { background: var(--c, #fff); border-color: transparent; color: var(--ink); }
+  .di .pick :focus-visible + span { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .di .tiles { display: grid; grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 6px; min-height: 0; height: 100%; }
+  .di .tiles li { display: grid; place-items: center; min-height: 0; background: var(--c); color: var(--ink); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); transition: opacity 0.25s; }
+  .di .tiles svg { width: 58%; height: 58%; }
+  .di .tiles .off { opacity: 0.16; }
+  @media (max-width: 760px) { .di .wall { grid-template-columns: 1fr; height: auto; } .di .tiles { height: 70vh; } }
+
+  /* drawing: everything on one phone screen, nothing scrolls under the finger */
+  .di .pad { display: flex; flex-direction: column; gap: 12px; height: calc(100dvh - 32px); min-height: 500px; }
+  .di .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+  .di .top [data-back] { justify-self: start; }
+  .di .top b { background: var(--c); color: var(--ink); font: 500 0.82rem/1.2 var(--mono); padding: 7px 10px; }
+  .di .top p { text-align: right; font: 500 0.85rem/1 var(--mono); color: var(--lime); }
+  .di .ask { margin-top: 4px; }
+  .di .pad .row { margin-top: auto; }
+  .di #di-aid { min-width: 104px; }
+  .di .ask h2 { font-size: clamp(2.3rem, 12vw, 3.3rem); }
+  .di .ask h2.long { font-size: clamp(1.75rem, 8.6vw, 2.5rem); }
+  .di .ask p { color: var(--mute-indigo); margin-top: 6px; line-height: 1.35; min-height: 1.35em; }
+
+  .di .hold { flex: 1 1 200px; min-height: 0; max-height: min(460px, 100vw - 40px); container-type: size; display: grid; place-items: center; }
+  .di .sheet { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; background: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+  .di #di-pad { width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .di #di-pad path, .di .keys rect, .di .keys circle { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .di #di-ink path { stroke: var(--ink); stroke-width: 34; }
+  .di .keys path, .di .keys rect, .di .keys circle { stroke: #e4dffa; stroke-width: 2.5; }
+  .di .keys rect { stroke-dasharray: 10 12; }
+  .di #di-ghost { stroke: var(--lime); stroke-width: 42; stroke-dasharray: 1; animation: di-demo 2.6s ease-in-out infinite; }
+  @keyframes di-demo { from { stroke-dashoffset: 1; } 65%, 88% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
+  .di .demo { position: absolute; inset: auto 0 4%; text-align: center; color: var(--indigo); font: 500 0.82rem/1 var(--mono); pointer-events: none; }
+  .di .over { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; text-transform: none; letter-spacing: 0; }
+  .di .look { background: var(--indigo-deep); color: #fff; }
+  .di .look:focus-visible { outline-offset: -6px; }
+  .di .look i { width: 62%; height: 62%; }
+  .di .look svg { width: 100%; height: 100%; }
+  .di .look::after { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--lime); transform-origin: 0 0; animation: di-drain 2.6s linear forwards; }
+  @keyframes di-drain { to { transform: scaleX(0); } }
+
+  .di .slots { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 4px 20px; position: relative; }
+  .di .slots li { flex: none; }
+  .di .slots button { width: 46px; min-height: 46px; height: 46px; padding: 8px; border: 1px dashed rgb(255 255 255 / 0.4); }
+  .di .slots button svg { width: 100%; height: 100%; }
+  .di .slots button:not(:empty) { background: var(--indigo-deep); border-color: transparent; }
+  .di .slots .waiting svg { opacity: 0; }
+  .di .flying { position: fixed; z-index: 5; pointer-events: none; transform-origin: 0 0; background: var(--c); color: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 93%, 93% 100%, 0 100%); }
+  .di .flying svg { width: 100%; height: 100%; }
+  .di .pad .row { transition: opacity 0.15s; }
+  .di .pad:has(.busy) .row { opacity: 0.35; }
+  /* Done */
+  .di .sheet { transition: background-color 0.12s; }
+  .di .sheet.inked { background: var(--c); animation: di-thud 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+  @keyframes di-thud { from { transform: scale(0.95); } }
+  .di .keys { transition: opacity 0.12s; }
+  .di .inked .keys, .di .busy .look { opacity: 0; }
+  .di #di-pad .wire { stroke: var(--indigo); stroke-width: 5; }
+  .di #di-pad .nodes { fill: #fff; stroke: var(--indigo); stroke-width: 5; stroke-linejoin: miter; }
+  .di #di-pad .beam { stroke: var(--indigo); stroke-width: 7; filter: drop-shadow(0 -26px 22px rgb(75 47 214 / 0.55)); }
+  .di .print .key { stroke: var(--ink); } .di .print .plate { stroke: #fff; }
+  .di .print[hidden] { display: inline !important; visibility: hidden; }
+  .di .slots [aria-current] { border: 2px solid var(--lime) !important; }
+
+  /* the set */
+  .di .set h1 { margin-bottom: 20px; }
+  .di .back { margin-bottom: 22px !important; }
+  .di .poster h2 { color: inherit; font-weight: 500; font-size: clamp(2.6rem, 14vw, 4rem); padding: 4px 2px 16px; overflow-wrap: anywhere; }
+  .di .poster { background: var(--bg); color: var(--fg); padding: 14px 14px 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+  .di .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .di .grid li { background: var(--tile); }
+  .di .poster.tiled li { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%); }
+  .di .grid button { display: block; width: 100%; aspect-ratio: 1; border: 0; padding: 13%; color: inherit; }
+  .di .grid button:focus-visible { outline: 3px solid var(--fg); outline-offset: -5px; }
+  .di .grid svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .di .grid .plate { stroke: var(--plate); }
+  .di .poster { transition: transform 0.18s ease-out; }
+  .di .poster.fresh { animation: di-swing 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+  @keyframes di-swing { from { opacity: 0; transform: perspective(900px) translateY(70px) rotateX(38deg) rotate(-5deg); } }
+  .di .fresh li { animation: di-land 0.4s calc(0.25s + var(--i) * 0.06s) cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+  @keyframes di-land { from { opacity: 0; transform: translateY(18px) scale(0.86); } }
+  .di .sign { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 26px 16px 2px; }
+  .di .sign b { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .di .sign svg path { fill: var(--fg); } .di .sign svg g { fill: var(--bg); }
+  .di .sign svg { flex: none; }
+  .di .tapnote { color: var(--mute-indigo); margin: 10px 0 24px; font-size: 0.98rem; }
+  .di .looks { border: 0; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .di .looks legend, .di .name { font: 500 0.82rem/1.3 var(--mono); color: #fff; }
+  .di .looks legend { padding: 0 0 10px; }
+  .di .looks label { position: relative; text-align: center; font: 400 0.76rem/1 var(--mono); color: var(--mute-indigo); cursor: pointer; }
+  .di .looks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .di .looks i { display: block; height: 46px; margin-bottom: 8px; border: 1px solid rgb(255 255 255 / 0.5); }
+  .di .looks :checked + i { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .di .looks :focus-visible + i { outline: 3px solid #fff; outline-offset: 2px; }
+  .di .looks :checked ~ span { color: var(--lime); }
+  .di .knobs label { display: grid; grid-template-columns: 3.2em 1fr 3.2em; align-items: center; gap: 10px; font: 400 0.82rem/1 var(--mono); color: var(--mute-indigo); }
+  .di .knobs label span:last-child { text-align: right; }
+  .di input[type='range'] { width: 100%; height: 44px; margin: 0; appearance: none; -webkit-appearance: none; background: linear-gradient(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.4)) center / 100% 2px no-repeat; cursor: pointer; }
+  .di input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 30px; background: var(--lime); border: 0; }
+  .di input[type='range']::-moz-range-thumb { width: 24px; height: 30px; background: var(--lime); border: 0; border-radius: 0; }
+  .di .name { display: block; margin: 14px 0 18px; }
+  .di .name input { display: block; width: 100%; height: 50px; margin-top: 8px; padding: 0 14px; font: 400 1.05rem/1 var(--serif); color: var(--ink); background: #fff; border: 0; border-radius: 0; }
+  .di .name input::placeholder { color: var(--ink-soft); }
+  .di .note { font: 400 0.84rem/1.4 var(--mono); color: var(--lime); min-height: 1.4em; margin: 12px 0 28px; }
+  .di .use { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); padding: 40px 0 28px; margin-bottom: calc(-1 * max(16px, env(safe-area-inset-bottom))); }
+  .di .use h2 { color: var(--indigo); font-size: 2.2rem; margin-bottom: 18px; }
+  .di .use a { color: var(--indigo); }
+  .di .app { background: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); margin-bottom: 18px; }
+  .di .app i { display: block; width: 28px; height: 28px; flex: none; }
+  .di .app svg { width: 100%; height: 100%; }
+  .di .app .bar, .di .app .line, .di .app .acts, .di .app .tabs { display: flex; align-items: center; padding: 16px 20px; }
+  .di .app .bar, .di .app .tabs { justify-content: space-between; }
+  .di .app .bar b { font-size: 1.15rem; }
+  .di .app .photo { height: 160px; background: var(--lilac); color: var(--indigo); display: grid; place-items: center; }
+  .di .app .photo i { width: 72px; height: 72px; }
+  .di .app .acts { gap: 18px; }
+  .di .app .acts i:first-child { color: var(--red); }
+  .di .app .acts i:last-child { margin-left: auto; }
+  .di .app .line { gap: 12px; padding-top: 4px; }
+  .di .app .line span { flex: 1; }
+  .di .app .tabs { border-top: 1px solid var(--rule); padding-inline: 32px; }
+  .di .app .tabs i:first-child { color: var(--indigo); }
+  .di .use #di-app { margin-bottom: 44px; }
+  .di button.go { background: var(--indigo); border: 0; margin-bottom: 18px; }
+  .di button.go:focus-visible { outline-color: var(--ink); }
+  .di button.plain { color: var(--coral-deep); border: 0; padding: 0; min-height: 48px; }
+  .di button.plain:focus-visible, .di .use a:focus-visible { outline-color: var(--indigo); }
+  @media (prefers-reduced-motion: reduce) { .di *, .di .look::after { animation: none !important; } }
+</style>
