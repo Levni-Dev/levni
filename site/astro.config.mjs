@@ -47,7 +47,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/embed/') && !page.endsWith('/draw/'), // the iframe demo is not a page of its own; /draw/ is a noindex prototype
+      filter: (page) => !page.includes('/embed/') && !/\/draw\/(check\/)?$/.test(page), // the iframe demo is not a page of its own; /draw/ and its check page are noindex
       serialize(item) {
         const m = lastmod.get(item.url);
         if (m) item.lastmod = m;

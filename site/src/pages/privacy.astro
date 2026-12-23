@@ -1,5 +1,5 @@
 ---
-// /privacy/: what levni.dev collects. Keep in step with functions/api/join.ts (the crew list), functions/api/draw.ts (the drawing counts) and the analytics in use.
+// /privacy/: what levni.dev collects. Keep in step with functions/api/join.ts (the crew list), functions/api/draw.ts and wall.ts (drawing counts, the wall) and the analytics in use.
 // Cloudflare Web Analytics is switched on in the Pages dashboard: Cloudflare injects its beacon, so it is not in this repo.
 import Base from '../layouts/Base.astro';
 import TrustLinks from '../components/TrustLinks.astro';
@@ -21,7 +21,7 @@ const description = 'What levni.dev collects: no accounts, no ads, no tracking c
     </section>
     <section>
       <h2>The editor and the free tools</h2>
-      <p>The <a href="/editor/">editor</a>, the <a href="/pen/">Pen</a> and the free makers draw in your browser. Your designs are not sent to us; the editor keeps your last scene in your browser’s own storage so it is there when you come back. Tools that read a GitHub repository or account, such as the <a href="/banner/">banner maker</a>, ask GitHub’s public API for it from your browser. On <a href="/draw/">Draw your icons</a> your drawings stay in your browser too; we only add one to a count of how often each thing was drawn, with nothing about you.</p>
+      <p>The <a href="/editor/">editor</a>, the <a href="/pen/">Pen</a> and the free makers draw in your browser. Your designs are not sent to us; the editor keeps your last scene in your browser’s own storage so it is there when you come back. Tools that read a GitHub repository or account, such as the <a href="/banner/">banner maker</a>, ask GitHub’s public API for it from your browser. On <a href="/draw/">Draw your icons</a> your drawings stay in your browser too; we only add one to a count of how often each thing was drawn, with nothing about you. If you choose to add drawings to the wall, we keep those drawings, what each one shows and the day, with no name, no IP address and no browser details. We look at them before they are shown. “Take mine off” deletes them; it works from the browser you drew in.</p>
     </section>
     <section>
       <h2>The crew list</h2>

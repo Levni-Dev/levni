@@ -1,0 +1,80 @@
+---
+// /draw/check/: for us. Look through the drawings waiting for the wall: tap the bad ones, approve the rest.
+import Base from '../../layouts/Base.astro';
+import { PACKS } from '../../data/draw-packs';
+import { THEMES, wordsOf } from '../../data/draw-words';
+const words = Object.fromEntries([...PACKS.flatMap((p) => p.items.map((it) => [`${p.id}/${it.id}`, it.word])), ...THEMES.flatMap((t) => wordsOf(t).map((w) => [`${t.id}/${w.id}`, w.word]))]);
+---
+<Base bare noindex title="Check the wall" description="For the Levni team: drawings waiting for the wall.">
+  <main class="ck" id="ck" data-words={JSON.stringify(words)}>
+    <h1>Check the wall</h1>
+    <form id="ck-form"><label for="ck-key">Key</label><input id="ck-key" type="password" autocomplete="current-password" required /><button type="submit">Open</button></form>
+    <p id="ck-note" role="status"></p>
+    <div id="ck-list" hidden>
+      <p>Tap what should not go on the wall. It is deleted for good.</p>
+      <ul id="ck-grid"></ul>
+      <button type="button" id="ck-go"></button>
+    </div>
+  </main>
+</Base>
+<script>
+  import { iconSvg, toIcon } from '../../lib/draw-ink.mjs';
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const words: Record<string, string> = JSON.parse($('ck').dataset.words!);
+  const note = $('ck-note'), grid = $('ck-grid'), go = $<HTMLButtonElement>('ck-go');
+  const api = (init: RequestInit = {}) => fetch('/api/wall-check', { ...init, headers: { authorization: `Bearer ${$<HTMLInputElement>('ck-key').value}`, 'content-type': 'application/json' } });
+  const tiles = () => [...grid.querySelectorAll('button')];
+  const count = () => {
+    const no = tiles().filter((b) => b.getAttribute('aria-pressed') === 'true').length;
+    go.textContent = `Approve ${tiles().length - no}${no ? `, delete ${no}` : ''}`;
+  };
+  async function load() {
+    const r = await api().catch(() => null);
+    $('ck-list').hidden = true;
+    if (!r?.ok) { note.textContent = r?.status === 401 ? 'That key is not right.' : r?.status === 503 ? 'Closed: DRAW_CHECK_KEY is not set in Cloudflare yet.' : 'Could not load. Try again.'; return; }
+    const { waiting, drawings } = await r.json();
+    $('ck-form').hidden = true;
+    note.textContent = waiting ? `${waiting} waiting.` : 'Nothing is waiting.';
+    grid.replaceChildren(...drawings.map((d: { id: number; item: string; strokes: number[][][] }) => {
+      const li = document.createElement('li'), b = document.createElement('button'), name = document.createElement('span');
+      b.type = 'button';
+      b.dataset.id = String(d.id);
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = iconSvg(toIcon(d.strokes, 0.5) as string[], 2); // numbers only, checked on the way in
+      name.textContent = words[d.item] || d.item;
+      b.append(name);
+      li.append(b);
+      return li;
+    }));
+    count();
+    $('ck-list').hidden = !drawings.length;
+  }
+  $('ck-form').addEventListener('submit', (e) => { e.preventDefault(); load(); });
+  grid.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button');
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    count();
+  });
+  go.addEventListener('click', async () => {
+    const pick = (on: string) => tiles().filter((b) => b.getAttribute('aria-pressed') === on).map((b) => Number(b.dataset.id));
+    go.disabled = true;
+    const r = await api({ method: 'POST', body: JSON.stringify({ yes: pick('false'), no: pick('true') }) }).catch(() => null);
+    go.disabled = false;
+    if (r?.ok) { await load(); scrollTo(0, 0); } else note.textContent = 'Not saved. Try again.';
+  });
+</script>
+<style is:global>
+  .ck { max-width: 760px; margin: 0 auto; padding: 24px 20px 40px; }
+  .ck [hidden] { display: none !important; }
+  .ck h1 { font-size: 2.6rem; font-weight: 400; letter-spacing: -0.045em; color: var(--indigo); margin: 0 0 18px; }
+  .ck form { display: flex; gap: 8px; align-items: center; }
+  .ck input { flex: 1; min-width: 0; height: 48px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 0; font: inherit; }
+  .ck form button, .ck #ck-go { height: 48px; padding: 0 20px; border: 0; background: var(--indigo); color: #fff; font: 600 0.9rem/1 var(--mono); cursor: pointer; }
+  .ck ul { list-style: none; margin: 16px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  .ck li button { width: 100%; padding: 12px 8px 10px; border: 2px solid transparent; background: #fff; color: var(--ink); cursor: pointer; font: 400 0.9rem/1.2 var(--serif); }
+  .ck li svg { display: block; width: 72%; margin: 0 auto 8px; height: auto; }
+  .ck li button[aria-pressed='true'] { background: var(--red); border-color: var(--ink); text-decoration: line-through; }
+  .ck #ck-go { position: sticky; bottom: 12px; width: 100%; height: 58px; }
+  .ck :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+</style>
