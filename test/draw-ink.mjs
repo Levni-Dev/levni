@@ -94,8 +94,7 @@ if (THEMES) {
   assert.ok(ids.every(Boolean));
   assert.deepEqual([...EASY].filter((x) => !ids.includes(x)), [], 'easy words that are in no theme');
   // everything that is asked can be shown
-  const library = new Set(JSON.parse(readFileSync(new URL('../site/src/data/props.json', import.meta.url), 'utf8')).map((p) => p.name));
-  for (const id of EASY) assert.ok(SHOWN[id] || library.has(id), `${id} has no example`);
+  for (const id of EASY) assert.ok(SHOWN[id], `${id} has no lines to go over`);
   for (const id of FIRST) assert.ok(EASY.has(id) && SHOWN[id] && HOW[id], `${id} comes first: it needs to be easy, with a line example and a how-to`);
   const say = (id) => { const w = words.find((x) => x.id === id); return `${w.ask} ${w.word}`; };
   assert.equal(say('unicorn'), 'Draw a unicorn');
