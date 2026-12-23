@@ -25,11 +25,11 @@ const LOOKS = [
   { id: 'ink', name: 'Ink', dot: '#1b1340' },
 ];
 ---
-<Base bare noindex og="/og/draw.png" title="Draw your icons" description="Three quick drawings with your finger. They become your own icon set. Your turn.">
+<Base bare og="/og/draw.png" title="Draw your icons" description="Three quick drawings with your finger. They become your own icon set. Your turn.">
   <div class="di" id="di" data-packs={JSON.stringify(PACKS)} data-themes={JSON.stringify(themes)}>
     <section class="wall" id="view-wall" hidden>
       <div class="side">
-        <p class="brand"><Logo size={34} /><b>levni</b></p>
+        <a class="brand" href="/" aria-label="Levni home: an open design studio for AI agents"><Logo size={34} /><b>levni</b><span>The open design studio<br />for AI agents</span></a>
         <h1 tabindex="-1">Draw your icons. <em>Your way.</em></h1>
         <p class="lede">{count} things to draw. Start with one. <span data-crowd></span></p>
         <div class="scan"><div id="di-qr"></div><p><b>Your turn.<br />On your phone.</b><span id="di-url"></span></p></div>
@@ -49,7 +49,7 @@ const LOOKS = [
     </section>
 
     <section class="cover" id="view-cover">
-      <p class="brand"><Logo size={34} /><b>levni</b></p>
+      <a class="brand" href="/" aria-label="Levni home: an open design studio for AI agents"><Logo size={34} /><b>levni</b><span>The open design studio<br />for AI agents</span></a>
       <h1 tabindex="-1" id="di-cover-title">Draw your icons. <em>Your way.</em></h1>
       <p class="lede">Three quick drawings. Your own icons. Wobbly is the point. <span data-crowd></span></p>
       <button type="button" class="shuffle" data-pack="mix"><b>Surprise me</b>Three quick drawings. Then three more, if you like.</button>
@@ -68,7 +68,13 @@ const LOOKS = [
       <ul class="themes" id="di-themes">
         {themes.map((t) => <li><button type="button" data-pack={t.id} style={`--c:${t.color}`}><b>{t.title}</b><i></i><span class="state"></span></button></li>)}
       </ul>
-      <p class="fine">Your drawings stay on this device unless you add them to the wall. We only count them. <a href="/privacy/">Privacy</a>. <a href="/">What is Levni?</a></p>
+      <p class="fine">Your drawings stay on this device unless you add them to the wall. We only count them. <a href="/privacy/">Privacy</a>.</p>
+      <aside class="about">
+        <img src="/features/poster-series.webp" width="1200" height="794" alt="Eight posters for a coffee roaster, all drawn by Levni from one brand file" loading="lazy" decoding="async" />
+        <h2>What is Levni?</h2>
+        <p>A design studio that draws. People draw with a finger here; AI agents draw with a little JSON. Covers, brand kits, posters and motion come out in one hand-inked style. Free and open source.</p>
+        <a href="/">See what Levni makes →</a>
+      </aside>
     </section>
 
     <section class="cover" id="view-place" hidden>
@@ -167,6 +173,13 @@ const LOOKS = [
         <a data-to="https://www.linkedin.com/feed/?shareActive=true&text=" target="_blank" rel="noopener">LinkedIn</a>
         <a data-to="https://wa.me/?text=" target="_blank" rel="noopener">WhatsApp</a>
       </p>
+
+      <aside class="about">
+        <img src="/features/poster-series.webp" width="1200" height="794" alt="Eight posters for a coffee roaster, all drawn by Levni from one brand file" loading="lazy" decoding="async" />
+        <h2>Who turned your line into an icon?</h2>
+        <p>Levni. People draw with a finger here; AI agents draw with a little JSON. Covers, brand kits, posters and motion come out in one hand-inked style. Free and open source.</p>
+        <a href="/">See what Levni makes →</a>
+      </aside>
 
       <div class="use">
         <div id="di-app">
@@ -769,7 +782,7 @@ const LOOKS = [
     $('di-title').textContent = title();
     $('di-slots').innerHTML = '<li><button type="button"></button></li>'.repeat(total);
     slots = [...$('di-slots').querySelectorAll('button')];
-    const next = p.items.findIndex((it) => !saved[it.id]);
+    const next = pack.items.findIndex((it) => !saved[it.id]);
     if (next === -1) show('set'); else { show('draw'); ask(next); }
   }
   $('di-onward').addEventListener('click', () => open(pack));
@@ -1035,7 +1048,10 @@ const LOOKS = [
   .di .row .main { flex: 1; }
 
   /* cover */
-  .di .brand { display: flex; align-items: center; gap: 10px; }
+  .di .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+  .di .brand span { margin-left: auto; font: 500 0.72rem/1.35 var(--mono); color: var(--mute-indigo); text-align: right; }
+  .di .brand:hover span { color: #fff; }
+  .di .brand:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
   .di .brand b { font-size: 1.5rem; letter-spacing: -0.05em; line-height: 1; }
   .di .packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .di .packs li:first-child, .di .packs li:last-child { grid-column: 1 / -1; }
@@ -1091,6 +1107,12 @@ const LOOKS = [
   .di .people p { font: 400 0.95rem/1.3 var(--serif); color: var(--mute-indigo); }
   .di .fine { color: var(--mute-indigo); font-size: 0.95rem; margin-top: 20px; }
   .di .fine a { color: #fff; }
+  .di .about { margin: 36px 0 28px; background: var(--paper); color: var(--ink); padding: 0 18px 20px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+  .di .about img { display: block; width: calc(100% + 36px); max-width: none; height: auto; margin: 0 -18px 18px; }
+  .di .about h2 { color: var(--indigo); font-size: 2rem; }
+  .di .about p { margin: 12px 0 16px; line-height: 1.45; }
+  .di .about a { display: inline-block; padding: 12px 0; color: var(--indigo); font: 600 0.88rem/1.2 var(--mono); }
+  .di .about a:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
   .di .lede { color: var(--mute-indigo); font-size: 1.1rem; margin: 14px 0 22px; max-width: 32ch; }
   .di .brand { margin-bottom: 26px; }
   .di [data-back]:not(.go) { min-height: 44px; padding: 0 12px; text-transform: none; letter-spacing: 0; }
@@ -1099,7 +1121,8 @@ const LOOKS = [
 
   /* the wall, on a computer */
   .di .wall { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 40px; height: calc(100dvh - 32px); min-height: 640px; }
-  .di .wall .side { display: flex; flex-direction: column; gap: 22px; padding: 12px 0 12px 12px; }
+  .di .wall .side { display: flex; flex-direction: column; gap: 18px; padding: 12px 0 12px 12px; }
+  .di .wall .brand { margin-bottom: 0; }
   .di .wall h1 { font-size: clamp(2.8rem, 4.6vw, 4.2rem); margin-bottom: 0; }
   .di .scan { display: flex; align-items: center; gap: 18px; }
   .di #di-qr { flex: none; width: 168px; height: 168px; background: #fff; color: var(--ink); }

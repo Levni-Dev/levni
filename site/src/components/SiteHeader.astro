@@ -8,8 +8,9 @@ type Item = [title: string, desc: string, href: string];
 type Group = { id: string; label: string; match: string[]; items: Item[]; feature: { kicker: string; title: string; text: string; href: string; cta: string } };
 const groups: Group[] = [
   {
-    id: 'make', label: 'Make', match: ['/make', '/features', '/banner', '/tools', '/motion', '/shots', '/you', '/pen', '/hub', '/zine', '/looks', '/editor'],
+    id: 'make', label: 'Make', match: ['/make', '/features', '/banner', '/tools', '/motion', '/shots', '/you', '/pen', '/hub', '/zine', '/looks', '/editor', '/draw'],
     items: [
+      ['Draw your icons', 'Three quick drawings with a finger', '/draw/'],
       ['Covers and illustrations', 'Scenes, styles and the layout critic', '/make/blog-covers-og-images/'],
       ['Brand kits and boards', 'A name and four inks, a whole kit', '/make/brand-board/'],
       ['Branding posters', 'Eight posters in one series', '/make/branding-posters/'],
