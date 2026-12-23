@@ -30,6 +30,7 @@ Install for Claude Code: the plugin (MCP server plus nine skills) with `claude p
 ## Make things
 
 - [Free makers](https://levni.dev/make/): stickers, posters, brand boards, icons, ASCII art and more, in the browser
+- [Draw your own icons](https://levni.dev/draw/): draw icons with a finger or a mouse, three at a time; download them as SVG or a poster. Themed sets (AI agents, Istanbul, London) and 1,563 things to draw
 - [Editor](https://levni.dev/editor/): a free design editor that runs Levni in the page
 - [README banner maker](https://levni.dev/banner/): a banner from a GitHub link, as a PNG or an animated GIF
 - [Free tools](https://levni.dev/tools/): [mesh gradient generator](https://levni.dev/tools/mesh-gradient-generator/), [SVG pattern generator](https://levni.dev/tools/svg-pattern-generator/), [blob and wave generator](https://levni.dev/tools/blob-wave-generator/), [OG image generator](https://levni.dev/tools/og-image-generator/)

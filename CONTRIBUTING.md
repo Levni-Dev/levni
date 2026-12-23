@@ -2,7 +2,7 @@
 
 Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Two kinds of contributions: **drawings for the Levni Folio** (most welcome) and **code** (engine, CLI, style packs).
+Three kinds of contributions: **drawings for the Levni Folio** (most welcome), **[sets for /draw](#add-a-set-to-draw)** (the quickest) and **code** (engine, CLI, style packs).
 
 ## Submit to the Folio
 
@@ -56,6 +56,16 @@ Look at `check.png`: every variant on paper and on a blue panel.
 ### License
 
 By submitting you release your drawing under [CC BY 4.0](library/LICENSE) and are credited in its `author` field.
+
+## Add a set to /draw
+
+[levni.dev/draw](https://levni.dev/draw/) asks people to draw things, three at a time. A set is one entry in [`site/src/data/draw-packs.ts`](site/src/data/draw-packs.ts): your city, your job, your hobby. Copy the Istanbul one and change it.
+
+- **9 or 12 things**, easy ones first. If it takes longer than ten seconds to draw, pick something else.
+- `ask` + `word` is the question ("Draw a" + "ferry"). `idea` is one short, dry line that gets a stuck person going ("The best commute in the world.").
+- `hints` are examples to peek at: SVG paths on a 24 grid, drawn by you.
+- No brands, no logos, no real people. Jokes about the place, never about the people.
+- Write the set for a place you have lived in. It shows.
 
 ## Code
 

@@ -10,7 +10,7 @@ No image model, no API key, $0 per image; code MIT, drawings CC BY 4.0. About 0.
 
 [![npm](https://img.shields.io/npm/v/@levni/levni?color=4B2FD6&label=npm&labelColor=1B1340)](https://www.npmjs.com/package/@levni/levni) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-dev.levni%2Flevni-D6E521?labelColor=1B1340)](https://registry.modelcontextprotocol.io/v0/servers?search=dev.levni/levni) [![Levni MCP server](https://glama.ai/mcp/servers/BoraGkc/levni/badges/score.svg)](https://glama.ai/mcp/servers/BoraGkc/levni) [![Code: MIT](https://img.shields.io/badge/code-MIT-4B2FD6?labelColor=1B1340)](LICENSE) [![Drawings: CC BY 4.0](https://img.shields.io/badge/drawings-CC%20BY%204.0-FF3A44?labelColor=1B1340)](https://creativecommons.org/licenses/by/4.0/)
 
-**[levni.dev](https://levni.dev)** · [Editor](https://levni.dev/editor/) · [Gallery](https://levni.dev/gallery/) · [Library](https://levni.dev/library/) · [Docs](https://levni.dev/docs/) · [MCP](https://levni.dev/mcp/) · [Community](https://levni.dev/community/) · [Manifesto](https://levni.dev/manifesto/)
+**[levni.dev](https://levni.dev)** · [Draw](https://levni.dev/draw/) · [Editor](https://levni.dev/editor/) · [Gallery](https://levni.dev/gallery/) · [Library](https://levni.dev/library/) · [Docs](https://levni.dev/docs/) · [MCP](https://levni.dev/mcp/) · [Community](https://levni.dev/community/) · [Manifesto](https://levni.dev/manifesto/)
 
 </div>
 
@@ -26,6 +26,16 @@ No image model, no API key, $0 per image; code MIT, drawings CC BY 4.0. About 0.
         \\  |  //        try ↑ ↑ ↓ ↓ ← → ← → B A on levni.dev
     ~~~~~~~~|~~~~~~~~
 ```
+
+## Every icon looks the same. Draw your own.
+
+[![Icons drawing themselves from shaky finger lines: a ferry, a heart, a cat, a bus. Every icon looks the same. Draw your own.](docs/img/draw.webp)](https://levni.dev/draw/)
+
+**[levni.dev/draw](https://levni.dev/draw/)**: open it on your phone, draw three icons with a finger, get a poster and the SVG files. No sign-up. There are 1,563 things to draw, an Istanbul set, a London set, and an AI agents set with one rule: no sparkles.
+
+Your drawings stay on your device unless you send them to everyone's wall. **[Add a set for your city](CONTRIBUTING.md#add-a-set-to-draw)**: nine short lines in one file. Inspired by [Community Sans](https://github.com/clementrog/community-sans), the typeface everyone draws.
+
+## Then let your agent draw
 
 ![Branding posters, a brand board, stickers, a dithered sunset, a soft 3D cover, an isometric city, wireframe terrain, an ASCII card and a riso cover, all drawn by Levni](docs/img/showcase.png)
 
@@ -54,6 +64,7 @@ No image model, no API key, $0 per image; code MIT, drawings CC BY 4.0. About 0.
 | riso plates for a real print run | `npx @levni/levni print scene.json print/` |
 | a storyboard from a shot list | `npx @levni/levni storyboard shots.json board.png` |
 | all of it from your assistant | `claude plugin install levni@levni` ([setup](#quick-start)) |
+| your own icon set, with a finger | [levni.dev/draw](https://levni.dev/draw/) |
 | a design by hand, no install | [levni.dev/editor](https://levni.dev/editor/) |
 
 ## Why Levni exists
