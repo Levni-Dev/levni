@@ -102,6 +102,7 @@ const LOOKS = [
             <clipPath id="di-below"><rect x="-50" y="0" width="1100" height="1100" /></clipPath>
             <clipPath id="di-above"><rect x="-50" y="-100" width="1100" height="0" /></clipPath>
           </defs>
+          <g id="di-guide" transform="translate(125 125) scale(31.25)"></g>
           <g clip-path="url(#di-below)"><g id="di-ink"></g></g>
           <g id="di-show"></g>
         </svg>
@@ -132,7 +133,7 @@ const LOOKS = [
         <button type="button" id="di-aid">Show me</button>
         <button type="button" id="di-done" class="main" disabled>Done</button>
       </div>
-      <div class="under"><ol class="slots" id="di-slots"></ol><button type="button" id="di-pin" aria-label="Show the example again" hidden></button></div>
+      <div class="under"><ol class="slots" id="di-slots"></ol><button type="button" id="di-pin" aria-label="Show me how" hidden></button></div>
     </section>
 
     <section class="set" id="view-set" hidden>
@@ -219,7 +220,7 @@ const LOOKS = [
 </Base>
 
 <script>
-  import { COLORS, PLAIN, SIZES, coach, evenly, fewer, hasInk, iconSvg, isColored, isSparkle, pensOrNone, toIcon, zip } from '../lib/draw-ink.mjs';
+  import { COLORS, PLAIN, SIZES, coach, evenly, fewer, hasInk, iconSvg, isColored, isSparkle, pensOrNone, resample, toIcon, zip } from '../lib/draw-ink.mjs';
   import { qrSvg } from '../lib/qr.mjs';
   import type { DrawItem, DrawPack } from '../data/draw-packs';
 
@@ -339,6 +340,7 @@ const LOOKS = [
     ask(at);
   });
   const flash = $<HTMLButtonElement>('di-flash'), demo = $('di-demo'), look = $<HTMLButtonElement>('di-look');
+  const touch = matchMedia('(any-pointer: coarse)').matches;
   let at = 0, peeks = 0, lookTimer = 0;
   let strokes: Stroke[] = [];
   let live: Stroke | null = null, liveEl: SVGPathElement | null = null, finger = -1;
@@ -416,12 +418,13 @@ const LOOKS = [
     const drawn = hasInk(strokes), it = pack.items[at];
     done.disabled = !drawn;
     const any = !!strokes.length || !!past.length;
-    aid.textContent = any ? 'Undo' : 'Show me';
+    const left = paintGuide();
+    aid.textContent = any ? 'Undo' : guided() ? 'Guide off' : 'Show me';
     aid.hidden = !any && !it.hints.length && !it.pic;
     swap.hidden = !!strokes.length || !!saved[it.id] || !spare().length;
     if (slots[at]) slots[at].innerHTML = drawn ? pic(strokes, set.tidy, 2, pens) : ''; // its place below fills in as you draw, at real size
     const said = pack.noSparkles && isSparkle(strokes) ? 'sparkle' : coach(strokes);
-    const tip = (drawn && !(pro && said === 'busy') && TIPS[said]) || (it.means ? `Your “${it.means}” icon. ${it.idea}` : it.idea);
+    const tip = (drawn && !(pro && said === 'busy') && TIPS[said]) || (guided() && !any && !drawnSoFar() && `Go over the lines with your ${touch ? 'finger' : 'mouse'}.`) || (drawn && left === 0 && 'That’s all of it. Press Done.') || (it.means ? `Your “${it.means}” icon. ${it.idea}` : it.idea);
     if ($('di-idea').textContent !== tip) $('di-idea').textContent = tip;
   }
   function setPad(next: Stroke[], nextPens?: Pen[], before: typeof past = []) {
@@ -432,37 +435,80 @@ const LOOKS = [
     strokes.forEach((s, i) => pen(s, pens[i]));
     afterStroke();
   }
-  /** Our example draws itself over the paper, line by line, then moves to the corner below. You look, you do not trace. */
-  const pin = $<HTMLButtonElement>('di-pin');
+  /** The guide: our example lies on the paper in pale lines and you go over them. The next line shows where it starts
+      and which way it runs. It stays on from word to word until you turn it off. */
+  const guide = $<SVGGElement>('di-guide'), pin = $<HTMLButtonElement>('di-pin');
+  let guideOn = read('levni-draw-guide', true) !== false;
+  const guided = () => { const it = pack.items[at]; return guideOn && !!it.hints.length && !saved[it.id]; };
+  let marks: { pale: SVGPathElement; points: [number, number][]; dot: boolean }[] = [];
+  const guideLine = (d: string, kind: string) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    el.setAttribute('d', d);
+    el.setAttribute('class', kind);
+    guide.append(el);
+    return el;
+  };
+  function layGuide() {
+    guide.replaceChildren();
+    marks = [];
+    if (!guided()) return;
+    const { hints } = pack.items[at];
+    marks = hints[peeks % hints.length].map((d) => {
+      const pale = guideLine(d, 'pale'), long = pale.getTotalLength(), n = Math.max(1, Math.ceil(long / 0.8));
+      const points = Array.from({ length: n + 1 }, (_, k) => { const q = pale.getPointAtLength((long * k) / n); return [125 + q.x * 31.25, 125 + q.y * 31.25] as [number, number]; });
+      return { pale, points, dot: long < 0.5 };
+    });
+  }
+  /** A line counts once your ink runs along most of it, in any order; a dot needs a dot. */
+  const gone = (m: (typeof marks)[number]) => {
+    const wide = (s: Stroke) => Math.max(...[0, 1].map((k) => Math.max(...s.map((p) => p[k])) - Math.min(...s.map((p) => p[k]))));
+    const inks = (m.dot ? strokes.filter((s) => wide(s) < 130) : strokes).map((s) => (s.length > 1 ? resample(s, 20) : s) as Stroke);
+    const hit = m.points.filter(([x, y]) => inks.some((s) => s.some((p) => Math.hypot(p[0] - x, p[1] - y) < 80)));
+    return hit.length >= m.points.length * 0.75;
+  };
+  /** Moves the guide on to the first line that is still open. Says how many are left, or -1 without a guide. */
+  function paintGuide() {
+    const it = pack.items[at];
+    guide.querySelectorAll('.next, .from').forEach((el) => el.remove());
+    pin.hidden = guided() || !(it.hints.length || it.pic);
+    if (!marks.length) return -1;
+    const open = marks.filter((m) => { const did = gone(m); m.pale.classList.toggle('did', did); return !did; });
+    if (open.length) {
+      const d = open[0].pale.getAttribute('d')!, from = open[0].pale.getPointAtLength(0);
+      if (!open[0].dot) guideLine(d, 'next').setAttribute('pathLength', '1');
+      guideLine(`M${from.x} ${from.y}h.01`, 'from');
+    }
+    return open.length;
+  }
+  function setGuide(on: boolean) {
+    if (on && !guideOn) peeks++; // a second look shows the other example, if there is one
+    guideOn = on;
+    write('levni-draw-guide', on);
+    showDemo(!on && !drawnSoFar());
+    layGuide();
+    afterStroke();
+  }
+  /** Things we only have a finished picture of cannot be traced: the picture covers the paper for a moment. */
   const endPeek = () => { clearTimeout(lookTimer); look.hidden = true; };
   look.addEventListener('click', endPeek);
   function peek() {
-    const it = pack.items[at], art = it.pic ? `<img src="/props-svg/${it.id}-0.svg" alt="" />` : iconSvg(it.hints[peeks++ % it.hints.length], 1.5);
-    const lines = it.pic ? 0 : art.split('<path').length - 1, each = Math.min(0.55, 4 / Math.max(1, lines)), time = Math.max(4, lines * each + 2);
-    look.querySelector('i')!.innerHTML = it.pic ? art : drawn(art);
-    look.querySelectorAll<SVGPathElement>('path').forEach((p, i) => p.style.setProperty('--at', `${(i * each).toFixed(2)}s`));
-    look.style.setProperty('--each', `${each}s`);
-    look.style.setProperty('--time', `${time}s`);
+    look.querySelector('i')!.innerHTML = `<img src="/props-svg/${pack.items[at].id}-0.svg" alt="" />`;
+    showDemo(false);
     look.hidden = false;
-    pin.innerHTML = `<i>${art}</i>`;
-    pin.hidden = false;
     clearTimeout(lookTimer);
-    lookTimer = window.setTimeout(endPeek, time * 1000);
+    lookTimer = window.setTimeout(endPeek, 4000);
   }
-  pin.addEventListener('click', () => { if (!goOn) peek(); });
+  const help = () => (pack.items[at].hints.length ? setGuide(!guideOn) : peek());
+  pin.addEventListener('click', () => { if (!goOn) help(); });
   aid.addEventListener('click', () => {
     if (goOn) return;
     const back = past[past.length - 1];
     if (back) return setPad(back.strokes, back.pens, past.slice(0, -1));
     if (strokes.length) return setPad(strokes.slice(0, -1), pens.slice(0, -1));
-    const it = pack.items[at];
-    peeked[`${pack.id}/${it.id}`] = true;
-    write('levni-draw-peeked', peeked);
-    showDemo(false);
-    peek();
+    help();
   });
   /** The very first time, the paper says what it is for. Words only: any shape here looks like the thing to draw. */
-  demo.textContent = `Draw here, with your ${matchMedia('(any-pointer: coarse)').matches ? 'finger' : 'mouse'}`;
+  demo.textContent = `Draw here, with your ${touch ? 'finger' : 'mouse'}`;
   function showDemo(on: boolean) { demo.hidden = !on; }
   const spot = (e: PointerEvent, box: DOMRect): [number, number] => [
     Math.round(Math.min(1000, Math.max(0, ((e.clientX - box.left) / box.width) * 1000))),
@@ -669,13 +715,14 @@ const LOOKS = [
     $('di-ask').parentElement!.style.minHeight = '';
     if (!calm.matches) $('di-ask').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' });
     peeks = 0;
-    pin.hidden = true;
+    pin.innerHTML = it.hints.length ? iconSvg(it.hints[0], 1.5) : it.pic ? `<img src="/props-svg/${it.id}-0.svg" alt="" />` : '';
+    layGuide();
     tool = 'pen'; // fill and erase do nothing on empty paper
     paintKit();
     endPeek();
     setPad([...(saved[it.id] || [])], pensOf[key(it)]);
     paintSlots();
-    showDemo(!drawnSoFar());
+    showDemo(!guided() && !drawnSoFar());
   }
   $('di-slots').addEventListener('click', (e) => {
     const i = slots.indexOf((e.target as Element).closest('button') as HTMLButtonElement);
@@ -772,6 +819,9 @@ const LOOKS = [
   done.addEventListener('click', () => {
     if (goOn || live || !hasInk(strokes)) return;
     const i = at, id = pack.items[i].id;
+    if (guided()) { peeked[`${pack.id}/${id}`] = true; write('levni-draw-peeked', peeked); }
+    guide.replaceChildren();
+    marks = [];
     if (saved[id]) rank = null; else countIn(pack.items[i]); // drawing it again is not one more
     keep(pack.items[i], strokes.map((s) => fewer(s) as Stroke), pensOrNone(pens));
     navigator.vibrate?.(8);
@@ -1245,9 +1295,12 @@ const LOOKS = [
   .di .look:focus-visible { outline-offset: -6px; }
   .di .look i { width: 62%; height: 62%; }
   .di .look svg { width: 100%; height: 100%; }
-  .di .look::after { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--lime); transform-origin: 0 0; animation: di-drain var(--time, 4s) linear forwards; }
-  .di .look path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: di-line var(--each) var(--at) ease-out forwards; }
-  @keyframes di-line { to { stroke-dashoffset: 0; } }
+  .di .look::after { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--lime); transform-origin: 0 0; animation: di-drain 4s linear forwards; }
+  .di #di-guide .pale { stroke: #dcd6fa; stroke-width: 1.5; transition: opacity 0.2s; }
+  .di #di-guide .did { opacity: 0.35; }
+  .di #di-guide .next { stroke: var(--indigo); stroke-width: 0.45; stroke-dasharray: 1; animation: di-lead 2.2s ease-in-out infinite; }
+  @keyframes di-lead { from { stroke-dashoffset: 1; } 65%, 90% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
+  .di #di-guide .from { stroke: var(--indigo); stroke-width: 1.7; }
   .di .under { position: relative; }
   .di #di-pin { position: absolute; right: 0; top: 0; width: 60px; height: 60px; min-height: 0; padding: 11px; border: 0; background: var(--indigo-deep); color: #fff; }
   .di #di-pin svg, .di #di-pin img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -1377,5 +1430,5 @@ const LOOKS = [
   .di button.go:focus-visible { outline-color: var(--ink); }
   .di button.plain { color: var(--coral-deep); border: 0; padding: 0; min-height: 48px; }
   .di button.plain:focus-visible, .di .use a:focus-visible { outline-color: var(--indigo); }
-  @media (prefers-reduced-motion: reduce) { .di *, .di .look::after { animation: none !important; } .di .look path { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .di *, .di .look::after { animation: none !important; } }
 </style>
