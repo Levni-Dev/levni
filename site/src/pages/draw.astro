@@ -1,6 +1,6 @@
 ---
-// levni.dev/draw: pick a set, draw it with a finger, get it back as your own icon set. Nothing is
-// sent anywhere, drawings stay in this browser. Sets, prompts and peeks: data/draw-packs.ts. The big pile of themed
+// levni.dev/draw: pick a set, draw it with a finger, get it back as your own icon set. Drawings
+// stay in this browser; only "one more fish" is sent, to be counted (functions/api/draw.ts). Sets, prompts and peeks: data/draw-packs.ts. The big pile of themed
 // words, dealt easy ones first: data/draw-words.ts. Clean-up: lib/draw-ink.mjs.
 // /draw/#istanbul opens a set, /draw/#animals a theme, /draw/#mix nine words from anywhere. A computer gets the wall and a QR code instead: drawing is for fingers.
 import Base from '../layouts/Base.astro';
@@ -23,13 +23,13 @@ const LOOKS = [
   { id: 'ink', name: 'Ink', dot: '#1b1340' },
 ];
 ---
-<Base bare noindex title="Draw your icons" description="Pick a set, draw it with your finger and keep the icons.">
+<Base bare noindex og="/og/draw.png" title="Draw your icons" description="Three quick drawings with your finger. They become your own icon set. Your turn.">
   <div class="di" id="di" data-packs={JSON.stringify(PACKS)} data-themes={JSON.stringify(themes)}>
     <section class="wall" id="view-wall" hidden>
       <div class="side">
         <p class="brand"><Logo size={34} /><b>levni</b></p>
         <h1 tabindex="-1">Draw your icons. <em>Your way.</em></h1>
-        <p class="lede">{count} things to draw. Start with one.</p>
+        <p class="lede">{count} things to draw. Start with one. <span data-crowd></span></p>
         <div class="scan"><div id="di-qr"></div><p><b>Your turn.<br />On your phone.</b><span id="di-url"></span></p></div>
         <fieldset class="pick">
           <legend>Send your phone to</legend>
@@ -46,7 +46,7 @@ const LOOKS = [
     <section class="cover" id="view-cover">
       <p class="brand"><Logo size={34} /><b>levni</b></p>
       <h1 tabindex="-1" id="di-cover-title">Draw your icons. <em>Your way.</em></h1>
-      <p class="lede">Pick a set. Use your finger. Keep the SVGs. Wobbly is the point.</p>
+      <p class="lede">Three quick drawings. Your own icons. Wobbly is the point. <span data-crowd></span></p>
       <button type="button" class="shuffle" data-pack="mix"><b>Surprise me</b>Three quick drawings. Then three more, if you like.</button>
       <button type="button" id="di-open-mine" hidden></button>
       <ul class="packs" id="di-packs">
@@ -62,7 +62,7 @@ const LOOKS = [
       <ul class="themes" id="di-themes">
         {themes.map((t) => <li><button type="button" data-pack={t.id} style={`--c:${t.color}`}><b>{t.title}</b><i></i><span class="state"></span></button></li>)}
       </ul>
-      <p class="fine">Your drawings stay on this device. <a href="/">What is Levni?</a></p>
+      <p class="fine">Your drawings stay on this device. We only count them. <a href="/">What is Levni?</a></p>
     </section>
 
     <section class="cover" id="view-place" hidden>
@@ -84,8 +84,7 @@ const LOOKS = [
       <div class="hold">
       <div class="sheet" id="di-sheet">
         <svg id="di-pad" viewBox="0 0 1000 1000" role="img" aria-label="Drawing area. Draw with a finger, a pen or the mouse.">
-          <g class="keys"><path d="M500 0V1000M0 500H1000" /><rect x="125" y="125" width="750" height="750" /><circle cx="500" cy="500" r="375" /></g>
-          <path id="di-ghost" pathLength="1" d="M190 560C250 260 380 260 420 500S560 760 620 500S760 300 820 440" hidden />
+          <g class="keys"><rect x="125" y="125" width="750" height="750" /></g>
           <defs>
             <clipPath id="di-below"><rect x="-50" y="0" width="1100" height="1100" /></clipPath>
             <clipPath id="di-above"><rect x="-50" y="-100" width="1100" height="0" /></clipPath>
@@ -93,7 +92,7 @@ const LOOKS = [
           <g clip-path="url(#di-below)"><g id="di-ink"></g></g>
           <g id="di-show"></g>
         </svg>
-        <p class="demo" id="di-demo" hidden>Draw with your finger</p>
+        <p class="demo" id="di-demo" hidden></p>
         <button type="button" class="over look" id="di-look" hidden><span>One way to do it</span><i></i><span>Now do yours</span></button>
         <button type="button" class="over" id="di-flash" tabindex="-1" aria-hidden="true" hidden></button>
       </div>
@@ -114,6 +113,7 @@ const LOOKS = [
       <header>
         <p class="back"><button type="button" data-back>← Sets</button><button type="button" class="main" data-more>Three more →</button></p>
         <h1 tabindex="-1" id="di-set-title"></h1>
+        <p class="sofar" id="di-sofar"></p>
       </header>
       <div class="poster" id="di-poster">
         <h2 id="di-poster-title"></h2>
@@ -121,8 +121,7 @@ const LOOKS = [
         <p class="sign"><b id="di-by">Drawn by hand</b><Logo size={26} tone="indigo" /></p>
       </div>
       <p class="tapnote">Tap an icon to draw it again.</p>
-      <p class="sofar" id="di-sofar"></p>
-      <p class="onward"><button type="button" class="main" id="di-onward">Three more →</button></p>
+      <p class="onward row"><button type="button" id="di-share-row">Share</button><button type="button" class="main" id="di-onward">Three more →</button></p>
 
       <fieldset class="looks">
         <legend>Print it in</legend>
@@ -138,6 +137,12 @@ const LOOKS = [
         <button type="button" id="di-zip">Get the SVGs</button>
       </div>
       <p class="note" id="di-note" role="status"></p>
+      <p class="apps" id="di-apps" hidden>
+        <button type="button" id="di-copy">Copy image</button>
+        <a data-to="https://x.com/intent/post?text=" target="_blank" rel="noopener">X</a>
+        <a data-to="https://www.linkedin.com/feed/?shareActive=true&text=" target="_blank" rel="noopener">LinkedIn</a>
+        <a data-to="https://wa.me/?text=" target="_blank" rel="noopener">WhatsApp</a>
+      </p>
 
       <div class="use">
         <div id="di-app">
@@ -251,7 +256,7 @@ const LOOKS = [
   };
 
   // --- drawing ---
-  const pad = $<SVGSVGElement>('di-pad'), ink = $<SVGGElement>('di-ink'), ghost = $<SVGPathElement>('di-ghost');
+  const pad = $<SVGSVGElement>('di-pad'), ink = $<SVGGElement>('di-ink');
   const done = $<HTMLButtonElement>('di-done'), aid = $<HTMLButtonElement>('di-aid'); // one helper: Peek on empty paper, Undo after that
   const swap = $<HTMLButtonElement>('di-swap'); // another word instead of this one; in a written set, one from later on
   const spare = () => (pack.dealt ? pileOf(pack.id).filter((it) => !has(it) && !pack.items.includes(it)) : pack.items.filter((it, i) => !has(it) && rowOf(i) !== rowOf(at)));
@@ -313,8 +318,9 @@ const LOOKS = [
     clearTimeout(lookTimer);
     lookTimer = window.setTimeout(endPeek, 2600);
   });
-  /** The very first time, a line draws itself until a finger lands. */
-  function showDemo(on: boolean) { demo.hidden = !on; ghost.toggleAttribute('hidden', !on); }
+  /** The very first time, the paper says what it is for. Words only: any shape here looks like the thing to draw. */
+  demo.textContent = `Draw here, with your ${matchMedia('(any-pointer: coarse)').matches ? 'finger' : 'mouse'}`;
+  function showDemo(on: boolean) { demo.hidden = !on; }
   const spot = (e: PointerEvent, box: DOMRect): [number, number] => [
     Math.round(Math.min(1000, Math.max(0, ((e.clientX - box.left) / box.width) * 1000))),
     Math.round(Math.min(1000, Math.max(0, ((e.clientY - box.top) / box.height) * 1000))),
@@ -351,6 +357,23 @@ const LOOKS = [
   const rowOf = (i: number) => Math.floor(i / 3);
   const row = (i: number) => pack.items.slice(rowOf(i) * 3, rowOf(i) * 3 + 3);
   const rowDone = (i: number) => row(i).every((it) => saved[it.id]);
+  // --- everyone ---
+  // Real numbers from our own counter, or nothing at all
+  let crowd = 0, rank: { id: string; text: string } | null = null;
+  const paintCrowd = () => root.querySelectorAll('[data-crowd]').forEach((el) => { el.textContent = crowd >= 100 ? `${crowd.toLocaleString('en')} drawn by everyone so far.` : ''; });
+  fetch('/api/draw').then((r) => r.json()).then((d) => { crowd = Math.max(crowd, d.total || 0); paintCrowd(); }).catch(() => {});
+  function countIn(it: Item) {
+    rank = null;
+    fetch('/api/draw', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: key(it) }) })
+      .then((r) => (r.ok ? r.json() : Promise.reject())).then(({ n, total }) => {
+        crowd = total;
+        paintCrowd();
+        const word = pack.place ? 'one' : it.word;
+        rank = { id: it.id, text: n === 1 ? `The first ${word} ever drawn here.` : `${word[0].toUpperCase()}${word.slice(1)} no. ${n.toLocaleString('en')}, out of everyone’s.` };
+        if (sheet.classList.contains('inked') && !$('di-idea').textContent) $('di-idea').textContent = rank.text;
+      }).catch(() => { /* offline: the drawing still counts for you */ });
+  }
+
   let slots: HTMLButtonElement[] = [];
   function paintSlots() {
     slots.forEach((b, i) => {
@@ -436,7 +459,7 @@ const LOOKS = [
           navigator.vibrate?.(14);
           $('di-ask').textContent = tally(pack) === total ? 'That’s the set.' : rowDone(i) ? 'That’s three.' : PRAISE[i % PRAISE.length];
           $('di-ask').classList.remove('long');
-          $('di-idea').textContent = pack.noSparkles && isSparkle(saved[id]) ? 'Fine. Keep your sparkle.' : '';
+          $('di-idea').textContent = pack.noSparkles && isSparkle(saved[id]) ? 'Fine. Keep your sparkle.' : rank?.id === id ? rank.text : '';
         }
         const out = 1 - (1 - press) ** 3;
         print.setAttribute('stroke-width', String(0.3 + (set.weight - 0.3) * out));
@@ -471,6 +494,7 @@ const LOOKS = [
   done.addEventListener('click', () => {
     if (goOn || live || !hasInk(strokes)) return;
     const i = at, id = pack.items[i].id;
+    if (saved[id]) rank = null; else countIn(pack.items[i]); // drawing it again is not one more
     keep(pack.items[i], strokes.map((s) => fewer(s) as Stroke));
     navigator.vibrate?.(8);
     const from = rowOf(i) * 3, next = [1, 2].map((k) => from + ((i - from + k) % 3)).find((k) => !saved[pack.items[k].id]);
@@ -499,7 +523,9 @@ const LOOKS = [
     const n = drawnSoFar(), h = document.createElement('em'), rows = (total - have.length) / 3;
     h.textContent = !part ? 'Hang it up.' : rows > 1 ? 'Three more?' : 'One row to go.';
     $('di-set-title').replaceChildren(part ? (have.length === 3 ? 'That’s a row. ' : 'It’s growing. ') : 'All yours. ', h);
-    $('di-sofar').textContent = `${n.toLocaleString('en')} icon${n === 1 ? '' : 's'} in your collection.`;
+    $('di-sofar').textContent = `${n.toLocaleString('en')} icon${n === 1 ? '' : 's'} in your collection.${crowd >= 100 ? ` ${crowd.toLocaleString('en')} in everyone’s.` : ''}`;
+    $('di-share').textContent = `Share my ${have.length} icons`;
+    $('di-apps').hidden = true;
     $('di-left').textContent = n < COUNT ? `${n.toLocaleString('en')} down, ${(COUNT - n).toLocaleString('en')} to go.` : `All ${COUNT.toLocaleString('en')}. Are you okay?`;
     $('di-app').hidden = part || pack.id !== 'everyday';
     if (!part && pack.id === 'everyday') root.querySelectorAll<HTMLElement>('[data-use]').forEach((el) => { el.innerHTML = markup(el.dataset.use!); });
@@ -666,14 +692,14 @@ const LOOKS = [
   async function poster(): Promise<Blob> {
     const W = 1080, M = 54, gap = 14, w = (W - 2 * M - 2 * gap) / 3, k = set.look, have = shown();
     const head = have.length > 9 ? 0 : 170, rows = Math.ceil(have.length / 3);
-    const h = (1350 - 150 - M - head - (Math.max(rows, 3) - 1) * gap) / Math.max(rows, 3), H = 150 + M + head + rows * h + (rows - 1) * gap; // one or two rows make a shorter card
+    const band = 168, h = Math.min(w, (1350 - band - 130 - M - head - (rows - 1) * gap) / rows), H = Math.round(130 + band + M + head + rows * h + (rows - 1) * gap); // one or two rows make a shorter card
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const g = c.getContext('2d')!;
     g.fillStyle = k.bg; g.fillRect(0, 0, W, H);
     g.lineCap = g.lineJoin = 'round';
     have.forEach((it, i) => {
-      const x = M + (i % 3) * (w + gap), y = M + head + Math.floor(i / 3) * (h + gap), z = 8.6;
+      const x = M + (i % 3) * (w + gap), y = M + head + Math.floor(i / 3) * (h + gap), z = Math.min(8.6, h / 29);
       if (k.tiles) {
         g.fillStyle = tile(k, i);
         g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h - 26); g.lineTo(x + w - 26, y + h); g.lineTo(x, y + h); g.fill();
@@ -697,29 +723,53 @@ const LOOKS = [
       g.fillText(text, M, y);
     };
     if (head) words(title(), 150, M + 118, W - 2 * M);
-    words($('di-by').textContent!, 50, H - 58, 620);
-    g.font = '500 26px "IBM Plex Mono", monospace';
+    const foot = H - band;
+    words($('di-by').textContent!, 50, foot - 46, 820);
+    // the part that makes the next person draw
+    g.fillStyle = k.bg === '#d6e521' ? '#4b2fd6' : '#d6e521';
+    g.fillRect(0, foot, W, band);
+    g.fillStyle = k.bg === '#d6e521' ? '#ffffff' : '#2b1a8f';
+    words('Your turn.', 92, foot + 112, 480);
+    g.font = '500 44px "IBM Plex Mono", monospace';
     g.textAlign = 'right';
-    g.fillText('levni.dev/draw', W - M - 74, H - 64);
+    g.fillText('levni.dev/draw', W - M, foot + 102);
+    g.fillStyle = by;
     // the Levni mark, from the brand kit's shape
     const mark = $('di-poster').querySelector('.sign svg')!, m = 54 / 30;
     g.save();
-    g.translate(W - M - 54, H - 54 - 54 + 8); g.scale(m, m);
+    g.translate(W - M - 54, foot - 92); g.scale(m, m);
     g.fill(new Path2D(mark.querySelector('path')!.getAttribute('d')!));
     g.fillStyle = k.bg; g.translate(8, 5.5); g.scale(2, 2);
     mark.querySelectorAll('rect').forEach((r) => g.fillRect(...(['x', 'y', 'width', 'height'].map((a) => +r.getAttribute(a)!) as [number, number, number, number])));
     g.restore();
     return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('no image'))), 'image/png'));
   }
+  const invite = () => {
+    const what = pack.dealt && pack.id === 'mix' ? 'icons' : `${title()} icons`;
+    return `I drew my own ${what} with ${matchMedia('(any-pointer: coarse)').matches ? 'my finger' : 'a mouse'}. Your turn: https://levni.dev/draw/${pack.id === 'mix' ? '' : `#${pack.id}`}`;
+  };
+  $('di-share-row').addEventListener('click', () => $('di-share').click());
+  let card: Blob | null = null;
   $('di-share').addEventListener('click', async () => {
     const note = $('di-note');
     try {
-      const file = new File([await poster()], `${pack.id}-icons.png`, { type: 'image/png' });
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
-      else { save(file, file.name); note.textContent = 'Poster saved to your downloads.'; }
+      card = await poster();
+      const file = new File([card], `${pack.id}-icons.png`, { type: 'image/png' });
+      // phones open their own share sheet, with the picture and the link; elsewhere the picture is saved and the apps are one click away
+      if (matchMedia('(any-pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: invite() });
+      save(file, file.name);
+      note.textContent = 'Card saved to your downloads. Add it to a post:';
+      root.querySelectorAll<HTMLAnchorElement>('#di-apps a').forEach((a) => { a.href = a.dataset.to + encodeURIComponent(invite()); });
+      $('di-apps').hidden = false;
+      $('di-copy').hidden = !window.ClipboardItem;
+      $('di-apps').scrollIntoView({ block: 'center' });
     } catch (e) {
-      if ((e as Error).name !== 'AbortError') note.textContent = 'The poster could not be shared. Try again.';
+      if ((e as Error).name !== 'AbortError') note.textContent = 'The card could not be shared. Try again.';
     }
+  });
+  $('di-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': card! })]); $('di-note').textContent = 'Image copied. Paste it in your post.'; }
+    catch { $('di-note').textContent = 'This browser would not copy it. The card is in your downloads.'; }
   });
   $('di-zip').addEventListener('click', () => {
     const files = Object.fromEntries(shown().map((it) => [`${pack.id}-icons/${it.id}.svg`, markup(it.id)]));
@@ -852,13 +902,11 @@ const LOOKS = [
   .di .hold { flex: 1 1 200px; min-height: 0; max-height: min(460px, 100vw - 40px); container-type: size; display: grid; place-items: center; }
   .di .sheet { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; background: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
   .di #di-pad { width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  .di #di-pad path, .di .keys rect, .di .keys circle { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .di #di-pad path, .di .keys rect { fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .di #di-ink path { stroke: var(--ink); stroke-width: 34; }
-  .di .keys path, .di .keys rect, .di .keys circle { stroke: #e4dffa; stroke-width: 2.5; }
+  .di .keys rect { stroke: #e4dffa; stroke-width: 2.5; }
   .di .keys rect { stroke-dasharray: 10 12; }
-  .di #di-ghost { stroke: var(--lime); stroke-width: 42; stroke-dasharray: 1; animation: di-demo 2.6s ease-in-out infinite; }
-  @keyframes di-demo { from { stroke-dashoffset: 1; } 65%, 88% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
-  .di .demo { position: absolute; inset: auto 0 4%; text-align: center; color: var(--indigo); font: 500 0.82rem/1 var(--mono); pointer-events: none; }
+  .di .demo { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--indigo); font: 400 1.35rem/1.2 var(--serif); letter-spacing: -0.02em; pointer-events: none; }
   .di .over { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; text-transform: none; letter-spacing: 0; }
   .di .look { background: var(--indigo-deep); color: #fff; }
   .di .look:focus-visible { outline-offset: -6px; }
@@ -893,11 +941,12 @@ const LOOKS = [
   /* the set; .part while rows are still missing: just the poster and the way on */
   .di .part .looks, .di .part .knobs, .di .part .name, .di .part .use, .di .part #di-zip, .di .part .tapnote, .di .part .back [data-more], .di .set:not(.part) .onward, .di .set:not(.part) .sofar { display: none; }
   .di .grid .gap { aspect-ratio: 1; border: 2px dashed rgb(27 19 64 / 0.22); clip-path: none !important; }
-  .di .sofar { color: var(--mute-indigo); margin: 14px 0 !important; }
+  .di .sofar { color: var(--mute-indigo); margin: -8px 0 16px !important; }
   .di .onward { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; }
-  .di .onward button { width: 100%; min-height: 60px; font-size: 1rem; }
-  .di .part .out { margin-top: 8px; }
-  .di .part #di-share { background: transparent; color: #fff; clip-path: none; border: 1px solid rgb(255 255 255 / 0.45); }
+  .di .onward { margin: 14px 0 !important; }
+  .di .onward button { min-height: 60px; font-size: 1rem; }
+  .di #di-share-row { background: var(--indigo-deep); min-width: 112px; }
+  .di .part .out { display: none; }
   .di .set h1 { margin-bottom: 20px; }
   .di .back { margin-bottom: 22px !important; }
   .di .poster h2 { color: inherit; font-weight: 500; font-size: clamp(2.6rem, 14vw, 4rem); padding: 4px 2px 16px; overflow-wrap: anywhere; }
@@ -937,6 +986,8 @@ const LOOKS = [
   .di .name input { display: block; width: 100%; height: 50px; margin-top: 8px; padding: 0 14px; font: 400 1.05rem/1 var(--serif); color: var(--ink); background: #fff; border: 0; border-radius: 0; }
   .di .name input::placeholder { color: var(--ink-soft); }
   .di .note { font: 400 0.84rem/1.4 var(--mono); color: var(--lime); min-height: 1.4em; margin: 12px 0 28px; }
+  .di .apps:not([hidden]) { display: grid; grid-template-columns: repeat(4, auto); gap: 6px; margin: -16px 0 28px !important; }
+  .di .apps button, .di .apps a { display: grid; place-items: center; min-height: 46px; padding: 0 8px; border: 1px solid rgb(255 255 255 / 0.45); color: #fff; font: 500 0.8rem/1 var(--mono); letter-spacing: 0; text-transform: none; text-decoration: none; }
   .di .use { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); padding: 40px 0 28px; margin-bottom: calc(-1 * max(16px, env(safe-area-inset-bottom))); }
   .di .use h2 { color: var(--indigo); font-size: 2.2rem; margin-bottom: 18px; }
   .di .use a { color: var(--indigo); }
