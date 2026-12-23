@@ -703,6 +703,16 @@
    "category": "Generative & creative coding"
   },
   {
+   "name": "WebGPU storm clouds",
+   "url": "https://github.com/anriku-ventures/webgpu-storm-clouds",
+   "repo": "anriku-ventures/webgpu-storm-clouds",
+   "desc": "Draws moving clouds and lightning on a web page with WebGPU; the shaders are readable in the demo",
+   "license": "MIT",
+   "stars": 2,
+   "pushed": "2026-12-22",
+   "category": "Generative & creative coding"
+  },
+  {
    "name": "Carbon Design System",
    "url": "https://carbondesignsystem.com",
    "repo": "carbon-design-system/carbon",
@@ -1140,6 +1150,16 @@
    "license": "Apache-2.0",
    "stars": 103274,
    "pushed": "2026-12-23",
+   "category": "Design for agents"
+  },
+  {
+   "name": "Orkas",
+   "url": "https://github.com/Orkas-AI/Orkas",
+   "repo": "Orkas-AI/Orkas",
+   "desc": "Desktop app that runs a team of AI agents; its UIDesigner turns briefs into editable HTML interfaces",
+   "license": "MIT",
+   "stars": 5853,
+   "pushed": "2026-12-22",
    "category": "Design for agents"
   }
  ],

@@ -710,6 +710,11 @@
    "name": "LottieFiles Creator",
    "url": "https://creator.mcp.lottiefiles.com/mcp",
    "desc": "Hosted motion engine that builds Lottie layers and keyframes; only a plugin repo is public"
+  },
+  {
+   "name": "Kite MCP (official, remote)",
+   "url": "https://kite.new/api/mcp",
+   "desc": "Kite's hosted server: agents draw editable frames, text and components in a shared design file; free plan, no source published"
   }
  ]
 }

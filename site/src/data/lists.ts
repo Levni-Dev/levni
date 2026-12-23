@@ -5,6 +5,8 @@ import designMcp from './lists/design-mcp.json';
 import lettering from './lists/lettering.json';
 
 export type ListEntry = { name: string; url: string; repo?: string | null; desc: string; license?: string | null; stars?: number | null; official?: boolean; category: string };
+// useful but not open: a hosted server and the address an agent connects to
+export type Hosted = { name: string; url: string; desc: string };
 export type FomoList = {
   slug: string;
   repo: string;
@@ -14,6 +16,7 @@ export type FomoList = {
   description: string;
   intro: string;
   entries: ListEntry[];
+  hosted?: Hosted[];
 };
 
 export const LISTS: FomoList[] = [
@@ -36,6 +39,7 @@ export const LISTS: FomoList[] = [
     description: 'A curated list of open-source MCP servers for design: Figma, Penpot, Blender, Inkscape, diagrams, icons, fonts and UI components for Claude, Codex and Cursor.',
     intro: 'Your agent can already write code. With the right MCP server it can also open a design file, draw a diagram, pick a palette or render a poster. These servers are open source and work today.',
     entries: designMcp.entries as ListEntry[],
+    hosted: designMcp.hosted as Hosted[],
   },
   {
     slug: 'lettering',

@@ -30,7 +30,7 @@ const jsonld = [{
   <div class="wrap layout">
     <nav class="toc" aria-label="Sections">
       <p class="kicker">{'{'}sections{'}'}</p>
-      <ul>{groups.map(([c, es]) => <li><a href={`#${id(c)}`}>{c} <small>{es.length}</small></a></li>)}</ul>
+      <ul>{groups.map(([c, es]) => <li><a href={`#${id(c)}`}>{c} <small>{es.length}</small></a></li>)}{list.hosted && <li><a href="#hosted">Hosted, not open source <small>{list.hosted.length}</small></a></li>}</ul>
     </nav>
     <div class="entries">
       {groups.map(([c, es]) => (
@@ -47,6 +47,15 @@ const jsonld = [{
           </ul>
         </section>
       ))}
+      {list.hosted && (
+        <section id="hosted" aria-labelledby="h-hosted">
+          <h2 id="h-hosted">Hosted, not open source</h2>
+          <p class="note">Useful, but not open, so not counted above. Prefer the open ones. The address is for your agent, not your browser.</p>
+          <ul>
+            {list.hosted.map((e) => <li><b>{e.name}</b><p>{e.desc}.</p><code>{e.url}</code></li>)}
+          </ul>
+        </section>
+      )}
       <section class="more" aria-label="More lists">
         <h2>More No FOMO lists</h2>
         <ul class="more-l">{others.map((l) => <li><a href={`/lists/${l.slug}/`}><b>{l.title}</b> <span>{l.short}</span></a></li>)}</ul>
