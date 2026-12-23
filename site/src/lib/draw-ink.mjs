@@ -200,9 +200,20 @@ export function toIcon(strokes, tidy = 0.5) {
   });
 }
 
+// Pro pens. Each stroke can have one: [thickness, line colour, fill colour]. Colours are places in COLORS; 0 is the
+// icon's own ink (currentColor), and a fill of -1 is no fill. A drawing without pens is the plain one-line icon.
+export const SIZES = [0.5, 1, 1.75, 3];
+export const COLORS = ['', '#ffffff', '#ff3a44', '#f28c38', '#f7c744', '#66dcc2', '#58c4f6', '#ff39b4'];
+export const PLAIN = [1, 0, -1];
+/** The pens worth keeping: undefined when every stroke is plain. */
+export const pensOrNone = (pens) => (pens?.some((p) => p.some((v, i) => v !== PLAIN[i])) ? pens : undefined);
+export const isColored = (pens) => !!pens?.some(([, line, fill]) => line > 0 || fill > 0);
+const styleOf = (weight, [size, line, fill] = PLAIN) =>
+  `${size === 1 ? '' : ` stroke-width="${num(weight * size)}"`}${line ? ` stroke="${COLORS[line]}"` : ''}${fill < 0 ? '' : ` fill="${COLORS[fill] || 'currentColor'}"`}`;
+
 /** A stand-alone SVG file: 24 grid, currentColor, round stroke, like the icon sets developers already use. */
-export function iconSvg(paths, weight = 2) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${paths.map((d) => `<path d="${d}"/>`).join('')}</svg>\n`;
+export function iconSvg(paths, weight = 2, pens) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round">${paths.map((d, i) => `<path d="${d}"${styleOf(weight, pens?.[i])}/>`).join('')}</svg>\n`;
 }
 
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });

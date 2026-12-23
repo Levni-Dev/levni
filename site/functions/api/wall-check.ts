@@ -18,9 +18,9 @@ async function shut(request: Request, env: Env): Promise<Response | null> {
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const no = await shut(request, env);
   if (no) return no;
-  const { results } = await env.JOIN_DB.prepare('SELECT id, item, strokes FROM draw_wall WHERE status = 0 ORDER BY id LIMIT 60').all<{ id: number; item: string; strokes: string }>();
+  const { results } = await env.JOIN_DB.prepare('SELECT id, item, strokes, pens FROM draw_wall WHERE status = 0 ORDER BY id LIMIT 60').all<{ id: number; item: string; strokes: string; pens: string | null }>();
   const waiting = await env.JOIN_DB.prepare('SELECT COUNT(*) AS n FROM draw_wall WHERE status = 0').first<number>('n');
-  return say({ ok: true, waiting, drawings: results.map((r) => ({ ...r, strokes: JSON.parse(r.strokes) })) });
+  return say({ ok: true, waiting, drawings: results.map((r) => ({ ...r, strokes: JSON.parse(r.strokes), pens: r.pens ? JSON.parse(r.pens) : undefined })) });
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {

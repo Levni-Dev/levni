@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { close, coach, corners, evenly, hasInk, iconSvg, isSparkle, resample, toIcon, zip, fewer } from '../site/src/lib/draw-ink.mjs';
+import { PLAIN, close, coach, corners, evenly, hasInk, iconSvg, isColored, isSparkle, pensOrNone, resample, toIcon, zip, fewer } from '../site/src/lib/draw-ink.mjs';
 
 const line = (a, b, n = 30) => Array.from({ length: n + 1 }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]);
 const shaky = (s, by = 5) => s.map(([x, y], i) => [x + Math.sin(i * 2.3) * by, y + Math.cos(i * 1.7) * by]);
@@ -97,6 +97,12 @@ if (THEMES) {
 const dot = toIcon([ring(300), [[500, 500]]], 0.5);
 assert.match(dot[1], /h\.01$/);
 for (const t of [0, 0.5, 1]) assert.doesNotMatch(toIcon([box, ring(100), [[500, 500]], line([0, 0], [0, 900])], t).join(''), /NaN|Infinity|undefined/);
+// Pro pens: plain ones leave the file as it always was, the others carry their own width, line and fill
+assert.equal(iconSvg(dot, 2, [PLAIN]), iconSvg(dot));
+assert.match(iconSvg(dot, 2, [[1.75, 2, 0]]), /<path d="[^"]+" stroke-width="3.5" stroke="#ff3a44" fill="currentColor"\/>/);
+assert.equal(pensOrNone([PLAIN, [1, 0, -1]]), undefined);
+assert.equal(isColored([[3, 0, 0]]), false, 'thick and filled in its own ink is still one colour');
+assert.equal(isColored([PLAIN, [1, 0, 4]]), true);
 assert.match(iconSvg(dot), /viewBox="0 0 24 24".*stroke="currentColor"/);
 
 // the ZIP opens in a real unzip

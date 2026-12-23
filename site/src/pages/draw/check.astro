@@ -35,12 +35,12 @@ const words = Object.fromEntries([...PACKS.flatMap((p) => p.items.map((it) => [`
     const { waiting, drawings } = await r.json();
     $('ck-form').hidden = true;
     note.textContent = waiting ? `${waiting} waiting.` : 'Nothing is waiting.';
-    grid.replaceChildren(...drawings.map((d: { id: number; item: string; strokes: number[][][] }) => {
+    grid.replaceChildren(...drawings.map((d: { id: number; item: string; strokes: number[][][]; pens?: number[][] }) => {
       const li = document.createElement('li'), b = document.createElement('button'), name = document.createElement('span');
       b.type = 'button';
       b.dataset.id = String(d.id);
       b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = iconSvg(toIcon(d.strokes, 0.5) as string[], 2); // numbers only, checked on the way in
+      b.innerHTML = iconSvg(toIcon(d.strokes, 0.5) as string[], 2, d.pens); // numbers only, checked on the way in
       name.textContent = words[d.item] || d.item;
       b.append(name);
       li.append(b);

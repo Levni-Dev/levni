@@ -15,6 +15,7 @@ const known = new Set(props.map((p) => p.name).filter((n) => n !== 'mouse' && n 
 const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id), easy: EASY.has(w.id) })) }));
 const count = [...PACKS, ...themes].reduce((n, p) => n + p.items.length, 0).toLocaleString('en');
 
+import { COLORS } from '../lib/draw-ink.mjs';
 const LOOKS = [
   { id: 'mix', name: 'Mix', dot: 'conic-gradient(#ff39b4 0 25%, #d6e521 0 50%, #58c4f6 0 75%, #f28c38 0)' },
   { id: 'indigo', name: 'Indigo', dot: '#4b2fd6' },
@@ -84,7 +85,7 @@ const LOOKS = [
       <header class="top">
         <button type="button" data-back>← Sets</button>
         <b id="di-title"></b>
-        <p id="di-count"></p>
+        <div class="far"><button type="button" id="di-pro" aria-pressed="false" aria-controls="di-kit">Pro</button><p id="di-count"></p></div>
       </header>
       <div class="hold">
       <div class="sheet" id="di-sheet">
@@ -101,6 +102,19 @@ const LOOKS = [
         <button type="button" class="over look" id="di-look" hidden><span>One way to do it</span><i></i><span>Now do yours</span></button>
         <button type="button" class="over" id="di-flash" tabindex="-1" aria-hidden="true" hidden></button>
       </div>
+      </div>
+      <div class="kit" id="di-kit" hidden>
+        <div class="tools">
+          <div role="group" aria-label="Tool">
+            <button type="button" data-tool="pen" aria-pressed="true">Pen</button><button type="button" data-tool="fill" aria-pressed="false">Fill</button><button type="button" data-tool="erase" aria-pressed="false">Erase</button>
+          </div>
+          <div role="group" aria-label="Thickness">
+            {['Fine', 'Normal', 'Thick', 'Marker'].map((name, i) => <button type="button" data-size={i} aria-label={name} aria-pressed={String(i === 1)}><i style={`--d:${[4, 8, 14, 22][i]}px`}></i></button>)}
+          </div>
+        </div>
+        <div class="colors" role="group" aria-label="Colour">
+          {['Ink', 'White', 'Red', 'Orange', 'Yellow', 'Mint', 'Blue', 'Pink'].map((name, i) => <button type="button" data-color={i} aria-label={name} aria-pressed={String(i === 0)}><i style={`background:${COLORS[i] || 'var(--ink)'}`}></i></button>)}
+        </div>
       </div>
       <div class="ask">
         <h2 aria-live="polite" id="di-ask"></h2>
@@ -189,11 +203,12 @@ const LOOKS = [
 </Base>
 
 <script>
-  import { coach, evenly, hasInk, iconSvg, fewer, isSparkle, toIcon, zip } from '../lib/draw-ink.mjs';
+  import { COLORS, PLAIN, SIZES, coach, evenly, fewer, hasInk, iconSvg, isColored, isSparkle, pensOrNone, toIcon, zip } from '../lib/draw-ink.mjs';
   import { qrSvg } from '../lib/qr.mjs';
   import type { DrawItem, DrawPack } from '../data/draw-packs';
 
   type Stroke = [number, number][];
+  type Pen = number[]; // [thickness, line colour, fill colour], see draw-ink.mjs
   const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
   const root = $('di');
   type Item = DrawItem & { of: string; pic?: boolean; easy?: boolean }; // `of`: the set or theme its drawing is saved with
@@ -216,7 +231,14 @@ const LOOKS = [
   let pack = packs[0], total = pack.items.length;
   let saved: Drawings = {}; // the open set's drawings, wherever each one is kept
   let full = false;
-  const keep = (it: Item, s?: Stroke[]) => {
+  // Pro pens, one per stroke, only for drawings that use them
+  const pensOf: Record<string, Pen[]> = read('levni-draw-pens', {});
+  const key = (it: Item) => `${it.of}/${it.id}`;
+  const keep = (it: Item, s?: Stroke[], pens?: Pen[]) => {
+    if (pens || pensOf[key(it)]) {
+      if (pens) pensOf[key(it)] = pens; else delete pensOf[key(it)];
+      write('levni-draw-pens', pensOf);
+    }
     if (s) saved[it.id] = all[it.of][it.id] = s;
     else { delete saved[it.id]; delete all[it.of][it.id]; }
     full = !write(`levni-draw-${it.of}`, all[it.of]);
@@ -229,7 +251,6 @@ const LOOKS = [
 
   // Themes and the mix are dealt nine words at a time. The hand is remembered, so a reload does not change it.
   const hands: Record<string, string[]> = read('levni-draw-hands', {});
-  const key = (it: Item) => `${it.of}/${it.id}`;
   const pileOf = (id: string) => (id === 'mix' ? themes.flatMap((t) => t.items) : themes.find((t) => t.id === id)!.items);
   /** At random, but the easy words go first: nobody should meet "platypus" before "fish". */
   const pick = (from: Item[], n: number) => {
@@ -266,10 +287,19 @@ const LOOKS = [
   const tile = (k: Look, i: number) => (k.tiles ? k.tiles[i % k.tiles.length] : '');
   const set = { look: INKS.mix, tidy: 0.5, weight: 2, name: '' };
   const paths = (id: string) => toIcon(saved[id] || [], set.tidy) as string[];
-  const markup = (id: string) => (saved[id] ? iconSvg(paths(id), set.weight) : '');
+  const pensFor = (id: string): Pen[] | undefined => { const it = pack.items.find((x) => x.id === id); return it && pensOf[key(it)]; };
+  /** On the page a coloured drawing asks for white paper around it, so its colours read as they were drawn. */
+  const onPaper = (svg: string, pens?: Pen[]) => (isColored(pens) ? svg.replace('<svg', '<svg data-color') : svg);
+  const pic = (s: Stroke[], tidy: number, weight: number, pens?: Pen[]) => onPaper(iconSvg(toIcon(s, tidy) as string[], weight, pens), pens);
+  const markup = (id: string) => (saved[id] ? pic(saved[id], set.tidy, set.weight, pensFor(id)) : '');
+  /** The icon's paths with their pens as inline style; the second plate prints every shape in its own single ink. */
+  const shapes = (icon: string[], weight: number, pens?: Pen[], plate = false) => icon.map((d, i) => {
+    const [size, line, fill] = pens?.[i] ?? PLAIN, ink = plate ? '' : COLORS[line], inside = (!plate && COLORS[fill]) || 'var(--key)';
+    return `<path d="${d}" style="stroke-width:${weight * size}${ink ? `;stroke:${ink}` : ''}${fill < 0 ? '' : `;fill:${inside}`}"/>`;
+  }).join('');
   const printed = (id: string) => {
-    const p = paths(id).map((d) => `<path d="${d}"/>`).join('');
-    return `<svg viewBox="-1 -1 26 26" aria-hidden="true" stroke-width="${set.weight}"><g class="plate" transform="translate(.8 .8)">${p}</g><g>${p}</g></svg>`;
+    const pens = pensFor(id), plate = isColored(pens) ? '' : `<g class="plate" transform="translate(.8 .8)">${shapes(paths(id), set.weight, pens, true)}</g>`;
+    return `<svg viewBox="-1 -1 26 26" aria-hidden="true" stroke-width="${set.weight}">${plate}<g class="top">${shapes(paths(id), set.weight, pens)}</g></svg>`;
   };
 
   // --- drawing ---
@@ -302,22 +332,87 @@ const LOOKS = [
     edge: 'You ran off the page. Undo if it looks cut.',
   };
   const line = (s: Stroke) => `M${s.map((p) => p.join(' ')).join('L')}${s.length === 1 ? 'h.1' : ''}`;
-  const pen = (s: Stroke) => { const el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); el.setAttribute('d', line(s)); ink.append(el); return el; };
+  // --- pro ---
+  // Off, there is one pen and nothing to choose. On: thickness, colour, fill and an eraser, all of it undoable.
+  let pens: Pen[] = [], past: { strokes: Stroke[]; pens: Pen[] }[] = [];
+  let pro = read('levni-draw-pro', false) === true, tool = 'pen', size = 1, color = 0;
+  const kit = $('di-kit');
+  const press = (sel: string, on: (b: HTMLElement) => boolean) => kit.querySelectorAll<HTMLElement>(sel).forEach((b) => b.setAttribute('aria-pressed', String(on(b))));
+  function paintKit() {
+    $('di-pro').setAttribute('aria-pressed', String(pro));
+    kit.hidden = !pro;
+    $('view-draw').classList.toggle('pro', pro);
+    press('[data-tool]', (b) => b.dataset.tool === tool);
+    press('[data-size]', (b) => SIZES[+b.dataset.size!] === size);
+    press('[data-color]', (b) => +b.dataset.color! === color);
+  }
+  $('di-pro').addEventListener('click', () => {
+    if (goOn || live) return;
+    pro = !pro; tool = 'pen';
+    write('levni-draw-pro', pro);
+    paintKit();
+    setPad(strokes, pens, past); // the same lines, at the width this mode shows them
+  });
+  kit.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button');
+    if (!b || goOn) return;
+    if (b.dataset.tool) tool = b.dataset.tool;
+    if (b.dataset.size) { size = SIZES[+b.dataset.size]; tool = 'pen'; }
+    if (b.dataset.color) { color = +b.dataset.color; if (tool === 'erase') tool = 'pen'; }
+    paintKit();
+    if (tool === 'fill' && b.dataset.tool) $('di-idea').textContent = 'Tap inside a shape to fill it.';
+  });
+  const pen = (s: Stroke, p: Pen = PLAIN) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    el.setAttribute('d', line(s));
+    const wide = (pro ? 60 : 34) * p[0]; // in Pro the line is as heavy here as it will be in the icon
+    el.style.cssText = `stroke-width:${wide}${p[1] ? `;stroke:${COLORS[p[1]]}` : ''}${p[2] < 0 ? '' : `;fill:${COLORS[p[2]] || 'var(--ink)'}`}`;
+    ink.append(el);
+    return el;
+  };
+  const change = (next: Stroke[], nextPens: Pen[]) => setPad(next, nextPens, [...past, { strokes, pens }]);
+  /** The top shape under the finger. An open shape counts as if its ends met. */
+  function fillAt([x, y]: [number, number]) {
+    const q = pad.createSVGPoint();
+    q.x = x; q.y = y;
+    const els = [...ink.children] as SVGPathElement[];
+    for (let i = els.length - 1; i >= 0; i--) {
+      if (strokes[i].length < 6 || !els[i].isPointInFill(q)) continue;
+      return change(strokes, pens.map((p, k) => (k === i ? [p[0], p[1], p[2] === color ? -1 : color] : p))); // the same colour again takes it off
+    }
+    $('di-idea').textContent = 'No shape there. Tap inside one.';
+  }
+  function eraseAt([x, y]: [number, number]) {
+    for (let i = strokes.length - 1; i >= 0; i--) {
+      const s = strokes[i], reach = 26 + 30 * pens[i][0];
+      const near = s.some((b, k) => {
+        const a = s[Math.max(0, k - 1)], dx = b[0] - a[0], dy = b[1] - a[1], len = dx * dx + dy * dy;
+        const t = len ? Math.min(1, Math.max(0, ((x - a[0]) * dx + (y - a[1]) * dy) / len)) : 0;
+        return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy) < reach;
+      });
+      if (near) return change(strokes.filter((_, k) => k !== i), pens.filter((_, k) => k !== i));
+    }
+  }
+  let rubbing = -1; // the finger that is erasing
 
   function afterStroke() {
     const drawn = hasInk(strokes), it = pack.items[at];
     done.disabled = !drawn;
-    aid.textContent = strokes.length ? 'Undo' : 'Peek';
-    aid.hidden = !strokes.length && !it.hints.length && !it.pic;
+    const any = !!strokes.length || !!past.length;
+    aid.textContent = any ? 'Undo' : 'Peek';
+    aid.hidden = !any && !it.hints.length && !it.pic;
     swap.hidden = !!strokes.length || !!saved[it.id] || !spare().length;
-    if (slots[at]) slots[at].innerHTML = drawn ? iconSvg(toIcon(strokes, set.tidy), 2) : ''; // its place below fills in as you draw, at real size
-    const tip = (drawn && TIPS[pack.noSparkles && isSparkle(strokes) ? 'sparkle' : coach(strokes)]) || it.idea;
+    if (slots[at]) slots[at].innerHTML = drawn ? pic(strokes, set.tidy, 2, pens) : ''; // its place below fills in as you draw, at real size
+    const said = pack.noSparkles && isSparkle(strokes) ? 'sparkle' : coach(strokes);
+    const tip = (drawn && !(pro && said === 'busy') && TIPS[said]) || it.idea;
     if ($('di-idea').textContent !== tip) $('di-idea').textContent = tip;
   }
-  function setPad(next: Stroke[]) {
+  function setPad(next: Stroke[], nextPens?: Pen[], before: typeof past = []) {
     strokes = next; live = null; finger = -1;
+    pens = nextPens ?? next.map(() => PLAIN);
+    past = before;
     ink.replaceChildren();
-    strokes.forEach(pen);
+    strokes.forEach((s, i) => pen(s, pens[i]));
     afterStroke();
   }
   /** Peek: our example covers the paper for a moment, then goes. You look, you do not trace. */
@@ -325,7 +420,9 @@ const LOOKS = [
   look.addEventListener('click', endPeek);
   aid.addEventListener('click', () => {
     if (goOn) return;
-    if (strokes.length) return setPad(strokes.slice(0, -1));
+    const back = past[past.length - 1];
+    if (back) return setPad(back.strokes, back.pens, past.slice(0, -1));
+    if (strokes.length) return setPad(strokes.slice(0, -1), pens.slice(0, -1));
     const it = pack.items[at];
     peeked[`${pack.id}/${it.id}`] = true;
     write('levni-draw-peeked', peeked);
@@ -343,15 +440,23 @@ const LOOKS = [
     Math.round(Math.min(1000, Math.max(0, ((e.clientY - box.top) / box.height) * 1000))),
   ];
   pad.addEventListener('pointerdown', (e) => {
-    if (goOn || finger !== -1 || e.button) return; // a palm or a second finger does not draw
+    if (goOn || finger !== -1 || rubbing !== -1 || e.button) return; // a palm or a second finger does not draw
     e.preventDefault();
     showDemo(false);
+    if (pro && tool !== 'pen') {
+      const p = spot(e, pad.getBoundingClientRect());
+      if (tool === 'fill') return fillAt(p);
+      rubbing = e.pointerId;
+      pad.setPointerCapture(rubbing);
+      return eraseAt(p);
+    }
     finger = e.pointerId;
     pad.setPointerCapture(finger);
     live = [spot(e, pad.getBoundingClientRect())];
-    liveEl = pen(live);
+    liveEl = pen(live, pro ? [size, color, -1] : PLAIN);
   });
   pad.addEventListener('pointermove', (e) => {
+    if (e.pointerId === rubbing) return eraseAt(spot(e, pad.getBoundingClientRect()));
     if (e.pointerId !== finger || !live) return;
     const box = pad.getBoundingClientRect();
     const all = e.getCoalescedEvents?.() ?? [];
@@ -362,8 +467,11 @@ const LOOKS = [
     liveEl!.setAttribute('d', line(live));
   });
   const lift = (e: PointerEvent) => {
+    if (e.pointerId === rubbing) { rubbing = -1; return; }
     if (e.pointerId !== finger || !live) return;
-    strokes.push(live);
+    past = [...past, { strokes, pens }];
+    strokes = [...strokes, live];
+    pens = [...pens, pro ? [size, color, -1] : PLAIN];
     live = null; finger = -1;
     afterStroke();
   };
@@ -394,7 +502,7 @@ const LOOKS = [
   // --- everyone's wall ---
   // Nothing is sent before the person says so once; after that each finished row goes along. The receipts stay here:
   // they are the only way to say "that one is mine", to show it or to take it off again.
-  type Drawing = { id: number; item: string; strokes: Stroke[] };
+  type Drawing = { id: number; item: string; strokes: Stroke[]; pens?: Pen[] };
   type Receipt = { id: number; receipt: string };
   let people: Drawing[] = [], peopleTotal = 0;
   const receipts: Record<string, Receipt> = read('levni-draw-receipts', {});
@@ -416,7 +524,7 @@ const LOOKS = [
     paintJoin('Sending…');
     let text = '';
     try {
-      const r = await fetch('/api/wall', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ drawings: items.map((it) => ({ item: key(it), strokes: all[it.of][it.id].map((x) => fewer(x)), peeked: !!peeked[key(it)] })) }) });
+      const r = await fetch('/api/wall', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ drawings: items.map((it) => ({ item: key(it), strokes: all[it.of][it.id].map((x) => fewer(x)), pens: pensOf[key(it)], peeked: !!peeked[key(it)] })) }) });
       if (!r.ok) throw new Error(String(r.status));
       for (const x of (await r.json()).receipts) receipts[x.item] = { id: x.id, receipt: x.receipt };
       write('levni-draw-receipts', receipts);
@@ -442,7 +550,7 @@ const LOOKS = [
     paintJoin();
   });
   const colorOf = (item: string) => everything.find((p) => p.id === item.split('/')[0])?.color ?? '#d6e521';
-  const theirs = (d: Drawing) => iconSvg(toIcon(d.strokes, 0.5) as string[], 2);
+  const theirs = (d: Drawing) => pic(d.strokes, 0.5, 2, d.pens);
   function paintPeople() {
     const ids = new Set(Object.values(receipts).map((x) => x.id)), mine = mineOn();
     $('di-people-line').textContent = `${peopleTotal.toLocaleString('en')} icon${peopleTotal === 1 ? '' : 's'}, all by hand.${mine ? ` ${mine} of these ${mine === 1 ? 'is' : 'are'} yours.` : ''}`;
@@ -478,7 +586,7 @@ const LOOKS = [
     if (!calm.matches) $('di-ask').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' });
     peeks = 0;
     endPeek();
-    setPad([...(saved[it.id] || [])]);
+    setPad([...(saved[it.id] || [])], pensOf[key(it)]);
     paintSlots();
     showDemo(!drawnSoFar());
   }
@@ -497,7 +605,7 @@ const LOOKS = [
     $('di-below').firstElementChild!.setAttribute('y', String(y));
     $('di-above').firstElementChild!.setAttribute('height', String(Math.max(0, y + 100)));
   };
-  function clearShow() { cancelAnimationFrame(frame); show$.replaceChildren(); wipe(-100); sheet.classList.remove('busy', 'inked'); flash.hidden = true; }
+  function clearShow() { cancelAnimationFrame(frame); show$.replaceChildren(); wipe(-100); sheet.classList.remove('busy', 'inked', 'colored'); flash.hidden = true; }
   const skip = () => { clearShow(); const f = goOn; goOn = null; f?.(); };
   flash.addEventListener('click', skip);
   const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
@@ -505,8 +613,8 @@ const LOOKS = [
 
   function perform(id: string, i: number, rest: number) {
     const icon = paths(id);
-    const p = icon.map((d) => `<path d="${d}"/>`).join('');
-    show$.innerHTML = `<g clip-path="url(#di-above)"><path class="wire"/><path class="nodes"/></g><path class="beam"/><g class="print" transform="scale(${GRID_PX})" hidden><g class="plate">${p}</g><g class="key">${p}</g></g>`;
+    const pens = pensFor(id), colored = isColored(pens);
+    show$.innerHTML = `<g clip-path="url(#di-above)"><path class="wire"/><path class="nodes"/></g><path class="beam"/><g class="print" transform="scale(${GRID_PX})" hidden><g class="plate">${colored ? '' : shapes(icon, set.weight, pens, true)}</g><g class="key">${shapes(icon, set.weight, pens)}</g></g>`;
     const [wire, nodes, beam] = ['.wire', '.nodes', '.beam'].map((c) => show$.querySelector(c)!);
     const print = show$.querySelector('.print')!, plate = print.querySelector('.plate')!;
     const ends = [...print.querySelectorAll<SVGPathElement>('.key path')].map((el) => {
@@ -536,6 +644,7 @@ const LOOKS = [
         if (!inked) {
           inked = true;
           sheet.classList.add('inked');
+          sheet.classList.toggle('colored', colored);
           print.removeAttribute('hidden');
           wire.remove(); nodes.remove();
           navigator.vibrate?.(14);
@@ -544,7 +653,7 @@ const LOOKS = [
           $('di-idea').textContent = pack.noSparkles && isSparkle(saved[id]) ? 'Fine. Keep your sparkle.' : rank?.id === id ? rank.text : '';
         }
         const out = 1 - (1 - press) ** 3;
-        print.setAttribute('stroke-width', String(0.3 + (set.weight - 0.3) * out));
+        print.querySelectorAll('path').forEach((el, k) => { el.style.strokeWidth = String(0.3 + (set.weight * (pens?.[k % icon.length]?.[0] ?? 1) - 0.3) * out); });
         plate.setAttribute('transform', `translate(${0.8 * out} ${0.8 * out})`);
       }
       if (t < 1120 + rest) { frame = requestAnimationFrame(tick); return; }
@@ -577,7 +686,7 @@ const LOOKS = [
     if (goOn || live || !hasInk(strokes)) return;
     const i = at, id = pack.items[i].id;
     if (saved[id]) rank = null; else countIn(pack.items[i]); // drawing it again is not one more
-    keep(pack.items[i], strokes.map((s) => fewer(s) as Stroke));
+    keep(pack.items[i], strokes.map((s) => fewer(s) as Stroke), pensOrNone(pens));
     navigator.vibrate?.(8);
     const from = rowOf(i) * 3, next = [1, 2].map((k) => from + ((i - from + k) % 3)).find((k) => !saved[pack.items[k].id]);
     goOn = () => (next === undefined ? show('set') : ask(next));
@@ -596,7 +705,7 @@ const LOOKS = [
     poster.style.setProperty('--fg', k.fg);
     poster.style.setProperty('--plate', k.plate || 'transparent');
     poster.classList.toggle('tiled', !!k.tiles);
-    $('di-grid').innerHTML = have.map((it, i) => `<li class="${!part || i >= have.length - 3 ? 'new' : ''}" style="--i:${i};--tile:${tile(k, i) || 'transparent'}"><button type="button" data-id="${it.id}" aria-label="Draw ${it.word} again">${printed(it.id)}</button></li>`).join('') + (part ? '<li class="gap"></li>'.repeat(3) : '');
+    $('di-grid').innerHTML = have.map((it, i) => `<li class="${!part || i >= have.length - 3 ? 'new' : ''}" style="--i:${i};--tile:${isColored(pensOf[key(it)]) ? '#fff' : tile(k, i) || 'transparent'}"><button type="button" data-id="${it.id}" aria-label="Draw ${it.word} again">${printed(it.id)}</button></li>`).join('') + (part ? '<li class="gap"></li>'.repeat(3) : '');
     const big = $('di-poster-title');
     big.hidden = have.length > 9; // twelve drawings fill the poster on their own
     big.textContent = title();
@@ -632,7 +741,7 @@ const LOOKS = [
     for (const p of packs) {
       const card = root.querySelector<HTMLElement>(`[data-pack="${p.id}"]`)!, n = tally(p), mine = all[p.id];
       // your own drawings take over the card as soon as there are any
-      const own = p.items.filter((it) => mine[it.id]).map((it) => iconSvg(toIcon(mine[it.id], set.tidy) as string[], 2));
+      const own = p.items.filter((it) => mine[it.id]).map((it) => pic(mine[it.id], set.tidy, 2, pensOf[key(it)]));
       const ours = p.items.filter((it) => !mine[it.id]).map((it) => (it.hints[0] ? iconSvg(it.hints[0], 2) : ''));
       card.querySelector('.three')!.innerHTML = [...own, ...ours].slice(0, card.closest('li')!.matches(':first-child, :last-child') ? 5 : 3).map((x, i) => `<i style="--i:${i + packs.indexOf(p) * 2}">${drawn(x)}</i>`).join('');
       card.querySelector('.state')!.textContent = n === p.items.length ? 'Done' : n ? `${n}/${p.items.length}` : `${p.items.length} drawings`;
@@ -640,7 +749,7 @@ const LOOKS = [
     }
     for (const t of themes) {
       const card = root.querySelector<HTMLElement>(`[data-pack="${t.id}"]`)!, mine = t.items.filter(has), last = mine[mine.length - 1];
-      card.querySelector('i')!.innerHTML = last ? iconSvg(toIcon(all[t.id][last.id], set.tidy) as string[], 2) : '';
+      card.querySelector('i')!.innerHTML = last ? pic(all[t.id][last.id], set.tidy, 2, pensOf[key(last)]) : '';
       card.querySelector('.state')!.textContent = mine.length ? `${mine.length}/${t.items.length}` : String(t.items.length);
     }
     $('di-open-wall').hidden = !people.length;
@@ -721,7 +830,7 @@ const LOOKS = [
       const d = real[i];
       if (d) return `<li data-of="${d.item.split('/')[0]}" style="--c:${colorOf(d.item)};--i:${i}">${drawn(theirs(d))}</li>`;
       const mine = all[p.id][it.id];
-      return `<li data-of="${p.id}" style="--c:${p.color};--i:${i}">${drawn(iconSvg(mine ? (toIcon(mine, set.tidy) as string[]) : it.hints[0], 2))}</li>`;
+      return `<li data-of="${p.id}" style="--c:${p.color};--i:${i}">${drawn(mine ? pic(mine, set.tidy, 2, pensOf[key(it)]) : iconSvg(it.hints[0], 2))}</li>`;
     }).join('');
     const fit = () => { // the column count that gives the biggest squares
       const { clientWidth: w, clientHeight: h } = tiles, n = mixed.length;
@@ -764,13 +873,13 @@ const LOOKS = [
   }
 
   // --- everything you drew ---
-  const icon = (it: Item) => iconSvg(toIcon(all[it.of][it.id], set.tidy) as string[], set.weight);
+  const icon = (it: Item) => iconSvg(toIcon(all[it.of][it.id], set.tidy) as string[], set.weight, pensOf[key(it)]);
   $('di-open-mine').addEventListener('click', () => {
     show('mine');
     const n = drawnSoFar(), h = $('di-mine-title'), em = document.createElement('em');
     em.textContent = 'All yours.';
     h.replaceChildren(`${n.toLocaleString('en')} icon${n === 1 ? '' : 's'}. `, em);
-    $('di-mine').innerHTML = everything.flatMap((p) => p.items.filter(has).map((it) => `<li style="--c:${p.color}">${icon(it)}</li>`)).join('');
+    $('di-mine').innerHTML = everything.flatMap((p) => p.items.filter(has).map((it) => `<li style="--c:${p.color}">${onPaper(icon(it), pensOf[key(it)])}</li>`)).join('');
     $('di-mine-note').textContent = '';
     h.focus({ preventScroll: true });
   });
@@ -800,18 +909,23 @@ const LOOKS = [
     g.lineCap = g.lineJoin = 'round';
     have.forEach((it, i) => {
       const x = M + (i % 3) * (w + gap), y = M + head + Math.floor(i / 3) * (h + gap), z = Math.min(8.6, h / 29);
-      if (k.tiles) {
-        g.fillStyle = tile(k, i);
+      const pens = pensOf[key(it)], colored = isColored(pens);
+      if (k.tiles || colored) {
+        g.fillStyle = colored ? '#ffffff' : tile(k, i);
         g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w, y + h - 26); g.lineTo(x + w - 26, y + h); g.lineTo(x, y + h); g.fill();
       }
-      const shapes = paths(it.id).map((d) => new Path2D(d));
-      for (const [color, off] of [[k.plate, 0.8], [k.fg, 0]] as const) {
+      const parts = paths(it.id).map((d) => new Path2D(d)), own = colored ? '#1b1340' : k.fg;
+      for (const [color, off] of [[colored ? '' : k.plate, 0.8], [own, 0]] as const) {
         if (!color) continue;
         g.save();
         g.translate(x + (w - 24 * z) / 2 + off * z, y + (h - 24 * z) / 2 + off * z);
         g.scale(z, z);
-        g.lineWidth = set.weight; g.strokeStyle = color;
-        shapes.forEach((p) => g.stroke(p));
+        parts.forEach((p, n) => {
+          const [size, line, fill] = pens?.[n] ?? PLAIN, top = off === 0;
+          if (fill >= 0) { g.fillStyle = (top && COLORS[fill]) || color; g.fill(p); }
+          g.lineWidth = set.weight * size; g.strokeStyle = (top && COLORS[line]) || color;
+          g.stroke(p);
+        });
         g.restore();
       }
     });
@@ -872,7 +986,7 @@ const LOOKS = [
     catch { $('di-note').textContent = 'This browser would not copy it. The card is in your downloads.'; }
   });
   $('di-zip').addEventListener('click', () => {
-    const files = Object.fromEntries(shown().map((it) => [`${pack.id}-icons/${it.id}.svg`, markup(it.id)]));
+    const files = Object.fromEntries(shown().map((it) => [`${pack.id}-icons/${it.id}.svg`, icon(it)]));
     save(new Blob([zip(files) as BlobPart], { type: 'application/zip' }), `${pack.id}-icons.zip`);
     $('di-note').textContent = `${shown().length} SVGs saved to your downloads.`;
   });
@@ -883,6 +997,7 @@ const LOOKS = [
     open(pack);
   });
 
+  paintKit();
   const wanted = find(location.hash.slice(1));
   let here = matchMedia('(any-pointer: coarse)').matches;
   try { here ||= !!sessionStorage.getItem('levni-draw-here'); } catch { /* fine */ }
@@ -1018,7 +1133,7 @@ const LOOKS = [
   .di .sheet { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; background: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
   .di #di-pad { width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .di #di-pad path, .di .keys rect { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .di #di-ink path { stroke: var(--ink); stroke-width: 34; }
+  .di #di-ink path { stroke: var(--ink); }
   .di .keys rect { stroke: #e4dffa; stroke-width: 2.5; }
   .di .keys rect { stroke-dasharray: 10 12; }
   .di .demo { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--indigo); font: 400 1.35rem/1.2 var(--serif); letter-spacing: -0.02em; pointer-events: none; }
@@ -1040,6 +1155,31 @@ const LOOKS = [
   .di .flying svg { width: 100%; height: 100%; }
   .di .pad .row { transition: opacity 0.15s; }
   .di .pad:has(.busy) .row { opacity: 0.35; }
+  /* a coloured drawing sits on white paper wherever it goes */
+  .di svg[data-color] { background: #fff; color: var(--ink); }
+  .di .slots button:has(svg[data-color]) { background: #fff; }
+  .di li:has(> svg[data-color]), .di .flying:has(svg[data-color]) { --c: #fff !important; }
+  .di .sheet.inked.colored { background: #fff; }
+
+  /* Pro: the row of places and the words give up room, the paper keeps its size */
+  .di .top .far { justify-self: end; display: flex; align-items: center; gap: 10px; }
+  .di #di-pro { min-height: 44px; padding: 0 12px; }
+  .di #di-pro[aria-pressed='true'] { background: var(--lime); color: var(--indigo-deep); border-color: var(--lime); }
+  .di .kit { display: grid; gap: 6px; }
+  .di .tools { display: flex; justify-content: space-between; gap: 6px; }
+  .di .tools > div { display: flex; gap: 0; }
+  .di .kit button { min-height: 44px; padding: 0 9px; border: 0; display: grid; place-items: center; text-transform: none; letter-spacing: 0; }
+  .di .kit [data-size] { width: 38px; padding: 0; }
+  .di .kit [data-size] i { width: var(--d); height: var(--d); border-radius: 50%; background: currentColor; }
+  .di .colors { display: grid; grid-template-columns: repeat(8, 1fr); }
+  .di .colors button { padding: 0; }
+  .di .colors button[aria-pressed='true'] { background: none; }
+  .di .colors i { width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.55); }
+  .di .colors [aria-pressed='true'] i { box-shadow: 0 0 0 3px var(--indigo), 0 0 0 6px var(--lime); }
+  .di .pro { gap: 8px; }
+  .di .pro .ask h2, .di .pro .ask h2.long { font-size: 1.6rem; }
+  .di .pro .ask p { margin-top: 3px; font-size: 0.95rem; }
+  .di .pro .slots button { width: 44px; min-height: 44px; height: 44px; padding: 7px; }
   /* Done */
   .di .sheet { transition: background-color 0.12s; }
   .di .sheet.inked { background: var(--c); animation: di-thud 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
@@ -1049,7 +1189,7 @@ const LOOKS = [
   .di #di-pad .wire { stroke: var(--indigo); stroke-width: 5; }
   .di #di-pad .nodes { fill: #fff; stroke: var(--indigo); stroke-width: 5; stroke-linejoin: miter; }
   .di #di-pad .beam { stroke: var(--indigo); stroke-width: 7; filter: drop-shadow(0 -26px 22px rgb(75 47 214 / 0.55)); }
-  .di .print .key { stroke: var(--ink); } .di .print .plate { stroke: #fff; }
+  .di .print .key { stroke: var(--ink); --key: var(--ink); } .di .print .plate { stroke: #fff; --key: #fff; }
   .di .print[hidden] { display: inline !important; visibility: hidden; }
   .di .slots [aria-current] { border: 2px solid var(--lime) !important; }
 
@@ -1072,7 +1212,9 @@ const LOOKS = [
   .di .grid button { display: block; width: 100%; aspect-ratio: 1; border: 0; padding: 13%; color: inherit; }
   .di .grid button:focus-visible { outline: 3px solid var(--fg); outline-offset: -5px; }
   .di .grid svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-  .di .grid .plate { stroke: var(--plate); }
+  .di .grid .plate { stroke: var(--plate); --key: var(--plate); }
+  .di .grid .top { --key: currentColor; }
+  .di .grid li[style*='--tile:#fff'] { color: var(--ink); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%); }
   .di .poster { transition: transform 0.18s ease-out; }
   .di .poster.fresh { animation: di-swing 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
   @keyframes di-swing { from { opacity: 0; transform: perspective(900px) translateY(70px) rotateX(38deg) rotate(-5deg); } }
