@@ -33,7 +33,7 @@ No image model, no API key, $0 per image; code MIT, drawings CC BY 4.0. About 0.
 
 **[levni.dev/draw](https://levni.dev/draw/)**: open it on your phone, draw three icons with a finger, get a poster and the SVG files. No sign-up. There are 1,563 things to draw, an Istanbul set, a London set, and an AI agents set with one rule: no sparkles.
 
-Your drawings stay on your device unless you send them to everyone's wall. **[Add a set for your city](CONTRIBUTING.md#add-a-set-to-draw)**: nine short lines in one file. Inspired by [Community Sans](https://github.com/clementrog/community-sans), the typeface everyone draws.
+Your drawings stay on your device unless you add them to everyone's wall. Once we have looked at them, the wall is an open icon set: anyone can download it and use it, CC0, no credit needed. **[Add a set for your city](CONTRIBUTING.md#add-a-set-to-draw)**: nine short lines in one file. Inspired by [Community Sans](https://github.com/clementrog/community-sans), the typeface everyone draws.
 
 ## Then let your agent draw
 

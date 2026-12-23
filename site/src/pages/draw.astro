@@ -45,6 +45,7 @@ const LOOKS = [
       <div class="people">
         <ul class="tiles" id="di-tiles" aria-hidden="true"></ul>
         <p id="di-people" hidden></p>
+        <button type="button" id="di-get-people" hidden>Get the ones people drew</button>
       </div>
     </section>
 
@@ -141,7 +142,7 @@ const LOOKS = [
         <p class="sofar" id="di-sofar"></p>
         <div class="join" id="di-join">
           <button type="button" id="di-add">Add them to everyone’s wall</button>
-          <p id="di-add-note">Shown on levni.dev, now and with your next rows. No name. We look at each one first.</p>
+          <p id="di-add-note">We check each one. Then anyone can download and use it, no credit needed (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>). Your next rows go too. No name. You can take yours off, but copies people already have stay theirs.</p>
         </div>
         <p class="joined" id="di-joined" role="status" hidden><span></span> <button type="button" id="di-off">Take mine off</button></p>
       </header>
@@ -202,6 +203,8 @@ const LOOKS = [
       <p class="back"><button type="button" data-back>← Sets</button><button type="button" class="main" data-more>Draw three →</button></p>
       <h1 tabindex="-1" id="di-people-title"><em>People</em> drew this.</h1>
       <p class="lede" id="di-people-line"></p>
+      <button type="button" class="main wide" id="di-zip-people">Get the whole set</button>
+      <p class="note" id="di-people-note" role="status"></p>
       <ul class="mine" id="di-people-grid"></ul>
     </section>
 
@@ -519,7 +522,8 @@ const LOOKS = [
   type Receipt = { id: number; receipt: string };
   let people: Drawing[] = [], peopleTotal = 0;
   const receipts: Record<string, Receipt> = read('levni-draw-receipts', {});
-  let joined = read('levni-draw-joined', false) === true;
+  // A yes from before the set was open (levni-draw-joined) was a yes to showing them, not to giving them away: we ask again.
+  let joined = read('levni-draw-open', false) === true;
   const forWall = () => shown().filter((it) => !packs.some((p) => p.place && p.id === it.of) && !receipts[key(it)]);
   const mineOn = () => { const ids = new Set(Object.values(receipts).map((x) => x.id)); return people.filter((d) => ids.has(d.id)).length; };
   let sending = false;
@@ -537,7 +541,7 @@ const LOOKS = [
     paintJoin('Sending…');
     let text = '';
     try {
-      const r = await fetch('/api/wall', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ drawings: items.map((it) => ({ item: key(it), strokes: all[it.of][it.id].map((x) => fewer(x)), pens: pensOf[key(it)], peeked: !!peeked[key(it)] })) }) });
+      const r = await fetch('/api/wall', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ license: 'CC0-1.0', drawings: items.map((it) => ({ item: key(it), strokes: all[it.of][it.id].map((x) => fewer(x)), pens: pensOf[key(it)], peeked: !!peeked[key(it)] })) }) });
       if (!r.ok) throw new Error(String(r.status));
       for (const x of (await r.json()).receipts) receipts[x.item] = { id: x.id, receipt: x.receipt };
       write('levni-draw-receipts', receipts);
@@ -545,7 +549,7 @@ const LOOKS = [
     sending = false;
     paintJoin(text);
   }
-  $('di-add').addEventListener('click', () => { joined = true; write('levni-draw-joined', true); send(); });
+  $('di-add').addEventListener('click', () => { joined = true; write('levni-draw-open', true); send(); });
   $('di-off').addEventListener('click', async () => {
     const off = Object.entries(receipts);
     try {
@@ -559,17 +563,48 @@ const LOOKS = [
     off.forEach(([k]) => delete receipts[k]);
     joined = false;
     write('levni-draw-receipts', receipts);
-    write('levni-draw-joined', false);
+    write('levni-draw-open', false);
     paintJoin();
   });
   const colorOf = (item: string) => everything.find((p) => p.id === item.split('/')[0])?.color ?? '#d6e521';
   const theirs = (d: Drawing) => pic(d.strokes, 0.5, 2, d.pens);
   function paintPeople() {
     const ids = new Set(Object.values(receipts).map((x) => x.id)), mine = mineOn();
-    $('di-people-line').textContent = `${peopleTotal.toLocaleString('en')} icon${peopleTotal === 1 ? '' : 's'}, all by hand.${mine ? ` ${mine} of these ${mine === 1 ? 'is' : 'are'} yours.` : ''}`;
-    $('di-people-grid').innerHTML = people.map((d) => `<li class="${ids.has(d.id) ? 'yours' : ''}" style="--c:${colorOf(d.item)}">${theirs(d)}</li>`).join('');
+    $('di-people-line').textContent = `${peopleTotal.toLocaleString('en')} icon${peopleTotal === 1 ? '' : 's'}, all by hand, free to use anywhere. Tap one to get it.${mine ? ` ${mine} of these ${mine === 1 ? 'is' : 'are'} yours.` : ''}`;
+    $('di-people-grid').innerHTML = people.map((d) => `<li class="${ids.has(d.id) ? 'yours' : ''}" style="--c:${colorOf(d.item)}"><button type="button" data-get="${d.id}">${theirs(d)}</button></li>`).join('');
+    $('di-people-grid').querySelectorAll<HTMLElement>('[data-get]').forEach((b, i) => b.setAttribute('aria-label', `Get ${nameOf(people[i])} as an SVG`));
+    $('di-people-note').textContent = '';
   }
-  $('di-open-wall').addEventListener('click', () => { show('people'); paintPeople(); $('di-people-title').focus({ preventScroll: true }); });
+  const nameOf = (d: Drawing) => everything.flatMap((p) => p.items).find((it) => key(it) === d.item)?.word ?? d.item.split('/')[1];
+  const svgOf = (d: Drawing) => iconSvg(toIcon(d.strokes, 0.5) as string[], 2, d.pens);
+  const fileOf = (d: Drawing) => `${d.item.split('/')[1]}-${d.id}.svg`;
+  $('di-people-grid').addEventListener('click', (e) => {
+    const id = Number((e.target as Element).closest<HTMLElement>('[data-get]')?.dataset.get), d = people.find((x) => x.id === id);
+    if (!d) return;
+    save(new Blob([svgOf(d)], { type: 'image/svg+xml' }), fileOf(d));
+    $('di-people-note').textContent = `${fileOf(d)} saved to your downloads.`;
+  });
+  $('di-zip-people').addEventListener('click', async () => {
+    const b = $<HTMLButtonElement>('di-zip-people'), note = $('di-people-note');
+    b.disabled = true;
+    note.textContent = 'Getting them…';
+    try {
+      const every: Drawing[] = [];
+      for (let more = true; more;) {
+        const r = await fetch(`/api/wall${every.length ? `?before=${every[every.length - 1].id}` : ''}`);
+        if (!r.ok) throw new Error(String(r.status));
+        const d = await r.json();
+        every.push(...(d.drawings as Drawing[]));
+        more = d.more && d.drawings.length > 0;
+      }
+      const files: Record<string, string> = Object.fromEntries(every.map((d) => [`people-drew-this/${d.item.split('/')[0]}/${fileOf(d)}`, svgOf(d)]));
+      files['people-drew-this/LICENSE.txt'] = 'People drew this: icons drawn by hand at https://levni.dev/draw/\nGiven to the public domain by the people who drew them (CC0 1.0).\nUse them anywhere, no credit needed.\nhttps://creativecommons.org/publicdomain/zero/1.0/\n';
+      save(new Blob([zip(files) as BlobPart], { type: 'application/zip' }), 'people-drew-this.zip');
+      note.textContent = `${every.length.toLocaleString('en')} SVG${every.length === 1 ? '' : 's'} saved to your downloads.`;
+    } catch { note.textContent = 'Could not get them. Try again.'; }
+    b.disabled = false;
+  });
+  for (const id of ['di-open-wall', 'di-get-people']) $(id).addEventListener('click', () => { show('people'); paintPeople(); $('di-people-title').focus({ preventScroll: true }); });
   const loadPeople = () => fetch('/api/wall').then((r) => r.json()).then((d) => {
     people = (d.drawings as Drawing[]).filter((x) => everything.some((p) => x.item.startsWith(`${p.id}/`)));
     peopleTotal = d.total;
@@ -839,7 +874,7 @@ const LOOKS = [
     }
     for (let i = 0; i < real.length && rest.length; i++) { const k = (i * 7) % real.length; if (!real[k]) real[k] = rest.shift(); }
     const n = real.filter(Boolean).length;
-    $('di-people').hidden = !n;
+    $('di-people').hidden = $('di-get-people').hidden = !n;
     $('di-people').textContent = n === mixed.length ? `People drew these. ${peopleTotal.toLocaleString('en')} so far.` : `People drew ${n} of these. The rest are ours, keeping a place for yours.`;
     tiles.innerHTML = mixed.map(({ p, it }, i) => {
       const d = real[i];
@@ -1081,6 +1116,11 @@ const LOOKS = [
   .di .mine { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 0 0 18px; }
   .di .mine li { aspect-ratio: 1; padding: 16%; background: var(--c); color: var(--ink); content-visibility: auto; }
   .di .mine svg { width: 100%; height: 100%; }
+  .di .mine li:has([data-get]) { padding: 0; }
+  .di .mine [data-get] { display: block; width: 100%; height: 100%; min-height: 0; padding: 16%; border: 0; background: none; color: inherit; clip-path: none; }
+  .di .mine [data-get]:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+  .di #di-people-note:empty { display: none; }
+  .di #di-zip-people { margin-bottom: 12px; }
   .di .wide { width: 100%; }
   .di .look img { width: 100%; height: 100%; object-fit: contain; }
   .di .look:has(img) { background: var(--paper); color: var(--indigo); }
@@ -1099,11 +1139,13 @@ const LOOKS = [
   .di .mine .yours { box-shadow: inset 0 0 0 4px #fff; }
   .di .join { margin: 0 0 18px; }
   .di .join button { width: 100%; background: #fff; color: var(--indigo-deep); border: 0; text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+  .di .join a { color: #fff; }
   .di .join p { margin-top: 8px; color: var(--mute-indigo); font-size: 0.92rem; line-height: 1.35; }
   .di .joined { margin: 0 0 14px !important; color: var(--lime); font-size: 0.95rem; }
   .di .joined button { min-height: 32px; padding: 0 4px; border: 0; color: #fff; text-decoration: underline; text-transform: none; letter-spacing: 0; font: 400 0.95rem/1 var(--serif); }
   .di .people { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
   .di .people .tiles { flex: 1; }
+  .di .people button { align-self: flex-start; }
   .di .people p { font: 400 0.95rem/1.3 var(--serif); color: var(--mute-indigo); }
   .di .fine { color: var(--mute-indigo); font-size: 0.95rem; margin-top: 20px; }
   .di .fine a { color: #fff; }
