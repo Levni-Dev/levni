@@ -1,17 +1,17 @@
 ---
 // levni.dev/draw: pick a set, draw it with a finger, get it back as your own icon set. Nothing is
 // sent anywhere, drawings stay in this browser. Sets, prompts and peeks: data/draw-packs.ts. The big pile of themed
-// words, dealt nine at a time: data/draw-words.ts. Clean-up: lib/draw-ink.mjs.
+// words, dealt easy ones first: data/draw-words.ts. Clean-up: lib/draw-ink.mjs.
 // /draw/#istanbul opens a set, /draw/#animals a theme, /draw/#mix nine words from anywhere. A computer gets the wall and a QR code instead: drawing is for fingers.
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { PACKS } from '../data/draw-packs';
-import { THEMES, wordsOf } from '../data/draw-words';
+import { EASY, THEMES, wordsOf } from '../data/draw-words';
 import props from '../data/props.json';
 
 // a word that is also in the Levni library gets a peek at that drawing
 const known = new Set(props.map((p) => p.name).filter((n) => n !== 'mouse' && n !== 'bolt')); // those two are a computer mouse and lightning
-const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id) })) }));
+const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id), easy: EASY.has(w.id) })) }));
 const count = [...PACKS, ...themes].reduce((n, p) => n + p.items.length, 0).toLocaleString('en');
 
 const LOOKS = [
@@ -47,7 +47,7 @@ const LOOKS = [
       <p class="brand"><Logo size={34} /><b>levni</b></p>
       <h1 tabindex="-1" id="di-cover-title">Draw your icons. <em>Your way.</em></h1>
       <p class="lede">Pick a set. Use your finger. Keep the SVGs. Wobbly is the point.</p>
-      <button type="button" class="shuffle" data-pack="mix"><b>Surprise me</b>Nine random things. Then nine more. {count} in the pile.</button>
+      <button type="button" class="shuffle" data-pack="mix"><b>Surprise me</b>Three quick drawings. Then three more, if you like.</button>
       <button type="button" id="di-open-mine" hidden></button>
       <ul class="packs" id="di-packs">
         {PACKS.map((p) => (
@@ -112,8 +112,8 @@ const LOOKS = [
 
     <section class="set" id="view-set" hidden>
       <header>
-        <p class="back"><button type="button" data-back>← Sets</button><button type="button" class="main" data-more>Nine more →</button></p>
-        <h1 tabindex="-1" id="di-set-title">All yours. <em>Hang it up.</em></h1>
+        <p class="back"><button type="button" data-back>← Sets</button><button type="button" class="main" data-more>Three more →</button></p>
+        <h1 tabindex="-1" id="di-set-title"></h1>
       </header>
       <div class="poster" id="di-poster">
         <h2 id="di-poster-title"></h2>
@@ -121,6 +121,8 @@ const LOOKS = [
         <p class="sign"><b id="di-by">Drawn by hand</b><Logo size={26} tone="indigo" /></p>
       </div>
       <p class="tapnote">Tap an icon to draw it again.</p>
+      <p class="sofar" id="di-sofar"></p>
+      <p class="onward"><button type="button" class="main" id="di-onward">Three more →</button></p>
 
       <fieldset class="looks">
         <legend>Print it in</legend>
@@ -149,7 +151,7 @@ const LOOKS = [
         </div>
         </div>
         <h2 id="di-left"></h2>
-        <p class="row"><button type="button" class="go" data-more>Nine more</button><button type="button" class="go" data-back>All sets</button></p>
+        <p class="row"><button type="button" class="go" data-more>Three more</button><button type="button" class="go" data-back>All sets</button></p>
         <button type="button" class="plain" id="di-reset">Start this set over</button>
       </div>
     </section>
@@ -172,7 +174,7 @@ const LOOKS = [
   type Stroke = [number, number][];
   const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
   const root = $('di');
-  type Item = DrawItem & { of: string; pic?: boolean }; // `of`: the set or theme its drawing is saved with
+  type Item = DrawItem & { of: string; pic?: boolean; easy?: boolean }; // `of`: the set or theme its drawing is saved with
   type Pack = Omit<DrawPack, 'items'> & { items: Item[]; dealt?: boolean };
   const packs: Pack[] = JSON.parse(root.dataset.packs!).map((p: DrawPack) => ({ ...p, items: p.items.map((it) => ({ ...it, of: p.id })) }));
   const themes: Pack[] = JSON.parse(root.dataset.themes!).map((t: any) => ({
@@ -204,12 +206,15 @@ const LOOKS = [
   const COUNT = everything.reduce((n, p) => n + p.items.length, 0);
 
   // Themes and the mix are dealt nine words at a time. The hand is remembered, so a reload does not change it.
-  const hands: Record<string, string[]> = read('levni-draw-rounds', {});
+  const hands: Record<string, string[]> = read('levni-draw-hands', {});
   const key = (it: Item) => `${it.of}/${it.id}`;
   const pileOf = (id: string) => (id === 'mix' ? themes.flatMap((t) => t.items) : themes.find((t) => t.id === id)!.items);
+  /** At random, but the easy words go first: nobody should meet "platypus" before "fish". */
   const pick = (from: Item[], n: number) => {
-    const rest = [...from], out: Item[] = [];
-    while (out.length < n && rest.length) out.push(...rest.splice(Math.floor(Math.random() * rest.length), 1));
+    const out: Item[] = [];
+    for (const rest of [from.filter((it) => it.easy), from.filter((it) => !it.easy)]) {
+      while (out.length < n && rest.length) out.push(...rest.splice(Math.floor(Math.random() * rest.length), 1));
+    }
     return out;
   };
   function deal(id: string, fresh = false): Pack {
@@ -219,10 +224,10 @@ const LOOKS = [
       items = pick(pile.filter((it) => !has(it)), 9);
       if (items.length < 9) items.push(...pick(pile.filter((it) => !items.includes(it)), 9 - items.length)); // the last hand is filled up with ones you drew
       hands[id] = items.map(key);
-      write('levni-draw-rounds', hands);
+      write('levni-draw-hands', hands);
     }
     const t = themes.find((x) => x.id === id);
-    return { id, title: t?.title ?? 'Nine things', line: '', color: t?.color ?? '#d6e521', items, dealt: true };
+    return { id, title: t?.title ?? 'My icons', line: '', color: t?.color ?? '#d6e521', items, dealt: true };
   }
   const find = (id: string) => packs.find((p) => p.id === id) ?? (id === 'mix' || themes.some((t) => t.id === id) ? deal(id) : undefined);
 
@@ -248,15 +253,20 @@ const LOOKS = [
   // --- drawing ---
   const pad = $<SVGSVGElement>('di-pad'), ink = $<SVGGElement>('di-ink'), ghost = $<SVGPathElement>('di-ghost');
   const done = $<HTMLButtonElement>('di-done'), aid = $<HTMLButtonElement>('di-aid'); // one helper: Peek on empty paper, Undo after that
-  const swap = $<HTMLButtonElement>('di-swap'); // only in a dealt hand: another word instead of this one
-  const spare = () => pileOf(pack.id).filter((it) => !has(it) && !pack.items.includes(it));
+  const swap = $<HTMLButtonElement>('di-swap'); // another word instead of this one; in a written set, one from later on
+  const spare = () => (pack.dealt ? pileOf(pack.id).filter((it) => !has(it) && !pack.items.includes(it)) : pack.items.filter((it, i) => !has(it) && rowOf(i) !== rowOf(at)));
   swap.addEventListener('click', () => {
     if (goOn) return;
     const [it] = pick(spare(), 1);
     if (!it) return;
-    pack.items[at] = it;
-    hands[pack.id] = pack.items.map(key);
-    write('levni-draw-rounds', hands);
+    if (pack.dealt) {
+      pack.items[at] = it;
+      hands[pack.id] = pack.items.map(key);
+      write('levni-draw-hands', hands);
+    } else {
+      const later = pack.items.indexOf(it);
+      [pack.items[at], pack.items[later]] = [it, pack.items[at]];
+    }
     ask(at);
   });
   const flash = $<HTMLButtonElement>('di-flash'), demo = $('di-demo'), look = $<HTMLButtonElement>('di-look');
@@ -277,7 +287,7 @@ const LOOKS = [
     done.disabled = !drawn;
     aid.textContent = strokes.length ? 'Undo' : 'Peek';
     aid.hidden = !strokes.length && !it.hints.length && !it.pic;
-    swap.hidden = !!strokes.length || !pack.dealt || !!saved[it.id] || !spare().length;
+    swap.hidden = !!strokes.length || !!saved[it.id] || !spare().length;
     if (slots[at]) slots[at].innerHTML = drawn ? iconSvg(toIcon(strokes, set.tidy), 2) : ''; // its place below fills in as you draw, at real size
     const tip = (drawn && TIPS[pack.noSparkles && isSparkle(strokes) ? 'sparkle' : coach(strokes)]) || it.idea;
     if ($('di-idea').textContent !== tip) $('di-idea').textContent = tip;
@@ -337,17 +347,20 @@ const LOOKS = [
   pad.addEventListener('pointerup', lift);
   pad.addEventListener('pointercancel', lift);
 
+  // Three at a time: a row is one short go, and each finished row lands on the poster
+  const rowOf = (i: number) => Math.floor(i / 3);
+  const row = (i: number) => pack.items.slice(rowOf(i) * 3, rowOf(i) * 3 + 3);
+  const rowDone = (i: number) => row(i).every((it) => saved[it.id]);
   let slots: HTMLButtonElement[] = [];
   function paintSlots() {
     slots.forEach((b, i) => {
       const it = pack.items[i];
       b.innerHTML = markup(it.id);
+      b.parentElement!.hidden = rowOf(i) !== rowOf(at);
       b.setAttribute('aria-label', `${it.ask} ${it.word}${saved[it.id] ? ', drawn' : ''}`);
       if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
-    $('di-count').textContent = `${tally(pack)}/${total}`;
-    const strip = $('di-slots'), now = slots[at];
-    strip.scrollLeft = now.offsetLeft - strip.clientWidth / 2 + now.offsetWidth / 2;
+    $('di-count').textContent = `${row(at).filter((it) => saved[it.id]).length}/3`;
   }
   function ask(i: number) {
     at = i;
@@ -421,7 +434,7 @@ const LOOKS = [
           print.removeAttribute('hidden');
           wire.remove(); nodes.remove();
           navigator.vibrate?.(14);
-          $('di-ask').textContent = tally(pack) === total ? 'That’s the set.' : PRAISE[i % PRAISE.length];
+          $('di-ask').textContent = tally(pack) === total ? 'That’s the set.' : rowDone(i) ? 'That’s three.' : PRAISE[i % PRAISE.length];
           $('di-ask').classList.remove('long');
           $('di-idea').textContent = pack.noSparkles && isSparkle(saved[id]) ? 'Fine. Keep your sparkle.' : '';
         }
@@ -430,7 +443,7 @@ const LOOKS = [
         plate.setAttribute('transform', `translate(${0.8 * out} ${0.8 * out})`);
       }
       if (t < 1120 + rest) { frame = requestAnimationFrame(tick); return; }
-      const from = sheet.getBoundingClientRect(), last = tally(pack) === total;
+      const from = sheet.getBoundingClientRect(), last = rowDone(i);
       skip();
       if (!last) fly(id, i, from);
     };
@@ -460,7 +473,7 @@ const LOOKS = [
     const i = at, id = pack.items[i].id;
     keep(pack.items[i], strokes.map((s) => fewer(s) as Stroke));
     navigator.vibrate?.(8);
-    const next = pack.items.map((_, k) => (i + 1 + k) % total).find((k) => !saved[pack.items[k].id]);
+    const from = rowOf(i) * 3, next = [1, 2].map((k) => from + ((i - from + k) % 3)).find((k) => !saved[pack.items[k].id]);
     goOn = () => (next === undefined ? show('set') : ask(next));
     if (calm.matches) return skip();
     paintSlots();
@@ -468,22 +481,28 @@ const LOOKS = [
   });
 
   // --- the set ---
+  const shown = () => pack.items.filter((it) => saved[it.id]);
   function paintSet() {
+    const have = shown(), part = have.length < total;
+    $('view-set').classList.toggle('part', part);
     const k = set.look, poster = $('di-poster');
     poster.style.setProperty('--bg', k.bg);
     poster.style.setProperty('--fg', k.fg);
     poster.style.setProperty('--plate', k.plate || 'transparent');
     poster.classList.toggle('tiled', !!k.tiles);
-    $('di-grid').innerHTML = pack.items.map((it, i) => `<li style="--i:${i};--tile:${tile(k, i) || 'transparent'}"><button type="button" data-id="${it.id}" aria-label="Draw ${it.word} again">${printed(it.id)}</button></li>`).join('');
+    $('di-grid').innerHTML = have.map((it, i) => `<li class="${!part || i >= have.length - 3 ? 'new' : ''}" style="--i:${i};--tile:${tile(k, i) || 'transparent'}"><button type="button" data-id="${it.id}" aria-label="Draw ${it.word} again">${printed(it.id)}</button></li>`).join('') + (part ? '<li class="gap"></li>'.repeat(3) : '');
     const big = $('di-poster-title');
-    big.hidden = total > 9; // twelve drawings fill the poster on their own
+    big.hidden = have.length > 9; // twelve drawings fill the poster on their own
     big.textContent = title();
     const sparkles = pack.items.filter((it) => isSparkle(saved[it.id] || [])).length;
     $('di-by').textContent = `Drawn by ${set.name || 'hand'}${pack.noSparkles ? ` · ${sparkles} sparkle${sparkles === 1 ? '' : 's'}` : ''}`;
-    const n = drawnSoFar();
+    const n = drawnSoFar(), h = document.createElement('em'), rows = (total - have.length) / 3;
+    h.textContent = !part ? 'Hang it up.' : rows > 1 ? 'Three more?' : 'One row to go.';
+    $('di-set-title').replaceChildren(part ? (have.length === 3 ? 'That’s a row. ' : 'It’s growing. ') : 'All yours. ', h);
+    $('di-sofar').textContent = `${n.toLocaleString('en')} icon${n === 1 ? '' : 's'} in your collection.`;
     $('di-left').textContent = n < COUNT ? `${n.toLocaleString('en')} down, ${(COUNT - n).toLocaleString('en')} to go.` : `All ${COUNT.toLocaleString('en')}. Are you okay?`;
-    $('di-app').hidden = pack.id !== 'everyday';
-    if (pack.id === 'everyday') root.querySelectorAll<HTMLElement>('[data-use]').forEach((el) => { el.innerHTML = markup(el.dataset.use!); });
+    $('di-app').hidden = part || pack.id !== 'everyday';
+    if (!part && pack.id === 'everyday') root.querySelectorAll<HTMLElement>('[data-use]').forEach((el) => { el.innerHTML = markup(el.dataset.use!); });
   }
   $('di-grid').addEventListener('click', (e) => {
     const id = (e.target as Element).closest<HTMLElement>('[data-id]')?.dataset.id;
@@ -520,7 +539,7 @@ const LOOKS = [
     $('di-open-mine').textContent = `${n.toLocaleString('en')} of ${COUNT.toLocaleString('en')} drawn. See yours →`;
   }
   function open(p: Pack) {
-    pack = p; total = p.items.length;
+    pack = { ...p, items: [...p.items.filter(has), ...p.items.filter((it) => !has(it))] }; total = p.items.length; // drawn ones first, so finished rows stay whole
     saved = Object.fromEntries(p.items.filter(has).map((it) => [it.id, all[it.of][it.id]]));
     history.replaceState(null, '', `#${p.id}`);
     root.style.setProperty('--c', p.color);
@@ -531,6 +550,7 @@ const LOOKS = [
     const next = p.items.findIndex((it) => !saved[it.id]);
     if (next === -1) show('set'); else { show('draw'); ask(next); }
   }
+  $('di-onward').addEventListener('click', () => open(pack));
   /** A finished hand is not opened again from the cover: you get the next one. */
   const start = (id: string) => { const p = find(id)!; open(p.dealt && p.items.every(has) ? deal(id, true) : p); };
   $('view-cover').addEventListener('click', (e) => {
@@ -642,16 +662,17 @@ const LOOKS = [
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
   }
-  /** The poster as a 1080 × 1350 picture: same grid, same inks, same second plate. */
+  /** The poster as a picture, 1080 × 1350 when full: same grid, same inks, same second plate. */
   async function poster(): Promise<Blob> {
-    const W = 1080, H = 1350, M = 54, gap = 14, w = (W - 2 * M - 2 * gap) / 3, k = set.look;
-    const head = total > 9 ? 0 : 170, rows = total / 3, h = (H - 150 - M - head - (rows - 1) * gap) / rows;
+    const W = 1080, M = 54, gap = 14, w = (W - 2 * M - 2 * gap) / 3, k = set.look, have = shown();
+    const head = have.length > 9 ? 0 : 170, rows = Math.ceil(have.length / 3);
+    const h = (1350 - 150 - M - head - (Math.max(rows, 3) - 1) * gap) / Math.max(rows, 3), H = 150 + M + head + rows * h + (rows - 1) * gap; // one or two rows make a shorter card
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const g = c.getContext('2d')!;
     g.fillStyle = k.bg; g.fillRect(0, 0, W, H);
     g.lineCap = g.lineJoin = 'round';
-    pack.items.forEach((it, i) => {
+    have.forEach((it, i) => {
       const x = M + (i % 3) * (w + gap), y = M + head + Math.floor(i / 3) * (h + gap), z = 8.6;
       if (k.tiles) {
         g.fillStyle = tile(k, i);
@@ -701,9 +722,9 @@ const LOOKS = [
     }
   });
   $('di-zip').addEventListener('click', () => {
-    const files = Object.fromEntries(pack.items.map((it) => [`${pack.id}-icons/${it.id}.svg`, markup(it.id)]));
+    const files = Object.fromEntries(shown().map((it) => [`${pack.id}-icons/${it.id}.svg`, markup(it.id)]));
     save(new Blob([zip(files) as BlobPart], { type: 'application/zip' }), `${pack.id}-icons.zip`);
-    $('di-note').textContent = `${total} SVGs saved to your downloads.`;
+    $('di-note').textContent = `${shown().length} SVGs saved to your downloads.`;
   });
   $('di-reset').addEventListener('click', () => {
     if (!confirm(`Delete these ${total} drawings and start the set over?`)) return;
@@ -848,7 +869,7 @@ const LOOKS = [
 
   .di .slots { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 4px 20px; position: relative; }
   .di .slots li { flex: none; }
-  .di .slots button { width: 46px; min-height: 46px; height: 46px; padding: 8px; border: 1px dashed rgb(255 255 255 / 0.4); }
+  .di .slots button { width: 64px; min-height: 64px; height: 64px; padding: 11px; border: 1px dashed rgb(255 255 255 / 0.4); }
   .di .slots button svg { width: 100%; height: 100%; }
   .di .slots button:not(:empty) { background: var(--indigo-deep); border-color: transparent; }
   .di .slots .waiting svg { opacity: 0; }
@@ -869,7 +890,14 @@ const LOOKS = [
   .di .print[hidden] { display: inline !important; visibility: hidden; }
   .di .slots [aria-current] { border: 2px solid var(--lime) !important; }
 
-  /* the set */
+  /* the set; .part while rows are still missing: just the poster and the way on */
+  .di .part .looks, .di .part .knobs, .di .part .name, .di .part .use, .di .part #di-zip, .di .part .tapnote, .di .part .back [data-more], .di .set:not(.part) .onward, .di .set:not(.part) .sofar { display: none; }
+  .di .grid .gap { aspect-ratio: 1; border: 2px dashed rgb(27 19 64 / 0.22); clip-path: none !important; }
+  .di .sofar { color: var(--mute-indigo); margin: 14px 0 !important; }
+  .di .onward { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; }
+  .di .onward button { width: 100%; min-height: 60px; font-size: 1rem; }
+  .di .part .out { margin-top: 8px; }
+  .di .part #di-share { background: transparent; color: #fff; clip-path: none; border: 1px solid rgb(255 255 255 / 0.45); }
   .di .set h1 { margin-bottom: 20px; }
   .di .back { margin-bottom: 22px !important; }
   .di .poster h2 { color: inherit; font-weight: 500; font-size: clamp(2.6rem, 14vw, 4rem); padding: 4px 2px 16px; overflow-wrap: anywhere; }
@@ -884,7 +912,7 @@ const LOOKS = [
   .di .poster { transition: transform 0.18s ease-out; }
   .di .poster.fresh { animation: di-swing 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
   @keyframes di-swing { from { opacity: 0; transform: perspective(900px) translateY(70px) rotateX(38deg) rotate(-5deg); } }
-  .di .fresh li { animation: di-land 0.4s calc(0.25s + var(--i) * 0.06s) cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+  .di .fresh li.new { animation: di-land 0.4s calc(0.25s + var(--i) * 0.06s) cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
   @keyframes di-land { from { opacity: 0; transform: translateY(18px) scale(0.86); } }
   .di .sign { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 26px 16px 2px; }
   .di .sign b { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }

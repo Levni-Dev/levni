@@ -80,11 +80,12 @@ assert.ok(fewer(smooth).length < 60, `a ring keeps ${fewer(smooth).length} point
 assert.deepEqual(fewer([[5, 5]]), [[5, 5]]);
 
 // every themed word has its own key, and its article reads right
-const { THEMES, wordsOf } = await import('../site/src/data/draw-words.ts').catch(() => ({ THEMES: null })); // needs a Node that reads types
+const { THEMES, EASY, wordsOf } = await import('../site/src/data/draw-words.ts').catch(() => ({ THEMES: null })); // needs a Node that reads types
 if (THEMES) {
   const words = THEMES.flatMap(wordsOf), ids = words.map((w) => w.id);
   assert.equal(new Set(ids).size, ids.length, `twice: ${ids.filter((x, i) => ids.indexOf(x) !== i)}`);
   assert.ok(ids.every(Boolean));
+  assert.deepEqual([...EASY].filter((x) => !ids.includes(x)), [], 'easy words that are in no theme');
   for (const t of THEMES) assert.ok(wordsOf(t).length >= 9, t.id);
   const say = (id) => { const w = words.find((x) => x.id === id); return `${w.ask} ${w.word}`; };
   assert.equal(say('unicorn'), 'Draw a unicorn');

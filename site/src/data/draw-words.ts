@@ -1,10 +1,10 @@
-// The big pile on /draw/: plain words, by theme. A round deals nine of them that you have not drawn yet.
+// The big pile on /draw/: plain words, by theme. A hand is nine of them that you have not drawn yet, drawn three at a time.
 // "a" or "an" is added on its own; "-" in front means no article, "=" means "the". Add words in any number,
 // but never rename one: the word is also the key its drawing is saved under.
 export interface Theme { id: string; title: string; color: string; lines: string[]; words: string }
 
 export const THEMES: Theme[] = [
-  { id: 'animals', title: 'Animals', color: '#66dcc2', lines: ['Start with the ears.', 'Give it a mood.', 'Yours can have five legs.'], words: `dog|horse|cow|pig|sheep|goat|donkey|rabbit|mouse|hamster|squirrel|hedgehog|fox|wolf|bear|panda|koala|kangaroo|lion|tiger|leopard|elephant|giraffe|zebra|rhino|hippo|camel|llama|deer|moose|monkey|gorilla|sloth|bat|raccoon|skunk|beaver|otter|badger|mole|armadillo|anteater|crocodile|snake|lizard|chameleon|turtle|frog|toad|dinosaur|platypus|meerkat|guinea pig|bull` },
+  { id: 'animals', title: 'Animals', color: '#66dcc2', lines: ['Start with the ears.', 'Give it a mood.', 'Yours can have five legs.'], words: `cat|dog|horse|cow|pig|sheep|goat|donkey|rabbit|mouse|hamster|squirrel|hedgehog|fox|wolf|bear|panda|koala|kangaroo|lion|tiger|leopard|elephant|giraffe|zebra|rhino|hippo|camel|llama|deer|moose|monkey|gorilla|sloth|bat|raccoon|skunk|beaver|otter|badger|mole|armadillo|anteater|crocodile|snake|lizard|chameleon|turtle|frog|toad|dinosaur|platypus|meerkat|guinea pig|bull` },
   { id: 'birds', title: 'Birds and bugs', color: '#58c4f6', lines: ['Small legs. Big opinions.', 'Do not look it up.', 'Wings are optional.'], words: `parrot|owl|eagle|duck|swan|goose|chicken|rooster|chick|turkey|peacock|flamingo|penguin|ostrich|toucan|crow|hummingbird|woodpecker|pelican|stork|feather|nest|egg in a nest|bee|wasp|ant|spider|butterfly|moth|ladybug|beetle|dragonfly|grasshopper|mosquito|fly|snail|slug|worm|caterpillar|scorpion|beehive|cobweb|cocoon|birdhouse|bird bath` },
   { id: 'sea', title: 'Under the sea', color: '#4aa8f0', lines: ['Add a bubble.', 'It is dark down there. Guess.', 'Nobody has seen most of it.'], words: `fish|shark|whale|dolphin|octopus|squid|jellyfish|seahorse|starfish|crab|lobster|shrimp|clam|pearl|coral reef|sea turtle|stingray|pufferfish|swordfish|eel|seal|walrus|narwhal|anglerfish|clownfish|sardine tin|message in a bottle|treasure chest|anchor|submarine|diving mask|snorkel|flipper|fishing rod|fishing net|buoy|lighthouse|wave|seashell|sandcastle|surfboard|life jacket|life ring|mermaid|shipwreck` },
   { id: 'food', title: 'Food', color: '#f28c38', lines: ['Draw it hungry.', 'Steam makes it hot.', 'One bite missing is allowed.'], words: `slice of pizza|burger|hot dog|taco|burrito|sandwich|baguette|croissant|pretzel|bagel|loaf of bread|slice of toast|fried egg|boiled egg|pancake stack|waffle|bowl of soup|bowl of ramen|sushi roll|dumpling|-spaghetti|-french fries|wedge of cheese|steak|chicken leg|salad bowl|kebab|meatball|sausage|slice of bacon|pie|falafel wrap|rice bowl|spring roll|corn dog|omelette|quiche|jar of pickles|jar of honey|bottle of ketchup|salt shaker|pepper mill|can of beans|lunchbox|fortune cookie` },
@@ -42,7 +42,42 @@ export const THEMES: Theme[] = [
 
 const article = (w: string) => (/^(uni|uk|USB|UFO)/.test(w) ? 'a' : /^([aeioué]|X-|hour)/i.test(w) ? 'an' : 'a');
 export const slug = (w: string) => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Dealt first: one clear shape, no drawing skill needed, a few seconds each. The rest of a theme waits until these run out.
+export const EASY = new Set(`cat|snake|turtle|rabbit|pig|elephant|giraffe|mouse|frog|bear|dog|duck|chick|penguin|feather|spider|butterfly|ladybug|bee|snail|worm|caterpillar|cobweb|egg in a nest
+fish|whale|octopus|jellyfish|starfish|crab|pearl|anchor|submarine|wave|seashell|sandcastle|life ring|message in a bottle|surfboard|shark
+slice of pizza|burger|hot dog|pretzel|fried egg|boiled egg|bowl of soup|wedge of cheese|sandwich|baguette|loaf of bread|slice of toast|sausage|chicken leg|-french fries|sushi roll|taco
+apple|banana|pear|orange|lemon|cherry|strawberry|bunch of grapes|slice of watermelon|pineapple|carrot|mushroom|avocado|tomato|pumpkin|chili|pea pod|acorn|onion
+ice cream cone|popsicle|doughnut|cookie|cupcake|birthday cake|slice of cake|lollipop|candy|candy cane|muffin|chocolate bar|jam jar
+cup of coffee|takeaway cup|coffee bean|teapot|tea bag|glass of water|water bottle|soda can|beer mug|wine glass|wine bottle|cocktail|bubble tea|milk carton|ice cube|straw
+frying pan|fork|knife|spoon|rolling pin|cutting board|mixing bowl|plate|toaster|fridge|chef’s hat|whisk|pizza cutter
+sofa|chair|stool|table|bed|pillow|lamp|light bulb|candle|mirror|picture frame|clock|alarm clock|curtain|window|door|key|keyhole|staircase|plant pot|bucket|broom|coat hanger|television|remote control
+toilet|toilet roll|bathtub|rubber duck|bar of soap|toothbrush|comb|plaster|lipstick|shower head|bubble bath
+T-shirt|dress|pair of shorts|sock|boot|cap|beanie|top hat|scarf|mitten|pair of glasses|pair of sunglasses|watch|ring|bow tie|tie|crown|umbrella|button|high heel|flip-flop|necklace
+smile|frown|wink|sleepy face|angry face|crying face|cool face|dizzy face|surprised face|eye|ear|mouth|tooth|moustache|hand|thumbs up|footprint|bone|skull|bald head
+tree|pine tree|palm tree|leaf|flower|tulip|sunflower|cactus|mountain|volcano|island|river|rock|blade of grass|log|seedling|puddle|iceberg|stack of stones
+=sun|sunrise|sunset|cloud|storm cloud|raindrop|rainbow|lightning bolt|snowflake|snowman|snowball|icicle|tornado|crescent moon|full moon|star|shooting star|thermometer|kite|hot-air balloon|paper plane
+rocket|planet|planet with rings|=Earth|=Moon|comet|satellite|UFO|alien|telescope|flag on the Moon
+car|bus|truck|bicycle|scooter|skateboard|train|plane|boat|sailing boat|sledge|wheel|traffic light|traffic cone|stop sign
+suitcase|map|compass|camera|postcard|beach umbrella|beach ball|tent|campfire|torch|ski
+house|tower block|castle|windmill|igloo|barn|pyramid|bridge|bench|street lamp|slide|swing|fence|circus tent|Ferris wheel
+phone|laptop|monitor|keyboard|pair of headphones|speaker|floppy disk|CD|cassette|game controller|battery|plug|calculator|USB stick|radio|computer mouse|tangled cable
+-“play”|-“pause”|-“close”|-“back”|-“menu”|-“send”|-“mute”|-“location”|-“loading”|-“download”|-“full screen”|-“link”|-“calendar”|-“help”|-“bookmark”
+pencil|ruler|eraser|paper clip|sticky note|notebook|folder|envelope|stamp|pair of scissors|bar chart|pie chart|empty mug|to-do list|briefcase|crumpled paper
+hammer|nail|screwdriver|screw|wrench|saw|axe|ladder|paintbrush|brick|padlock|chain|rope|spring|gear|magnet
+guitar|drum|triangle|bell|music note|vinyl record|disco ball|concert ticket|piano|trumpet|microphone
+football|basketball|tennis ball|tennis racket|bowling pin|bowling ball|golf ball|dumbbell|goal|trophy|medal|dartboard|finish line|red card|whistle|podium
+die|playing card|domino|jigsaw piece|yo-yo|teddy bear|balloon|marble|maze|-noughts and crosses|magic wand|pinwheel|spinning top|building block|toy car
+party hat|-confetti|birthday candle|present|bunting|firework|Christmas tree|bauble|holly leaf|Easter egg|jack-o’-lantern|ghost costume|witch’s hat|love letter|Cupid’s arrow
+friendly ghost|sword|shield|potion|crystal ball|magic carpet|treasure map|dragon egg|eye patch|sea monster|spell book
+scroll|quill|cannonball|hourglass|pocket watch|fossil|globe|oil lamp
+test tube|flask|magnifying glass|atom|pill|bandage|heartbeat|blood drop|graph|falling apple|cat in a box|robot|pair of safety goggles
+dropped ice cream|dead battery|cracked screen|burnt toast|spilled coffee|broken umbrella|single sock|cold tea|tangled earphone|flat tyre|dying houseplant|lost key|empty toilet roll|melted chocolate
+matchbox|old coin|banknote|credit card|wallet|book|sticker|cardboard box|ball of yarn|needle and thread|walking stick|bottle cap|piggy bank|barcode|unknown cable
+circle|square|spiral|zigzag|star shape|diamond|cross|tick|question mark|exclamation mark|arrow up|infinity sign|speech bubble|heart with an arrow|broken heart|target|flag|map pin|cube|squiggle|smiley|asterisk`.split(/[|\n]/).map((w) => slug(w.replace(/^[-=]/, ''))));
+
 export interface Word { id: string; ask: string; word: string }
+
 export const wordsOf = (t: Theme): Word[] => t.words.split('|').map((raw) => {
   const word = raw.replace(/^[-=]/, '');
   return { id: slug(word), ask: raw[0] === '-' ? 'Draw' : raw[0] === '=' ? 'Draw the' : `Draw ${article(word)}`, word };
