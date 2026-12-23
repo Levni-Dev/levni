@@ -585,6 +585,8 @@ const LOOKS = [
     $('di-ask').parentElement!.style.minHeight = '';
     if (!calm.matches) $('di-ask').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' });
     peeks = 0;
+    tool = 'pen'; // fill and erase do nothing on empty paper
+    paintKit();
     endPeek();
     setPad([...(saved[it.id] || [])], pensOf[key(it)]);
     paintSlots();
