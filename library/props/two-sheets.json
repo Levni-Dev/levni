@@ -1,0 +1,37 @@
+{
+ "name": "two-sheets",
+ "category": "symbols",
+ "tags": [
+  "copy",
+  "duplicate",
+  "clipboard",
+  "kopyala",
+  "çoğalt"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "two sheets, one in front of the other",
+   "paths": [
+    {
+     "d": "M12 10 L62 9 L62 66 L12 67 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M36 32 L88 31 L88 90 L36 91 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M48 48 L76 47 M48 61 L76 60 M48 74 L66 74",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

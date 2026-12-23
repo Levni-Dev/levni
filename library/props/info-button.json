@@ -1,0 +1,42 @@
+{
+ "name": "info-button",
+ "category": "symbols",
+ "tags": [
+  "info",
+  "about",
+  "details",
+  "bilgi",
+  "hakkında"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "round button with a dot over a line",
+   "paths": [
+    {
+     "d": "M53 13 A40 40 0 1 0 53.1 13 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M50 10 A40 40 0 1 0 50.1 10 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M50 30 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 12
+    },
+    {
+     "d": "M50 46 L50 71",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    }
+   ]
+  }
+ ]
+}

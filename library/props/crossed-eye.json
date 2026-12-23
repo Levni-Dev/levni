@@ -1,0 +1,38 @@
+{
+ "name": "crossed-eye",
+ "category": "symbols",
+ "tags": [
+  "hide",
+  "hidden",
+  "invisible",
+  "private",
+  "gizle",
+  "göz"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "eye with a line through it",
+   "paths": [
+    {
+     "d": "M6 52 Q28 20 51 20 Q74 21 94 51 Q74 81 50 81 Q27 80 6 52 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M50 33 A17 17 0 1 0 50.1 33 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M16 88 L84 12",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 10
+    }
+   ]
+  }
+ ]
+}

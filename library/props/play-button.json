@@ -1,0 +1,36 @@
+{
+ "name": "play-button",
+ "category": "symbols",
+ "tags": [
+  "play",
+  "start",
+  "video",
+  "oynat",
+  "başlat"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "round button with a triangle",
+   "paths": [
+    {
+     "d": "M53 13 A40 40 0 1 0 53.1 13 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M50 10 A40 40 0 1 0 50.1 10 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M41 31 L70 50 L41 69 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

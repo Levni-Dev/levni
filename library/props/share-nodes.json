@@ -1,0 +1,42 @@
+{
+ "name": "share-nodes",
+ "category": "symbols",
+ "tags": [
+  "share",
+  "network",
+  "send",
+  "paylaş"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "one dot joined to two others",
+   "paths": [
+    {
+     "d": "M26 50 L74 22 M26 50 L74 78",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M24 36 A14 14 0 1 0 24.1 36 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M76 8 A13 13 0 1 0 76.1 8 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M76 66 A13 13 0 1 0 76.1 66 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

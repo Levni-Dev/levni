@@ -1,0 +1,55 @@
+{
+ "name": "grocery-cart",
+ "category": "symbols",
+ "tags": [
+  "cart",
+  "shop",
+  "checkout",
+  "buy",
+  "sepet",
+  "alışveriş"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "shopping cart on two wheels",
+   "paths": [
+    {
+     "d": "M28 28 L95 28 L85 64 L35 64 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M4 12 L18 12 L33 72 L82 72",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M23 26 L92 26 L82 60 L31 60",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M46 28 L49 59 M68 28 L66 59",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M40 78 A7 7 0 1 0 40.1 78 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M74 78 A7 7 0 1 0 74.1 78 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

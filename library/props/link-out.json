@@ -1,0 +1,38 @@
+{
+ "name": "link-out",
+ "category": "symbols",
+ "tags": [
+  "open in new tab",
+  "external",
+  "link",
+  "new window",
+  "yeni sekme",
+  "dış bağlantı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "box with an arrow leaving its corner",
+   "paths": [
+    {
+     "d": "M48 22 L11 22 L11 89 L78 89 L78 54",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M42 58 L88 12",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 10
+    },
+    {
+     "d": "M62 10 L90 10 L90 38",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

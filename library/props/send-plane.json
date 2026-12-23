@@ -1,0 +1,36 @@
+{
+ "name": "send-plane",
+ "category": "symbols",
+ "tags": [
+  "send",
+  "message",
+  "submit",
+  "gönder",
+  "kağıt uçak"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "folded paper plane",
+   "paths": [
+    {
+     "d": "M9 50 L95 13 L73 88 L47 66 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M6 47 L93 9 L70 86 L45 63 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M93 9 L45 63 L44 88 L56 74",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

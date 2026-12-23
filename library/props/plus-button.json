@@ -1,0 +1,37 @@
+{
+ "name": "plus-button",
+ "category": "symbols",
+ "tags": [
+  "add",
+  "new",
+  "create",
+  "ekle",
+  "yeni",
+  "artı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "square button with a plus",
+   "paths": [
+    {
+     "d": "M15 15 L92 15 L92 91 L15 91 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M12 11 L89 12 L88 88 L11 88 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M50 30 L50 70 M30 50 L70 50",
+     "fill": "none",
+     "stroke": "white",
+     "weight": 10
+    }
+   ]
+  }
+ ]
+}

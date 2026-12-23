@@ -1,0 +1,39 @@
+{
+ "name": "account-badge",
+ "category": "symbols",
+ "tags": [
+  "account",
+  "profile",
+  "user",
+  "login",
+  "hesap",
+  "profil",
+  "kullanıcı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "head and shoulders in a circle, no face",
+   "paths": [
+    {
+     "d": "M50 9 A41 41 0 1 0 50.1 9 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M22 79 Q26 57 50 57 Q74 57 78 79 Q66 91 50 91 Q34 91 22 79 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M50 24 A14 14 0 1 0 50.1 24 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

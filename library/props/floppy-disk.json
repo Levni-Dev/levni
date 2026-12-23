@@ -1,0 +1,54 @@
+{
+ "name": "floppy-disk",
+ "category": "symbols",
+ "tags": [
+  "save",
+  "disk",
+  "store",
+  "kaydet",
+  "disket"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "floppy disk with a label",
+   "paths": [
+    {
+     "d": "M14 14 L76 14 L93 31 L93 92 L14 92 Z",
+     "fill": "blue",
+     "stroke": "none"
+    },
+    {
+     "d": "M10 10 L73 10 L90 27 L90 89 L10 89 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M30 12 L64 12 L64 34 L30 34 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M54 17 L54 28",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M24 53 L76 53 L76 88 L24 88 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M35 64 L65 64 M35 75 L56 75",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

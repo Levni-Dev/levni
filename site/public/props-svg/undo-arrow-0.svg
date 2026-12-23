@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="340 76 520 520">
+<defs>
+  <filter id="crayon" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="673" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="wobble"/>
+    <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="10" result="tooth"/>
+    <feDisplacementMap in="w1" in2="tooth" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="w2"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1 0.8" numOctaves="2" seed="16" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.0 2.3" result="speckle"/>
+    <feComposite in="w2" in2="speckle" operator="in" result="inked"/>
+    <!-- ink mottle: faint horizontal streaks where the drum laid down a little less ink, as on a riso print -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.003 0.035" numOctaves="2" seed="34" result="mot"/>
+    <feColorMatrix in="mot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.55 0 0 0 0.74" result="mota"/>
+    <feComposite in="inked" in2="mota" operator="in"/>
+  </filter>
+  <filter id="paper" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="673">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="24" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0.06 0"/>
+  </filter></defs>
+<rect width="1200" height="673" fill="#F4F2EC"/>
+<rect width="1200" height="673" filter="url(#paper)"/>
+<!--levni:body--><g filter="url(#crayon)">
+<g transform="translate(370 106) scale(4.6)"><path d="M18,36.1L20.2,36.4L22.4,36.5L24.6,36.6L26.8,36.6L29,36.7L31.2,36.7L33.4,36.7L35.6,36.8L37.8,36.8L40,36.8L42.2,36.9L44.4,36.9L46.6,36.9L48.8,37L51,37L53.2,37L55.4,37L57.6,37L59.8,37L62,37L64.2,37.2L66.4,37.5L68.4,37.8L70.4,38.3L72.2,38.8L73.9,39.4L75.6,40L77.1,40.8L78.5,41.6L79.8,42.6L81,43.6L82.1,44.7L83,45.8L83.9,47.1L84.7,48.4L85.3,49.8L85.9,51.3L86.3,52.9L86.7,54.5L86.9,56.3L87,58.1L87.1,60L86.9,62L86.7,63.9L86.4,65.7L85.9,67.4L85.4,69L84.8,70.5L84.1,72L83.3,73.3L82.5,74.6L81.5,75.8L80.4,76.9L79.3,77.9L78,78.8L76.6,79.7L75.1,80.4L73.6,81.1L71.9,81.7L70.1,82.1L68.2,82.5L66.2,82.9L64.2,83.1L62,83.2L59.8,83.2L57.7,83.2L55.5,83.2L53.3,83.2L51.2,83.2L49,83.2L46.8,83.3L44.7,83.3L42.5,83.4L40.3,83.4L38.2,83.5L36,83.9L36,84.1L38.2,84.5L40.3,84.6L42.5,84.6L44.7,84.7L46.8,84.7L49,84.8L51.2,84.8L53.3,84.8L55.5,84.8L57.7,84.8L59.8,84.8L62,84.8L64.3,84.7L66.5,84.4L68.5,84.1L70.5,83.7L72.4,83.2L74.1,82.6L75.8,81.9L77.4,81.1L78.9,80.2L80.3,79.2L81.6,78.1L82.8,77L83.9,75.7L84.9,74.3L85.7,72.8L86.5,71.3L87.2,69.6L87.7,67.9L88.2,66.1L88.5,64.1L88.8,62.1L88.9,60L88.8,58L88.7,56.1L88.4,54.2L88,52.5L87.4,50.8L86.8,49.2L86.1,47.7L85.2,46.2L84.3,44.9L83.2,43.6L82,42.4L80.7,41.3L79.4,40.3L77.9,39.4L76.3,38.5L74.6,37.8L72.7,37.1L70.8,36.5L68.8,36L66.7,35.6L64.4,35.3L62,35L59.8,35L57.6,35L55.4,35L53.2,35L51,35L48.8,35L46.6,35.1L44.4,35.1L42.2,35.1L40,35.2L37.8,35.2L35.6,35.2L33.4,35.3L31.2,35.3L29,35.3L26.8,35.4L24.6,35.4L22.4,35.5L20.2,35.6L18,35.9Z" fill="#0A3FB0"/><path d="M36.9,13.9L35.1,15.1L33.5,16.5L32,18L30.4,19.4L28.8,20.8L27.3,22.2L25.7,23.7L24.2,25.1L22.6,26.6L21.1,28.1L19.6,29.6L18.1,31.1L16.6,32.6L15.1,34L13.3,36L15,38L16.5,39.5L18,41L19.5,42.5L21,44L22.6,45.4L24.1,46.9L25.7,48.3L27.3,49.8L28.8,51.2L30.4,52.6L31.9,54.1L33.5,55.5L35.1,56.9L36.9,58.1L37.1,57.9L35.8,56.2L34.4,54.6L32.9,53.1L31.3,51.6L29.8,50.1L28.3,48.6L26.8,47.1L25.3,45.6L23.8,44.2L22.3,42.7L20.7,41.2L19.2,39.8L17.6,38.4L16,36.9L14.7,36L16,35L17.5,33.6L19.1,32.1L20.7,30.7L22.2,29.3L23.8,27.8L25.3,26.3L26.8,24.9L28.3,23.4L29.8,21.9L31.3,20.3L32.8,18.8L34.3,17.3L35.8,15.8L37.1,14.1Z" fill="#0A3FB0"/></g>
+</g><!--/levni:body-->
+</svg>

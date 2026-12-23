@@ -1,0 +1,70 @@
+---
+// /ui-icons/: the basic interface icons, hand-drawn. `say` is what the button does, `name` the drawing in the library.
+import Base from '../layouts/Base.astro';
+import IconPage from '../components/IconPage.astro';
+import { iconFaq, iconJsonld } from '../lib/icon-pages';
+
+const groups = [
+  { id: 'files', title: 'Files', items: [
+    { name: 'download-tray', say: 'Download' },
+    { name: 'upload-tray', say: 'Upload' },
+    { name: 'floppy-disk', say: 'Save' },
+    { name: 'file-folder', say: 'Folder' },
+    { name: 'two-sheets', say: 'Copy' },
+    { name: 'picture-frame-small', say: 'Image' },
+    { name: 'paper-clip', say: 'Attach' },
+    { name: 'desk-printer', say: 'Print' },
+  ] },
+  { id: 'editing', title: 'Editing', items: [
+    { name: 'pencil-line', say: 'Edit' },
+    { name: 'plus-button', say: 'Add' },
+    { name: 'minus-button', say: 'Remove' },
+    { name: 'trash-can', say: 'Delete' },
+    { name: 'undo-arrow', say: 'Undo' },
+    { name: 'redo-arrow', say: 'Redo' },
+    { name: 'refresh-arrows', say: 'Refresh' },
+    { name: 'filter-funnel', say: 'Filter' },
+  ] },
+  { id: 'moving', title: 'Getting around', items: [
+    { name: 'menu-bars', say: 'Menu' },
+    { name: 'more-dots', say: 'More' },
+    { name: 'bullet-list', say: 'List' },
+    { name: 'slider-knobs', say: 'Preferences' },
+    { name: 'link-out', say: 'Open in new tab' },
+    { name: 'grow-corners', say: 'Full screen' },
+    { name: 'info-button', say: 'Info' },
+  ] },
+  { id: 'account', title: 'Account and sharing', items: [
+    { name: 'account-badge', say: 'Account' },
+    { name: 'log-in-arrow', say: 'Log in' },
+    { name: 'log-out-arrow', say: 'Log out' },
+    { name: 'open-padlock', say: 'Unlock' },
+    { name: 'open-eye', say: 'Show' },
+    { name: 'crossed-eye', say: 'Hide' },
+    { name: 'share-nodes', say: 'Share' },
+    { name: 'send-plane', say: 'Send' },
+    { name: 'grocery-cart', say: 'Cart' },
+  ] },
+  { id: 'media', title: 'Sound and video', items: [
+    { name: 'play-button', say: 'Play' },
+    { name: 'pause-button', say: 'Pause' },
+    { name: 'sound-on', say: 'Sound on' },
+    { name: 'sound-off', say: 'Mute' },
+  ] },
+];
+const n = groups.reduce((sum, g) => sum + g.items.length, 0);
+const path = '/ui-icons/';
+const title = "Free hand-drawn UI icons (SVG)";
+const description = `${n} free hand-drawn UI icons: menu, download, share, edit, delete, play, log in and more. Copy the SVG or take all in one ZIP. CC BY 4.0.`;
+const faq = [
+  { q: 'Can I change the colours?', a: 'Yes. Open an icon in the library to recolour it, or change the fill and stroke values in the SVG.' },
+  { q: 'How small can they go?', a: 'They look best at 32 pixels and up. The line is thick and a little rough, so at 16 pixels the details close up.' },
+  { q: 'Which icons are in the set?', a: groups.flatMap((g) => g.items.map((i) => i.say)).join(', ') + '.' },
+  ...iconFaq,
+];
+---
+<Base title={title} description={description} jsonld={iconJsonld(path, title, description, faq)} og="/og/library.png">
+  <IconPage path={path} zip="levni-ui-icons" eyebrow="for buttons, menus and apps" lede="The buttons every app needs, drawn with a thick, wobbly pen. No jokes in this one." groups={groups} faq={faq}>
+    <Fragment slot="title"><span style="white-space: nowrap">Hand-drawn</span> UI icons</Fragment>
+  </IconPage>
+</Base>

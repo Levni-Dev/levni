@@ -1,0 +1,37 @@
+{
+ "name": "menu-bars",
+ "category": "symbols",
+ "tags": [
+  "menu",
+  "hamburger",
+  "navigation",
+  "menü",
+  "gezinme"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "three thick bars, one under the other",
+   "paths": [
+    {
+     "d": "M12 15 L88 14 L88 29 L12 28 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M12 43 L88 42 L88 57 L12 56 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M12 71 L70 70 L70 85 L12 84 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

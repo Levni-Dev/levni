@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="340 76 520 520">
+<defs>
+  <filter id="crayon" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="673" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="wobble"/>
+    <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="10" result="tooth"/>
+    <feDisplacementMap in="w1" in2="tooth" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="w2"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1 0.8" numOctaves="2" seed="16" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.0 2.3" result="speckle"/>
+    <feComposite in="w2" in2="speckle" operator="in" result="inked"/>
+    <!-- ink mottle: faint horizontal streaks where the drum laid down a little less ink, as on a riso print -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.003 0.035" numOctaves="2" seed="34" result="mot"/>
+    <feColorMatrix in="mot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.55 0 0 0 0.74" result="mota"/>
+    <feComposite in="inked" in2="mota" operator="in"/>
+  </filter>
+  <filter id="paper" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="673">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="24" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0.06 0"/>
+  </filter></defs>
+<rect width="1200" height="673" fill="#F4F2EC"/>
+<rect width="1200" height="673" filter="url(#paper)"/>
+<!--levni:body--><g filter="url(#crayon)">
+<g transform="translate(370 106) scale(4.6)"><path d="M18 39 A11 11 0 1 0 18.1 39 Z" fill="#7FA6F2" transform="translate(-0.38 -0.47)"/><path d="M7.8,54.3L8.5,56.4L9.9,58.2L11.6,59.7L13.6,60.8L15.8,61.5L18,61.7L20.3,61.5L22.5,60.8L24.5,59.7L26.3,58.3L27.7,56.5L28.8,54.5L29.4,52.3L29.6,50L29.4,47.8L28.7,45.6L27.7,43.6L26.3,41.8L24.6,40.3L22.6,39.2L20.4,38.6L18.2,38.3L17.9,38.4L15.7,38.6L13.6,39.3L11.6,40.4L9.8,41.8L8.4,43.6L7.3,45.6L6.6,47.8L6.4,50L6.7,52.3L7.4,54.3L9,56.2L9.2,56.1L8.4,53.8L7.9,52L7.7,50L7.9,48L8.4,46.1L9.4,44.2L10.7,42.7L12.2,41.4L14,40.4L16,39.8L18.1,39.6L18,39.7L20.1,39.9L22,40.5L23.8,41.4L25.4,42.7L26.7,44.2L27.7,46L28.3,48L28.5,50L28.3,52.1L27.7,54L26.7,55.8L25.3,57.3L23.8,58.6L22,59.5L20,60.1L18,60.3L16,60.1L14.1,59.6L12.3,58.6L10.7,57.4L9.3,55.9L8,54.2Z" fill="#0A3FB0"/><path d="M50 39 A11 11 0 1 0 50.1 39 Z" fill="#F2C230" transform="translate(-0.03 -0.44)"/><path d="M45.8,60.2L47.8,61.2L50.1,61.5L52.3,61.3L54.5,60.7L56.5,59.6L58.2,58.2L59.7,56.5L60.8,54.5L61.4,52.3L61.7,50L61.5,47.8L60.9,45.6L59.8,43.5L58.4,41.7L56.7,40.2L54.6,39L52.4,38.4L50.2,38.1L49.9,38.2L47.7,38.4L45.5,39.2L43.5,40.3L41.7,41.8L40.3,43.5L39.2,45.6L38.6,47.7L38.4,50L38.6,52.3L39.3,54.5L40.4,56.5L41.9,58.2L43.6,59.5L45.3,61L48.1,60.8L48.1,60.6L45.6,60.3L44.3,58.8L42.7,57.4L41.4,55.8L40.5,54L39.9,52L39.7,50L39.9,48L40.5,46.1L41.5,44.3L42.7,42.7L44.3,41.5L46.1,40.6L48,40L50.1,39.8L50,39.9L52.1,40.1L54,40.7L55.7,41.6L57.3,42.8L58.6,44.3L59.6,46.1L60.2,48L60.4,50L60.2,52L59.7,54L58.7,55.8L57.4,57.4L55.8,58.7L54,59.6L52.1,60.3L50.1,60.5L48,60.4L45.9,60.1Z" fill="#0A3FB0"/><path d="M82 39 A11 11 0 1 0 82.1 39 Z" fill="#F2603F" transform="translate(0.13 -0.60)"/><path d="M92.9,52.2L93.6,50L93.5,47.8L92.9,45.6L91.8,43.5L90.4,41.7L88.6,40.3L86.6,39.2L84.4,38.5L82.2,38.3L81.9,38.4L79.7,38.6L77.6,39.3L75.6,40.4L73.8,41.8L72.3,43.6L71.3,45.6L70.6,47.8L70.4,50L70.6,52.3L71.3,54.5L72.4,56.4L73.9,58.2L75.7,59.6L77.6,60.7L79.8,61.3L82.1,61.6L84.3,61.4L86.5,60.8L88.5,59.7L90.3,58.3L91.7,56.5L92.7,54.5L93.5,52.4L93.5,50L93.3,49.9L92.5,52.2L91.7,54L90.7,55.8L89.4,57.3L87.8,58.6L86,59.6L84.1,60.2L82.1,60.4L80,60.3L78,59.7L76.2,58.7L74.7,57.4L73.4,55.8L72.5,54L71.9,52L71.7,50L71.9,48L72.5,46.1L73.4,44.3L74.7,42.7L76.3,41.4L78,40.4L80,39.8L82.1,39.6L82,39.7L84.1,39.9L86,40.5L87.8,41.5L89.3,42.8L90.6,44.3L91.6,46.1L92.2,48L92.5,50L92.7,52.2Z" fill="#0A3FB0"/></g>
+</g><!--/levni:body-->
+</svg>

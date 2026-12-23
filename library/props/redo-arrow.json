@@ -1,0 +1,31 @@
+{
+ "name": "redo-arrow",
+ "category": "symbols",
+ "tags": [
+  "redo",
+  "again",
+  "forward",
+  "yinele",
+  "ileri al"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "arrow curling forward to the right",
+   "paths": [
+    {
+     "d": "M82 36 L38 36 Q12 38 12 60 Q13 83 38 84 L64 84",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 10
+    },
+    {
+     "d": "M63 14 L86 36 L63 58",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

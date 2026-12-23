@@ -1,0 +1,30 @@
+{
+ "name": "undo-arrow",
+ "category": "symbols",
+ "tags": [
+  "undo",
+  "back",
+  "revert",
+  "geri al"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "arrow curling back to the left",
+   "paths": [
+    {
+     "d": "M18 36 L62 36 Q88 38 88 60 Q87 83 62 84 L36 84",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    },
+    {
+     "d": "M37 14 L14 36 L37 58",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

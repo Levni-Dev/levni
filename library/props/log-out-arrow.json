@@ -1,0 +1,37 @@
+{
+ "name": "log-out-arrow",
+ "category": "symbols",
+ "tags": [
+  "log out",
+  "sign out",
+  "leave",
+  "çıkış",
+  "oturumu kapat"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "arrow going out of a doorway",
+   "paths": [
+    {
+     "d": "M46 12 L12 12 L12 88 L46 88",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M34 50 L90 50",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 10
+    },
+    {
+     "d": "M71 31 L92 50 L71 69",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

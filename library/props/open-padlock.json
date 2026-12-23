@@ -1,0 +1,48 @@
+{
+ "name": "open-padlock",
+ "category": "symbols",
+ "tags": [
+  "unlock",
+  "open",
+  "access",
+  "kilit aç",
+  "erişim"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "padlock with its shackle open",
+   "paths": [
+    {
+     "d": "M28 46 L28 28 Q29 9 46 9 Q61 9 64 24",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M19 48 L85 48 L85 91 L19 91 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M16 46 L82 46 L82 89 L16 89 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M49 63 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 12
+    },
+    {
+     "d": "M49 65 L49 76",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

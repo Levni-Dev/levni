@@ -1,0 +1,43 @@
+{
+ "name": "bullet-list",
+ "category": "symbols",
+ "tags": [
+  "list",
+  "items",
+  "bullets",
+  "liste",
+  "madde"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "three dots, each with a line",
+   "paths": [
+    {
+     "d": "M18 14 A8 8 0 1 0 18.1 14 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M18 42 A8 8 0 1 0 18.1 42 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M18 70 A8 8 0 1 0 18.1 70 Z",
+     "fill": "green",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M38 22 L90 21 M38 50 L90 50 M38 78 L76 78",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

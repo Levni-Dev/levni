@@ -1,0 +1,37 @@
+{
+ "name": "filter-funnel",
+ "category": "symbols",
+ "tags": [
+  "filter",
+  "sort",
+  "funnel",
+  "narrow",
+  "filtre",
+  "süz"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "funnel with a short spout",
+   "paths": [
+    {
+     "d": "M12 17 L94 17 L62 55 L62 85 L46 93 L46 55 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M9 14 L91 14 L59 52 L59 82 L42 90 L42 52 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M26 26 L70 26",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

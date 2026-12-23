@@ -1,0 +1,31 @@
+{
+ "name": "paper-clip",
+ "category": "symbols",
+ "tags": [
+  "attach",
+  "attachment",
+  "file",
+  "ekle",
+  "ataş"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "bent wire paper clip",
+   "paths": [
+    {
+     "d": "M70 32 L38 68 Q30 77 23 70 Q16 63 24 54 L60 15 Q74 3 86 14 Q97 26 85 39 L46 82 Q28 98 12 84",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M70 32 L38 68 Q30 77 23 70 Q16 63 24 54 L60 15 Q74 3 86 14 Q97 26 85 39 L46 82 Q28 98 12 84",
+     "fill": "none",
+     "stroke": "tone",
+     "weight": 4
+    }
+   ]
+  }
+ ]
+}

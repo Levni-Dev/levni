@@ -37,6 +37,7 @@ Install for Claude Code: the plugin (MCP server plus nine skills) with `claude p
 - [Gallery](https://levni.dev/gallery/): every image with the scene that drew it
 - [Library](https://levni.dev/library/): the Levni Folio, 1,600+ drawings searchable in English and Turkish; draw the whole library as ink, 3D, ASCII, dots, dot lines or echo
 - [Free hand-drawn icons](https://levni.dev/hand-drawn-icons/): the everyday icons on one page, copy or download each SVG, or all of them as a ZIP (CC BY 4.0)
+- [Hand-drawn UI icons](https://levni.dev/ui-icons/): 36 basic interface icons (menu, download, share, edit, delete, play), SVG, CC BY 4.0
 - [AI agent icons, no sparkles](https://levni.dev/ai-agent-icons/): 36 AI ideas as plain objects (agent = spy hat, memory = goldfish bowl, hallucination = ghost), SVG, CC BY 4.0
 - [Developer icons](https://levni.dev/developer-icons/): 24 developer ideas as objects (tech debt = wobbly tower, rollback = boomerang), SVG, CC BY 4.0
 - [Startup icons](https://levni.dev/startup-icons/): 24 startup ideas as objects (churn = leaky bucket, valuation = balloon with a price tag), SVG, CC BY 4.0

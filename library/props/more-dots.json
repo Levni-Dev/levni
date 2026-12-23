@@ -1,0 +1,37 @@
+{
+ "name": "more-dots",
+ "category": "symbols",
+ "tags": [
+  "more",
+  "options",
+  "overflow",
+  "daha fazla",
+  "üç nokta"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "three dots in a row",
+   "paths": [
+    {
+     "d": "M18 39 A11 11 0 1 0 18.1 39 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M50 39 A11 11 0 1 0 50.1 39 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M82 39 A11 11 0 1 0 82.1 39 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

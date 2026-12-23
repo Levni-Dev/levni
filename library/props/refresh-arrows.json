@@ -1,0 +1,44 @@
+{
+ "name": "refresh-arrows",
+ "category": "symbols",
+ "tags": [
+  "refresh",
+  "reload",
+  "sync",
+  "update",
+  "yenile",
+  "eşitle"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "two arrows chasing each other in a circle",
+   "paths": [
+    {
+     "d": "M16 46 Q20 16 50 14 Q70 14 81 31",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M84 12 L83 34 L61 33",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M84 54 Q80 84 50 86 Q30 86 19 69",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 9
+    },
+    {
+     "d": "M16 88 L17 66 L39 67",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

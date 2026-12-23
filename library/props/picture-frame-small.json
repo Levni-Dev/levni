@@ -1,0 +1,43 @@
+{
+ "name": "picture-frame-small",
+ "category": "symbols",
+ "tags": [
+  "image",
+  "photo",
+  "gallery",
+  "resim",
+  "görsel",
+  "fotoğraf"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "picture of a hill and a sun",
+   "paths": [
+    {
+     "d": "M9 15 L91 14 L91 85 L9 86 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M13 81 L38 46 L55 66 L68 52 L87 74 L87 81 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M12 80 L38 44 L55 65 L68 51 L88 73",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M68 25 A8 8 0 1 0 68.1 25 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

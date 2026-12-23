@@ -1,0 +1,36 @@
+{
+ "name": "sound-on",
+ "category": "symbols",
+ "tags": [
+  "volume",
+  "audio",
+  "speaker",
+  "ses",
+  "hoparlör"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "speaker with two waves",
+   "paths": [
+    {
+     "d": "M11 38 L29 38 L53 16 L53 88 L29 68 L11 68 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M8 35 L26 35 L50 13 L50 86 L26 65 L8 65 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M63 36 Q73 50 63 64 M76 24 Q94 50 76 76",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

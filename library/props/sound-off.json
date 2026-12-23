@@ -1,0 +1,36 @@
+{
+ "name": "sound-off",
+ "category": "symbols",
+ "tags": [
+  "mute",
+  "silent",
+  "no sound",
+  "sessiz",
+  "sesi kapat"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "speaker with a cross beside it",
+   "paths": [
+    {
+     "d": "M11 38 L29 38 L53 16 L53 88 L29 68 L11 68 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M8 35 L26 35 L50 13 L50 86 L26 65 L8 65 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M66 38 L92 63 M92 38 L66 63",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

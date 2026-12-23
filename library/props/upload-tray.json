@@ -1,0 +1,35 @@
+{
+ "name": "upload-tray",
+ "category": "symbols",
+ "tags": [
+  "upload",
+  "send",
+  "up",
+  "yükle"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "arrow pointing up out of a tray",
+   "paths": [
+    {
+     "d": "M53 11 L77 38 L61 38 L61 68 L45 68 L45 38 L29 38 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M50 8 L74 35 L58 35 L58 65 L42 65 L42 35 L26 35 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M11 60 L11 89 L89 89 L89 60",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    }
+   ]
+  }
+ ]
+}

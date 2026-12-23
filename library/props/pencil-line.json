@@ -1,0 +1,48 @@
+{
+ "name": "pencil-line",
+ "category": "symbols",
+ "tags": [
+  "edit",
+  "write",
+  "rename",
+  "düzenle",
+  "yaz"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "pencil writing a line",
+   "paths": [
+    {
+     "d": "M23 62 L70 13 L88 30 L41 80 L20 85 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M20 60 L67 10 L86 28 L38 78 L16 83 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M57 21 L75 39",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M20 61 L38 77",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M48 90 L90 89",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

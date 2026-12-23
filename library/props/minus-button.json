@@ -1,0 +1,37 @@
+{
+ "name": "minus-button",
+ "category": "symbols",
+ "tags": [
+  "remove",
+  "less",
+  "subtract",
+  "çıkar",
+  "azalt",
+  "eksi"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "square button with a minus",
+   "paths": [
+    {
+     "d": "M15 15 L92 15 L92 91 L15 91 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M12 11 L89 12 L88 88 L11 88 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M30 50 L70 50",
+     "fill": "none",
+     "stroke": "white",
+     "weight": 10
+    }
+   ]
+  }
+ ]
+}

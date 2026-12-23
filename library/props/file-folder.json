@@ -1,0 +1,42 @@
+{
+ "name": "file-folder",
+ "category": "symbols",
+ "tags": [
+  "folder",
+  "directory",
+  "files",
+  "klasör",
+  "dosya"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "folder with a tab and a sheet sticking out",
+   "paths": [
+    {
+     "d": "M26 34 L26 14 L74 12 L74 34",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M36 24 L62 23",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M11 28 L38 28 L46 38 L93 38 L91 87 L13 87 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M8 26 L35 26 L43 36 L91 36 L88 85 L10 85 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

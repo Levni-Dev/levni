@@ -1,0 +1,54 @@
+{
+ "name": "desk-printer",
+ "category": "symbols",
+ "tags": [
+  "print",
+  "paper",
+  "office",
+  "yazdır",
+  "yazıcı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "printer with a sheet coming out",
+   "paths": [
+    {
+     "d": "M27 36 L27 10 L73 10 L73 36",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M12 39 L94 39 L94 75 L12 75 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M9 36 L91 36 L91 73 L9 73 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M27 58 L73 58 L73 91 L27 91 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M38 70 L62 70 M38 80 L56 80",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M79 47 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

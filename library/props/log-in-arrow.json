@@ -1,0 +1,37 @@
+{
+ "name": "log-in-arrow",
+ "category": "symbols",
+ "tags": [
+  "log in",
+  "sign in",
+  "enter",
+  "giriş",
+  "oturum aç"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "arrow going into a doorway",
+   "paths": [
+    {
+     "d": "M52 12 L88 12 L88 88 L52 88",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M8 50 L62 50",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    },
+    {
+     "d": "M44 31 L64 50 L44 69",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    }
+   ]
+  }
+ ]
+}

@@ -12,7 +12,7 @@ for (const { name } of items) {
 }
 const title = (i: Icon) => i.say || human(i.name);
 const file = (i: Icon) => (i.say || i.name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const PAGES = [['/hand-drawn-icons/', 'Everyday icons'], ['/ai-agent-icons/', 'AI agent icons'], ['/developer-icons/', 'Developer icons'], ['/startup-icons/', 'Startup icons']].filter(([p]) => p !== path);
+const PAGES = [['/hand-drawn-icons/', 'Everyday icons'], ['/ui-icons/', 'UI icons'], ['/ai-agent-icons/', 'AI agent icons'], ['/developer-icons/', 'Developer icons'], ['/startup-icons/', 'Startup icons']].filter(([p]) => p !== path);
 ---
 <header class="wrap brand-hero">
   <p class="eyebrow">{n} icons · {eyebrow}</p>

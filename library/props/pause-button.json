@@ -1,0 +1,42 @@
+{
+ "name": "pause-button",
+ "category": "symbols",
+ "tags": [
+  "pause",
+  "stop",
+  "wait",
+  "duraklat",
+  "durdur"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "round button with two bars",
+   "paths": [
+    {
+     "d": "M53 13 A40 40 0 1 0 53.1 13 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M50 10 A40 40 0 1 0 50.1 10 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M36 33 L45 33 L45 67 L36 67 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M55 33 L64 33 L64 67 L55 67 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}
