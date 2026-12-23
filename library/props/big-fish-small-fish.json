@@ -1,0 +1,55 @@
+{
+ "name": "big-fish-small-fish",
+ "category": "nature",
+ "tags": [
+  "acquisition",
+  "acquired",
+  "merger",
+  "buyout",
+  "satın alma",
+  "balık"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "big fish about to swallow a small one",
+   "paths": [
+    {
+     "d": "M35 36 Q56 16 76 42 L95 28 L93 78 L76 62 Q56 88 33 70 L48 54 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M32 34 Q53 13 73 40 L92 26 L90 75 L73 59 Q53 85 30 67 L45 51 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M52 37 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M62 44 Q68 51 62 58",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M5 51 Q13 41 22 50 L30 43 L30 60 L22 53 Q13 61 5 51 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M12 49 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    }
+   ]
+  }
+ ]
+}

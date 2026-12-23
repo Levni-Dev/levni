@@ -1,0 +1,67 @@
+{
+ "name": "low-hanging-apple",
+ "category": "nature",
+ "tags": [
+  "low-hanging fruit",
+  "easy win",
+  "quick win",
+  "apple",
+  "kolay kazanç",
+  "elma"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "apple on a drooping branch, almost touching the grass",
+   "paths": [
+    {
+     "d": "M4 12 Q44 8 60 42",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M36 16 Q44 2 62 8 Q56 24 36 16 Z",
+     "fill": "green",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M20 12 Q22 28 36 30 Q38 16 20 12 Z",
+     "fill": "green",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M64 47 Q86 38 88 60 Q86 84 72 83 Q64 80 56 83 Q42 84 40 62 Q42 40 64 47 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M61 45 Q83 36 85 58 Q83 82 69 81 Q61 78 53 81 Q39 82 37 60 Q39 38 61 45 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M46 60 Q46 53 51 51",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M6 91 L94 91",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M14 88 L11 77 M22 88 L24 75 M30 88 L28 79 M91 88 L93 77",
+     "fill": "none",
+     "stroke": "green",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

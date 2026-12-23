@@ -1,0 +1,54 @@
+{
+ "name": "burning-banknote",
+ "category": "money",
+ "tags": [
+  "burn rate",
+  "cash",
+  "spend",
+  "fire",
+  "yakma hızı",
+  "para"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "banknote with one corner on fire",
+   "paths": [
+    {
+     "d": "M9 47 L83 47 L83 87 L9 87 Z",
+     "fill": "green",
+     "stroke": "none"
+    },
+    {
+     "d": "M6 44 L80 44 L80 84 L6 84 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M40 54 A10 10 0 1 0 40.1 54 Z",
+     "fill": "paper",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M16 54 L22 54 M16 74 L22 74 M62 74 L70 74",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M74 8 Q96 28 92 46 Q88 60 74 60 Q56 58 57 42 Q58 32 66 28 Q72 20 74 8 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M75 32 Q84 42 82 49 Q79 55 74 55 Q66 53 68 45 Q71 40 75 32 Z",
+     "fill": "coral",
+     "stroke": "none"
+    }
+   ]
+  }
+ ]
+}

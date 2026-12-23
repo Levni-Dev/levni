@@ -1,0 +1,67 @@
+{
+ "name": "leaky-bucket",
+ "category": "home",
+ "tags": [
+  "churn",
+  "leak",
+  "bucket",
+  "retention",
+  "kova",
+  "kayıp müşteri"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "bucket with water running out of two holes",
+   "paths": [
+    {
+     "d": "M18 28 Q48 -14 74 28",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M15 30 L79 30 L71 90 L25 90 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M12 27 L76 27 L68 87 L22 87 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M12 38 L75 38",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M62 48 Q90 46 95 84 L83 84 Q80 62 62 60 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M34 64 Q48 64 48 94 L37 94 Q38 76 32 74 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M62 54 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 11
+    },
+    {
+     "d": "M33 69 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 11
+    }
+   ]
+  }
+ ]
+}

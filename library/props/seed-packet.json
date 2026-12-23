@@ -1,0 +1,79 @@
+{
+ "name": "seed-packet",
+ "category": "nature",
+ "tags": [
+  "seed round",
+  "seed",
+  "funding",
+  "garden",
+  "tohum",
+  "yatırım"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "paper seed packet with a sprout on it and a few seeds",
+   "paths": [
+    {
+     "d": "M23 13 L75 13 L75 91 L23 91 Z",
+     "fill": "tone-mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M20 10 L72 10 L72 88 L20 88 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M20 24 L72 24",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M46 76 L46 48",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M46 54 Q26 54 26 36 Q44 36 46 54 Z",
+     "fill": "green",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M46 48 Q47 32 65 32 Q65 48 46 48 Z",
+     "fill": "green",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M34 78 L58 78",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M84 84 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M93 76 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M92 90 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

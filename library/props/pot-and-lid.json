@@ -1,0 +1,56 @@
+{
+ "name": "pot-and-lid",
+ "category": "food",
+ "tags": [
+  "product-market fit",
+  "pmf",
+  "match",
+  "pot",
+  "tencere",
+  "kapak",
+  "uyum"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "cooking pot with its lid just above it",
+   "paths": [
+    {
+     "d": "M21 50 L85 50 L83 82 Q80 90 72 90 L34 90 Q24 90 23 82 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M18 48 L82 48 L80 80 Q78 88 70 88 L30 88 Q22 88 20 80 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M18 56 Q4 54 5 64 Q8 72 19 70 M82 56 Q96 54 95 64 Q92 72 81 70",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M16 35 Q22 16 50 16 Q78 16 84 35 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M44 15 L44 7 L56 7 L56 15",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M32 28 Q36 24 42 23",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "name": "strap-boot",
+ "category": "home",
+ "tags": [
+  "bootstrapped",
+  "self-funded",
+  "boots",
+  "bot",
+  "kendi parasıyla"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "tall boot with a big pull strap at the back",
+   "paths": [
+    {
+     "d": "M33 15 L65 15 L65 53 Q93 58 95 86 L31 86 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M30 12 L62 12 L62 51 Q90 55 92 84 L28 84 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M27 89 L94 89",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 10
+    },
+    {
+     "d": "M30 14 Q10 8 12 26 Q14 38 30 34",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M46 26 L62 26 M46 38 L62 38 M48 50 L62 50",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M70 84 Q70 72 80 64",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

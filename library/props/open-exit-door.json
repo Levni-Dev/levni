@@ -1,0 +1,61 @@
+{
+ "name": "open-exit-door",
+ "category": "home",
+ "tags": [
+  "exit",
+  "ipo",
+  "sale",
+  "door",
+  "çıkış",
+  "kapı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "open door with an arrow going out",
+   "paths": [
+    {
+     "d": "M22 88 L22 8 L70 8 L70 88",
+     "fill": "tone-mustard",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M25 11 L49 22 L49 96 L25 90 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M22 8 L46 19 L46 94 L22 88 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M39 56 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M58 48 L94 48",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M81 35 L95 48 L81 61",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M70 88 L88 88",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    }
+   ]
+  }
+ ]
+}

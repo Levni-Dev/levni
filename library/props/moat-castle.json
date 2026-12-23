@@ -1,0 +1,56 @@
+{
+ "name": "moat-castle",
+ "category": "places",
+ "tags": [
+  "moat",
+  "defensible",
+  "castle",
+  "advantage",
+  "kale",
+  "hendek"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "small castle with water all around it",
+   "paths": [
+    {
+     "d": "M4 76 Q10 58 50 58 Q90 58 96 76 Q88 94 50 94 Q12 94 4 76 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M27 74 L27 24 L36 24 L36 32 L45 32 L45 24 L55 24 L55 32 L64 32 L64 24 L73 24 L73 74 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M42 74 L42 58 Q50 46 58 58 L58 74 Z",
+     "fill": "ink",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M50 24 L50 5",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M50 5 L66 10 L50 15 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M14 78 L22 78 M34 86 L46 86 M78 78 L86 78 M60 86 L70 86",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

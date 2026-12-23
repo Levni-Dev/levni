@@ -1,0 +1,73 @@
+{
+ "name": "ramen-noodles",
+ "category": "food",
+ "tags": [
+  "ramen profitable",
+  "ramen",
+  "noodles",
+  "frugal",
+  "erişte",
+  "kârlı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "bowl of ramen with half an egg and chopsticks",
+   "paths": [
+    {
+     "d": "M58 42 L94 14 M64 46 L97 22",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M11 52 L93 52 Q88 86 52 88 Q16 86 11 52 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M10 50 Q24 34 50 36 Q76 34 90 50 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M34 36 A9 9 0 1 0 34.1 36 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M34 46 h.1",
+     "fill": "none",
+     "stroke": "mustard",
+     "weight": 8
+    },
+    {
+     "d": "M50 48 Q54 40 58 48 Q62 54 66 46",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M7 51 L91 51 Q86 84 50 86 Q14 84 7 51 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M34 90 L66 90",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M28 26 Q22 18 28 10 M44 24 Q38 16 44 8",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

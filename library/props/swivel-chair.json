@@ -1,0 +1,73 @@
+{
+ "name": "swivel-chair",
+ "category": "home",
+ "tags": [
+  "pivot",
+  "turn",
+  "office chair",
+  "change",
+  "döner sandalye",
+  "dönüş"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "office chair on wheels with a turning arrow",
+   "paths": [
+    {
+     "d": "M35 12 Q51 6 67 12 L65 46 L38 46 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M32 10 Q48 4 64 10 L62 44 L35 44 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M22 52 L74 52 L72 63 L24 63 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M48 64 L48 80 M48 78 L24 86 M48 78 L72 86 M48 78 L48 88",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M23 91 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M48 93 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M73 91 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M80 22 Q98 42 82 66",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M95 62 L81 68 L79 53",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

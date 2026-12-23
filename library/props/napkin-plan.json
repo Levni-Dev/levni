@@ -1,0 +1,61 @@
+{
+ "name": "napkin-plan",
+ "category": "home",
+ "tags": [
+  "business plan",
+  "idea",
+  "sketch",
+  "napkin",
+  "peçete",
+  "iş planı"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "paper napkin with a small chart and a coffee ring",
+   "paths": [
+    {
+     "d": "M17 18 L88 13 L93 85 L21 91 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M13 15 L84 10 L89 82 L17 88 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M22 24 L30 23 M38 23 L46 22 M54 21 L62 21 M70 20 L76 20",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 4
+    },
+    {
+     "d": "M68 54 A11 11 0 1 0 68.1 54 Z",
+     "fill": "none",
+     "stroke": "mustard",
+     "weight": 5
+    },
+    {
+     "d": "M28 38 L30 74 L54 72",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M34 66 L44 54 L52 58 L70 36",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 7
+    },
+    {
+     "d": "M58 35 L71 34 L71 47",
+     "fill": "none",
+     "stroke": "coral",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

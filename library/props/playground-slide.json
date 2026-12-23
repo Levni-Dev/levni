@@ -1,0 +1,43 @@
+{
+ "name": "playground-slide",
+ "category": "sport",
+ "tags": [
+  "down round",
+  "down",
+  "slide",
+  "lower valuation",
+  "kaydırak",
+  "düşüş"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "playground slide with a ladder",
+   "paths": [
+    {
+     "d": "M14 90 L24 16 M34 90 L40 16",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M21 34 L38 34 M19 50 L36 50 M17 66 L35 66 M15 81 L34 81",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M43 22 Q60 24 68 52 Q75 78 97 80 L97 91 Q66 92 57 60 Q52 38 43 36 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M22 17 L41 18 Q58 21 65 49 Q72 76 94 78 L94 89 Q64 90 54 58 Q49 35 40 34",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

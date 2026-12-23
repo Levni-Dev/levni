@@ -1,0 +1,67 @@
+{
+ "name": "waistcoat",
+ "category": "home",
+ "tags": [
+  "vesting",
+  "equity",
+  "vest",
+  "four years",
+  "yelek",
+  "hak ediş"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "waistcoat with four buttons and two pockets",
+   "paths": [
+    {
+     "d": "M25 14 L39 12 L53 42 L67 12 L81 14 Q78 36 90 46 L87 82 L67 93 L53 81 L39 93 L19 82 L16 46 Q30 36 25 14 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M22 11 L36 9 L50 40 L64 9 L78 11 Q74 34 86 44 L84 80 L64 91 L50 79 L36 91 L16 80 L14 44 Q26 34 22 11 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M50 40 L50 79",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M56 48 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M56 57 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M56 66 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M56 75 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M24 62 L38 64 M64 64 L78 62",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

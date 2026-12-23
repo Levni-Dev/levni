@@ -1,0 +1,53 @@
+---
+// /startup-icons/: startup words as things you can see. `say` is the idea, `name` the drawing in the library.
+import Base from '../layouts/Base.astro';
+import IconPage from '../components/IconPage.astro';
+import { iconFaq, iconJsonld } from '../lib/icon-pages';
+
+const groups = [
+  { id: "money", title: "Raising money", items: [
+    { name: 'seed-packet', say: 'Seed round', why: "Add water. Wait seven years." },
+    { name: 'winged-wallet', say: 'Angel investor', why: "Appears once. Asks about traction." },
+    { name: 'price-tag-balloon', say: 'Valuation', why: "Mostly air." },
+    { name: 'sliced-pie', say: 'Cap table', why: "There was more pie yesterday." },
+    { name: 'fine-tooth-comb', say: 'Due diligence', why: "They found the spreadsheet." },
+    { name: 'waistcoat', say: 'Vesting', why: "Looks better after four years." },
+    { name: 'playground-slide', say: 'Down round', why: "Whee." },
+    { name: 'strap-boot', say: 'Bootstrapped', why: "No investors. Good boots." },
+  ] },
+  { id: "build", title: "Finding your way", items: [
+    { name: 'napkin-plan', say: 'Business plan', why: "The coffee ring is the best part." },
+    { name: 'salt-and-pepper', say: 'Co-founders', why: "Better together. Not the same." },
+    { name: 'periscope-up', say: 'Stealth mode', why: "Nobody has noticed. Nobody at all." },
+    { name: 'swivel-chair', say: 'Pivot', why: "Same chair, new direction." },
+    { name: 'pot-and-lid', say: 'Product-market fit', why: "Every pot finds its lid." },
+    { name: 'low-hanging-apple', say: 'Low-hanging fruit', why: "Everyone has seen it." },
+    { name: 'frozen-envelope', say: 'Cold email', why: "Just bumping this up." },
+    { name: 'moat-castle', say: 'Moat', why: "It is a puddle, but it is ours." },
+  ] },
+  { id: "numbers", title: "Numbers and endings", items: [
+    { name: 'short-runway', say: 'Runway', why: "Shorter than it looks." },
+    { name: 'burning-banknote', say: 'Burn rate', why: "At least it is warm." },
+    { name: 'leaky-bucket', say: 'Churn', why: "Pour faster." },
+    { name: 'hockey-stick', say: 'Hockey-stick growth', why: "Flat, flat, flat, and then the slide deck." },
+    { name: 'ramen-noodles', say: 'Ramen profitable', why: "With an egg, on good months." },
+    { name: 'unicorn-head', say: 'Unicorn', why: "Everyone knows someone who saw one." },
+    { name: 'big-fish-small-fish', say: 'Acquisition', why: "We are excited to announce…" },
+    { name: 'open-exit-door', say: 'Exit', why: "Mind the step." },
+  ] },
+];
+const n = groups.reduce((sum, g) => sum + g.items.length, 0);
+const path = '/startup-icons/';
+const title = "Free startup icons, hand-drawn (SVG)";
+const description = `${n} free startup icons for pitch decks and posts: runway, burn rate, pivot, unicorn, cap table, moat. Hand-inked SVG, one ZIP, CC BY 4.0.`;
+const faq = [
+  { q: 'Can I use them in a pitch deck?', a: 'Yes, in decks, posts and products, paid ones too. They are CC BY 4.0, so credit Ortak Alan somewhere, for example on the last slide.' },
+  { q: 'Which ideas have an icon?', a: groups.flatMap((g) => g.items.map((i) => i.say)).join(', ') + '.' },
+  ...iconFaq,
+];
+---
+<Base title={title} description={description} jsonld={iconJsonld(path, title, description, faq)} og="/og/library.png">
+  <IconPage path={path} zip="levni-startup-icons" eyebrow="for pitch decks and posts" lede="Churn is a leaky bucket. Vesting is a vest. A valuation is a balloon with a price tag." groups={groups} faq={faq}>
+    <Fragment slot="title">Startup icons</Fragment>
+  </IconPage>
+</Base>

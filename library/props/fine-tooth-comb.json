@@ -1,0 +1,49 @@
+{
+ "name": "fine-tooth-comb",
+ "category": "home",
+ "tags": [
+  "due diligence",
+  "audit",
+  "check",
+  "comb",
+  "tarak",
+  "inceleme"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "long comb with fine teeth",
+   "paths": [
+    {
+     "d": "M 9 22 L 97 22 L 97 43 L 9 43 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M 6 19 L 94 19 L 94 67 L 85 67 L 85 39 L 79 39 L 79 63 L 74 63 L 74 39 L 69 39 L 69 63 L 64 63 L 64 39 L 59 39 L 59 63 L 54 63 L 54 39 L 49 39 L 49 63 L 44 63 L 44 39 L 39 39 L 39 63 L 34 63 L 34 39 L 29 39 L 29 63 L 24 63 L 24 39 L 15 39 L 15 67 L 6 67 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M 16 29 L 40 29",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M 64 75 h .1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M 72 80 h .1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "name": "hockey-stick",
+ "category": "sport",
+ "tags": [
+  "hockey-stick growth",
+  "growth",
+  "curve",
+  "up and to the right",
+  "hokey sopası",
+  "büyüme"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "hockey stick lying like a growth curve, with a puck",
+   "paths": [
+    {
+     "d": "M81 9 L94 15 L61 79 Q56 90 45 90 L12 89 L12 76 L40 75 Q46 74 49 68 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M78 6 L91 12 L58 76 Q53 87 42 87 L9 86 L9 73 L37 72 Q43 71 46 65 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M20 74 L20 86 M31 73 L31 86",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M72 20 L83 26 M67 30 L78 36",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M70 80 Q81 74 92 80 L92 88 Q81 94 70 88 Z",
+     "fill": "ink",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

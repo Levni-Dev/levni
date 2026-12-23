@@ -1,0 +1,54 @@
+{
+ "name": "unicorn-head",
+ "category": "nature",
+ "tags": [
+  "billion",
+  "valuation",
+  "horse",
+  "myth",
+  "tek boynuzlu at"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "unicorn head from the side with a coral mane",
+   "paths": [
+    {
+     "d": "M27 92 L31 52 Q33 28 53 26 Q74 34 88 58 Q92 70 82 71 Q72 72 64 63 L66 92 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M62 25 L88 4 L72 34 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M24 90 L28 50 Q30 26 50 24 L53 12 L61 27 Q74 36 86 56 Q90 67 80 69 Q70 70 61 61 Q58 66 59 74 L63 90 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M51 22 Q28 16 24 38 Q10 42 17 56 Q6 66 14 78 Q10 86 16 91 L27 91 L31 54 Q34 36 51 22 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M62 44 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M80 59 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

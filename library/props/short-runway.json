@@ -1,0 +1,55 @@
+{
+ "name": "short-runway",
+ "category": "places",
+ "tags": [
+  "runway",
+  "cash",
+  "months left",
+  "airport",
+  "pist",
+  "nakit"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "short runway in perspective with a plane above it",
+   "paths": [
+    {
+     "d": "M37 43 L69 43 L95 91 L13 91 Z",
+     "fill": "tone",
+     "stroke": "none"
+    },
+    {
+     "d": "M34 40 L66 40 L92 88 L8 88 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M50 47 L50 53 M50 61 L50 68 M50 76 L50 84",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M16 24 L84 24",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M50 15 A8 8 0 1 0 50.1 15 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M50 14 L50 5 M41 7 L59 7",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

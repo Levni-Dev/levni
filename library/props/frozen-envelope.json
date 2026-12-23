@@ -1,0 +1,44 @@
+{
+ "name": "frozen-envelope",
+ "category": "tech",
+ "tags": [
+  "cold email",
+  "outreach",
+  "sales",
+  "ice",
+  "soğuk e-posta",
+  "zarf"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "envelope with snow on top and icicles below",
+   "paths": [
+    {
+     "d": "M12 62 L88 62 L82 88 L74 68 L66 80 L58 68 L48 94 L40 68 L30 82 L24 68 L17 78 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M8 22 L92 22 L92 68 L8 68 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M9 24 L50 52 L91 24",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M5 23 Q8 10 24 14 Q36 4 50 12 Q64 4 76 13 Q92 9 95 23 Q84 30 74 22 Q62 30 50 23 Q38 31 26 22 Q14 30 5 23 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

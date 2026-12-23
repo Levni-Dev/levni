@@ -1,0 +1,67 @@
+{
+ "name": "winged-wallet",
+ "category": "money",
+ "tags": [
+  "angel investor",
+  "angel",
+  "wallet",
+  "wings",
+  "melek yatırımcı",
+  "cüzdan"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "wallet with two wings and a halo",
+   "paths": [
+    {
+     "d": "M27 54 Q2 54 4 24 Q22 24 30 44 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M73 54 Q98 54 96 24 Q78 24 70 44 Z",
+     "fill": "white",
+     "stroke": "ink",
+     "weight": 7
+    },
+    {
+     "d": "M12 34 L24 46 M88 34 L76 46",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M27 45 L79 45 L79 87 L27 87 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M24 42 L76 42 L76 84 L24 84 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M56 56 L77 56 L77 70 L56 70 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M64 63 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M32 18 Q50 8 68 18 Q50 28 32 18 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

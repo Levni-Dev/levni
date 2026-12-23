@@ -1,0 +1,67 @@
+{
+ "name": "sliced-pie",
+ "category": "food",
+ "tags": [
+  "cap table",
+  "equity",
+  "shares",
+  "slice",
+  "hisse",
+  "turta"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "round pie with one slice pulled out",
+   "paths": [
+    {
+     "d": "M48 57 L48 21 A36 36 0 1 0 84 57 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M45 54 L45 18 A36 36 0 1 0 81 54 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M45 54 L20 80 M45 54 L70 80 M45 54 L10 48",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M57 42 L57 7 Q90 9 92 42 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M68 28 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M78 34 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M28 40 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M46 74 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}

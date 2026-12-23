@@ -1,0 +1,61 @@
+{
+ "name": "price-tag-balloon",
+ "category": "money",
+ "tags": [
+  "valuation",
+  "balloon",
+  "price",
+  "inflated",
+  "değerleme",
+  "balon"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "big balloon with a price tag on its string",
+   "paths": [
+    {
+     "d": "M54 7 Q86 10 84 36 Q78 56 54 62 Q30 56 25 36 Q24 10 54 7 Z",
+     "fill": "coral",
+     "stroke": "none"
+    },
+    {
+     "d": "M50 5 Q82 7 80 34 Q74 54 50 60 Q26 54 21 34 Q20 7 50 5 Z",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M44 66 L50 60 L56 66 Z",
+     "fill": "coral",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M50 67 Q44 72 50 79",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M32 30 Q33 20 42 16",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M36 80 L64 80 L74 88 L64 96 L36 96 Z",
+     "fill": "mustard",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M64 88 h.1",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

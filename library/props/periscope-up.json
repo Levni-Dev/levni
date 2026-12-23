@@ -1,0 +1,55 @@
+{
+ "name": "periscope-up",
+ "category": "places",
+ "tags": [
+  "stealth mode",
+  "secret",
+  "submarine",
+  "periscope",
+  "gizli",
+  "periskop"
+ ],
+ "author": "Ortak Alan (AI-assisted, directed and checked)",
+ "variants": [
+  {
+   "note": "periscope sticking out of the water",
+   "paths": [
+    {
+     "d": "M38 78 L38 36 Q38 14 60 14 L78 14 L78 38 L62 38 L62 78 Z",
+     "fill": "mustard",
+     "stroke": "none"
+    },
+    {
+     "d": "M35 78 L35 34 Q35 11 58 11 L74 11 L74 36 L59 36 L59 78",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 9
+    },
+    {
+     "d": "M75 7 Q86 23 75 40 Q67 23 75 7 Z",
+     "fill": "tone",
+     "stroke": "ink",
+     "weight": 6
+    },
+    {
+     "d": "M36 60 L58 60",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 5
+    },
+    {
+     "d": "M4 80 Q14 72 26 80 Q38 88 50 80 Q62 72 74 80 Q86 88 96 80",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 8
+    },
+    {
+     "d": "M20 93 Q30 87 40 93 M60 93 Q70 87 80 93",
+     "fill": "none",
+     "stroke": "ink",
+     "weight": 6
+    }
+   ]
+  }
+ ]
+}
