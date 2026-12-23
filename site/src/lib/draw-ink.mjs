@@ -259,3 +259,19 @@ export function fewer(stroke, slack = 2.5) {
   }
   return stroke.filter((_, i) => keep.has(i));
 }
+
+/** A drawing as points in a box of its own size, so a small one and a big one can be compared. */
+function cloud(strokes, most = 120) {
+  const p = strokes.flatMap((s) => (s.length > 1 ? resample(s) : s)), at = (i) => p.map((q) => q[i]);
+  const x = Math.min(...at(0)), y = Math.min(...at(1)), w = Math.max(...at(0)) - x, h = Math.max(...at(1)) - y, span = Math.max(w, h) || 1;
+  const every = Math.max(1, p.length / most);
+  return Array.from({ length: Math.min(p.length, most) }, (_, i) => p[Math.floor(i * every)]).map((q) => [(q[0] - x - w / 2) / span, (q[1] - y - h / 2) / span]);
+}
+const reach = (a, b) => a.reduce((sum, p) => sum + Math.min(...b.map((q) => dist(p, q))), 0) / a.length;
+
+/** For many drawings of one thing: how far each is from the rest, 0 for "just like them". The lowest is the crowd's own pick. */
+export function oddness(drawings) {
+  const all = drawings.map((d) => cloud(d)), step = Math.max(1, all.length / 60); // a big crowd is asked by sample
+  const some = Array.from({ length: Math.min(all.length, 60) }, (_, i) => Math.floor(i * step));
+  return all.map((a, i) => { const others = some.filter((j) => j !== i); return others.length ? others.reduce((sum, j) => sum + (reach(a, all[j]) + reach(all[j], a)) / 2, 0) / others.length : 0; });
+}

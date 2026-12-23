@@ -7,12 +7,12 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { PACKS } from '../data/draw-packs';
-import { EASY, THEMES, wordsOf } from '../data/draw-words';
+import { EASY, FIRST, THEMES, wordsOf } from '../data/draw-words';
 import props from '../data/props.json';
 
 // a word that is also in the Levni library gets a peek at that drawing
 const known = new Set(props.map((p) => p.name).filter((n) => n !== 'mouse' && n !== 'bolt')); // those two are a computer mouse and lightning
-const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id), easy: EASY.has(w.id) })) }));
+const themes = THEMES.map((t) => ({ id: t.id, title: t.title, color: t.color, lines: t.lines, items: wordsOf(t).map((w) => ({ ...w, pic: known.has(w.id), easy: EASY.has(w.id), first: FIRST.has(w.id) })) }));
 const count = [...PACKS, ...themes].reduce((n, p) => n + p.items.length, 0).toLocaleString('en');
 
 import { COLORS } from '../lib/draw-ink.mjs';
@@ -31,7 +31,7 @@ const LOOKS = [
       <div class="side">
         <a class="brand" href="/" aria-label="Levni home: an open design studio for AI agents"><Logo size={34} /><b>levni</b><span>The open design studio<br />for AI agents</span></a>
         <h1 tabindex="-1">Draw your icons. <em>Your way.</em></h1>
-        <p class="lede">{count} things to draw. Start with one. <span data-crowd></span></p>
+        <p class="lede">Same words for everyone. Nobody draws them the same. <span data-crowd></span></p>
         <div class="scan"><div id="di-qr"></div><p><b>Your turn.<br />On your phone.</b><span id="di-url"></span></p></div>
         <fieldset class="pick">
           <legend>Send your phone to</legend>
@@ -200,8 +200,8 @@ const LOOKS = [
     </section>
 
     <section class="set" id="view-people" hidden>
-      <p class="back"><button type="button" data-back>← Sets</button><button type="button" class="main" data-more>Draw three →</button></p>
-      <h1 tabindex="-1" id="di-people-title"><em>People</em> drew this.</h1>
+      <p class="back"><button type="button" data-back>← Sets</button><button type="button" id="di-things" hidden>← All things</button><button type="button" class="main" data-more>Draw three →</button></p>
+      <h1 tabindex="-1" id="di-people-title"></h1>
       <p class="lede" id="di-people-line"></p>
       <button type="button" class="main wide" id="di-zip-people">Get the whole set</button>
       <p class="note" id="di-people-note" role="status"></p>
@@ -227,7 +227,7 @@ const LOOKS = [
   type Pen = number[]; // [thickness, line colour, fill colour], see draw-ink.mjs
   const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
   const root = $('di');
-  type Item = DrawItem & { of: string; pic?: boolean; easy?: boolean }; // `of`: the set or theme its drawing is saved with
+  type Item = DrawItem & { of: string; pic?: boolean; easy?: boolean; first?: boolean }; // `of`: the set or theme its drawing is saved with
   type Pack = Omit<DrawPack, 'items'> & { items: Item[]; dealt?: boolean };
   const packs: Pack[] = JSON.parse(root.dataset.packs!).map((p: DrawPack) => ({ ...p, items: p.items.map((it) => ({ ...it, of: p.id })) }));
   const themes: Pack[] = JSON.parse(root.dataset.themes!).map((t: any) => ({
@@ -263,15 +263,14 @@ const LOOKS = [
   const has = (it: Item) => !!all[it.of][it.id];
   const tally = (p: Pack) => p.items.filter(has).length;
   const drawnSoFar = () => everything.reduce((n, p) => n + tally(p), 0);
-  const COUNT = everything.reduce((n, p) => n + p.items.length, 0);
 
   // Themes and the mix are dealt nine words at a time. The hand is remembered, so a reload does not change it.
   const hands: Record<string, string[]> = read('levni-draw-hands', {});
   const pileOf = (id: string) => (id === 'mix' ? themes.flatMap((t) => t.items) : themes.find((t) => t.id === id)!.items);
-  /** At random, but the easy words go first: nobody should meet "platypus" before "fish". */
+  /** At random, but the shared first words come first, then the easy ones: nobody should meet "platypus" before "fish". */
   const pick = (from: Item[], n: number) => {
     const out: Item[] = [];
-    for (const rest of [from.filter((it) => it.easy), from.filter((it) => !it.easy)]) {
+    for (const rest of [from.filter((it) => it.first), from.filter((it) => it.easy && !it.first), from.filter((it) => !it.easy && !it.first)]) {
       while (out.length < n && rest.length) out.push(...rest.splice(Math.floor(Math.random() * rest.length), 1));
     }
     return out;
@@ -520,12 +519,12 @@ const LOOKS = [
   // they are the only way to say "that one is mine", to show it or to take it off again.
   type Drawing = { id: number; item: string; strokes: Stroke[]; pens?: Pen[] };
   type Receipt = { id: number; receipt: string };
-  let people: Drawing[] = [], peopleTotal = 0;
+  type Thing = Drawing & { n: number; face: number }; // one drawing to stand for all versions of a thing
+  let people: Thing[] = [], peopleTotal = 0, versions: Drawing[] = [];
   const receipts: Record<string, Receipt> = read('levni-draw-receipts', {});
   // A yes from before the set was open (levni-draw-joined) was a yes to showing them, not to giving them away: we ask again.
   let joined = read('levni-draw-open', false) === true;
   const forWall = () => shown().filter((it) => !packs.some((p) => p.place && p.id === it.of) && !receipts[key(it)]);
-  const mineOn = () => { const ids = new Set(Object.values(receipts).map((x) => x.id)); return people.filter((d) => ids.has(d.id)).length; };
   let sending = false;
   function paintJoin(text = '') {
     const sent = Object.keys(receipts).length;
@@ -558,8 +557,6 @@ const LOOKS = [
         if (!r.ok) throw new Error(String(r.status));
       }
     } catch { return paintJoin('Could not take them off. Try again.'); }
-    const gone = new Set(off.map(([, x]) => x.id));
-    people = people.filter((d) => !gone.has(d.id));
     off.forEach(([k]) => delete receipts[k]);
     joined = false;
     write('levni-draw-receipts', receipts);
@@ -568,18 +565,43 @@ const LOOKS = [
   });
   const colorOf = (item: string) => everything.find((p) => p.id === item.split('/')[0])?.color ?? '#d6e521';
   const theirs = (d: Drawing) => pic(d.strokes, 0.5, 2, d.pens);
-  function paintPeople() {
-    const ids = new Set(Object.values(receipts).map((x) => x.id)), mine = mineOn();
-    $('di-people-line').textContent = `${peopleTotal.toLocaleString('en')} icon${peopleTotal === 1 ? '' : 's'}, all by hand, free to use anywhere. Tap one to get it.${mine ? ` ${mine} of these ${mine === 1 ? 'is' : 'are'} yours.` : ''}`;
-    $('di-people-grid').innerHTML = people.map((d) => `<li class="${ids.has(d.id) ? 'yours' : ''}" style="--c:${colorOf(d.item)}"><button type="button" data-get="${d.id}">${theirs(d)}</button></li>`).join('');
-    $('di-people-grid').querySelectorAll<HTMLElement>('[data-get]').forEach((b, i) => b.setAttribute('aria-label', `Get ${nameOf(people[i])} as an SVG`));
+  /** Every thing people drew; or, with one picked, every version of it. */
+  function paintPeople(of?: Thing) {
+    const ids = new Set(Object.values(receipts).map((x) => x.id)), h = $('di-people-title'), em = document.createElement('em'), many = (n: number, what: string) => `${n.toLocaleString('en')} ${what}${n === 1 ? '' : 's'}`;
+    em.textContent = of ? nameOf(of).replace(/^./, (c) => c.toUpperCase()) : 'People';
+    h.replaceChildren(em, of ? `, ${many(of.n, 'way')}.` : ' drew this.');
+    $('di-people-line').textContent = of ? 'Tap one to get it. Free to use anywhere.' : `${many(peopleTotal, 'drawing')} of ${many(people.length, 'thing')}, all by hand, free to use anywhere.`;
+    $('di-things').hidden = !of;
+    $('view-people').querySelector<HTMLElement>('[data-back]')!.hidden = !!of;
+    $('di-zip-people').hidden = !!of;
+    $('di-people-grid').innerHTML = (of ? versions : people).map((d) => `<li class="${of && ids.has(d.id) ? 'yours' : ''}" style="--c:${colorOf(d.item)}"><button type="button" ${of ? 'data-get' : 'data-of'}="${d.id}">${theirs(d)}${of ? '' : `<b>${(d as Thing).n.toLocaleString('en')}</b>`}</button></li>`).join('');
+    $('di-people-grid').querySelectorAll<HTMLElement>('button').forEach((b, i) => b.setAttribute('aria-label', of ? `Get this ${nameOf(of)} as an SVG` : `${nameOf(people[i])}, ${many(people[i].n, 'version')}`));
     $('di-people-note').textContent = '';
   }
+  async function openThing(of: Thing) {
+    try {
+      const got: Drawing[] = [];
+      for (let more = true; more;) {
+        const r = await fetch(`/api/wall?item=${encodeURIComponent(of.item)}${got.length ? `&before=${got[got.length - 1].id}` : ''}`);
+        if (!r.ok) throw new Error(String(r.status));
+        const d = await r.json();
+        got.push(...(d.drawings as Drawing[]));
+        more = d.more && d.drawings.length > 0;
+      }
+      versions = got;
+      paintPeople(of);
+      scrollTo(0, 0);
+      $('di-people-title').focus({ preventScroll: true });
+    } catch { $('di-people-note').textContent = 'Could not get them. Try again.'; }
+  }
+  $('di-things').addEventListener('click', () => { paintPeople(); $('di-people-title').focus({ preventScroll: true }); });
   const nameOf = (d: Drawing) => everything.flatMap((p) => p.items).find((it) => key(it) === d.item)?.word ?? d.item.split('/')[1];
   const svgOf = (d: Drawing) => iconSvg(toIcon(d.strokes, 0.5) as string[], 2, d.pens);
   const fileOf = (d: Drawing) => `${d.item.split('/')[1]}-${d.id}.svg`;
   $('di-people-grid').addEventListener('click', (e) => {
-    const id = Number((e.target as Element).closest<HTMLElement>('[data-get]')?.dataset.get), d = people.find((x) => x.id === id);
+    const b = (e.target as Element).closest<HTMLElement>('button'), of = people.find((x) => x.id === Number(b?.dataset.of));
+    if (of) return void openThing(of);
+    const d = versions.find((x) => x.id === Number(b?.dataset.get));
     if (!d) return;
     save(new Blob([svgOf(d)], { type: 'image/svg+xml' }), fileOf(d));
     $('di-people-note').textContent = `${fileOf(d)} saved to your downloads.`;
@@ -591,7 +613,7 @@ const LOOKS = [
     try {
       const every: Drawing[] = [];
       for (let more = true; more;) {
-        const r = await fetch(`/api/wall${every.length ? `?before=${every[every.length - 1].id}` : ''}`);
+        const r = await fetch(`/api/wall?all${every.length ? `&before=${every[every.length - 1].id}` : ''}`);
         if (!r.ok) throw new Error(String(r.status));
         const d = await r.json();
         every.push(...(d.drawings as Drawing[]));
@@ -606,7 +628,7 @@ const LOOKS = [
   });
   for (const id of ['di-open-wall', 'di-get-people']) $(id).addEventListener('click', () => { show('people'); paintPeople(); $('di-people-title').focus({ preventScroll: true }); });
   const loadPeople = () => fetch('/api/wall').then((r) => r.json()).then((d) => {
-    people = (d.drawings as Drawing[]).filter((x) => everything.some((p) => x.item.startsWith(`${p.id}/`)));
+    people = (d.things as Thing[]).filter((x) => everything.some((p) => x.item.startsWith(`${p.id}/`)));
     peopleTotal = d.total;
     if (!$('view-wall').hidden) { paintWall(); sendTo(sent); }
     if (!$('view-cover').hidden) paintPacks();
@@ -768,7 +790,7 @@ const LOOKS = [
     $('di-share').textContent = `Share my ${have.length} icons`;
     $('di-apps').hidden = true;
     paintJoin();
-    $('di-left').textContent = n < COUNT ? `${n.toLocaleString('en')} down, ${(COUNT - n).toLocaleString('en')} to go.` : `All ${COUNT.toLocaleString('en')}. Are you okay?`;
+    $('di-left').textContent = 'Everyone gets the same words. Nobody draws them the same.';
     $('di-app').hidden = part || pack.id !== 'everyday';
     if (!part && pack.id === 'everyday') root.querySelectorAll<HTMLElement>('[data-use]').forEach((el) => { el.innerHTML = markup(el.dataset.use!); });
   }
@@ -789,24 +811,21 @@ const LOOKS = [
   const drawn = (svg: string) => svg.replaceAll('<path', '<path pathLength="1"');
   function paintPacks() {
     for (const p of packs) {
-      const card = root.querySelector<HTMLElement>(`[data-pack="${p.id}"]`)!, n = tally(p), mine = all[p.id];
-      // your own drawings take over the card as soon as there are any
-      const own = p.items.filter((it) => mine[it.id]).map((it) => pic(mine[it.id], set.tidy, 2, pensOf[key(it)]));
-      const ours = p.items.filter((it) => !mine[it.id]).map((it) => (it.hints[0] ? iconSvg(it.hints[0], 2) : ''));
-      card.querySelector('.three')!.innerHTML = [...own, ...ours].slice(0, card.closest('li')!.matches(':first-child, :last-child') ? 5 : 3).map((x, i) => `<i style="--i:${i + packs.indexOf(p) * 2}">${drawn(x)}</i>`).join('');
-      card.querySelector('.state')!.textContent = n === p.items.length ? 'Done' : n ? `${n}/${p.items.length}` : `${p.items.length} drawings`;
+      const card = root.querySelector<HTMLElement>(`[data-pack="${p.id}"]`)!, n = tally(p);
+      const ours = p.items.map((it) => (it.hints[0] ? iconSvg(it.hints[0], 2) : ''));
+      card.querySelector('.three')!.innerHTML = ours.slice(0, card.closest('li')!.matches(':first-child, :last-child') ? 5 : 3).map((x, i) => `<i style="--i:${i + packs.indexOf(p) * 2}">${drawn(x)}</i>`).join('');
+      card.querySelector('.state')!.textContent = n ? `${n} by you` : `${p.items.length} things`;
       if (p.place && place) card.querySelector('b')!.textContent = place;
     }
     for (const t of themes) {
-      const card = root.querySelector<HTMLElement>(`[data-pack="${t.id}"]`)!, mine = t.items.filter(has), last = mine[mine.length - 1];
-      card.querySelector('i')!.innerHTML = last ? pic(all[t.id][last.id], set.tidy, 2, pensOf[key(last)]) : '';
-      card.querySelector('.state')!.textContent = mine.length ? `${mine.length}/${t.items.length}` : String(t.items.length);
+      const card = root.querySelector<HTMLElement>(`[data-pack="${t.id}"]`)!, n = tally(t);
+      card.querySelector('.state')!.textContent = n ? `${n} by you` : String(t.items.length);
     }
     $('di-open-wall').hidden = !people.length;
     $('di-open-wall').querySelector('.three')!.innerHTML = people.slice(0, 6).map((d) => `<i>${theirs(d)}</i>`).join('');
     const n = drawnSoFar();
     $('di-open-mine').hidden = !n;
-    $('di-open-mine').textContent = `${n.toLocaleString('en')} of ${COUNT.toLocaleString('en')} drawn. See yours →`;
+    $('di-open-mine').textContent = `Your ${n === 1 ? 'drawing' : `${n.toLocaleString('en')} drawings`} →`;
   }
   function open(p: Pack) {
     pack = { ...p, items: [...p.items.filter(has), ...p.items.filter((it) => !has(it))] }; total = p.items.length; // drawn ones first, so finished rows stay whole
@@ -868,19 +887,19 @@ const LOOKS = [
     const mixed = Array.from({ length: most }, (_, i) => shown.flatMap((p) => (p.items[i] ? [{ p, it: p.items[i] }] : []))).flat();
     // people's drawings take the place of ours: the same thing if we have it, else the next free tile
     const real: (Drawing | undefined)[] = Array(mixed.length).fill(undefined), rest: Drawing[] = [];
-    for (const d of people.slice(0, mixed.length)) {
+    for (const d of people.filter((x) => x.face).slice(0, mixed.length)) {
       const i = mixed.findIndex(({ p, it }, k) => !real[k] && `${p.id}/${it.id}` === d.item);
       if (i >= 0) real[i] = d; else rest.push(d);
     }
     for (let i = 0; i < real.length && rest.length; i++) { const k = (i * 7) % real.length; if (!real[k]) real[k] = rest.shift(); }
     const n = real.filter(Boolean).length;
-    $('di-people').hidden = $('di-get-people').hidden = !n;
-    $('di-people').textContent = n === mixed.length ? `People drew these. ${peopleTotal.toLocaleString('en')} so far.` : `People drew ${n} of these. The rest are ours, keeping a place for yours.`;
+    $('di-people').hidden = !n;
+    $('di-get-people').hidden = !people.length;
+    $('di-people').textContent = n === mixed.length ? `People drew these. ${peopleTotal.toLocaleString('en')} so far.` : `People drew ${n} of these. Ours keep a place until a thing has five versions.`;
     tiles.innerHTML = mixed.map(({ p, it }, i) => {
       const d = real[i];
       if (d) return `<li data-of="${d.item.split('/')[0]}" style="--c:${colorOf(d.item)};--i:${i}">${drawn(theirs(d))}</li>`;
-      const mine = all[p.id][it.id];
-      return `<li data-of="${p.id}" style="--c:${p.color};--i:${i}">${drawn(mine ? pic(mine, set.tidy, 2, pensOf[key(it)]) : iconSvg(it.hints[0], 2))}</li>`;
+      return `<li data-of="${p.id}" style="--c:${p.color};--i:${i}">${drawn(iconSvg(it.hints[0], 2))}</li>`;
     }).join('');
     const fit = () => { // the column count that gives the biggest squares
       const { clientWidth: w, clientHeight: h } = tiles, n = mixed.length;
@@ -1116,9 +1135,11 @@ const LOOKS = [
   .di .mine { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 0 0 18px; }
   .di .mine li { aspect-ratio: 1; padding: 16%; background: var(--c); color: var(--ink); content-visibility: auto; }
   .di .mine svg { width: 100%; height: 100%; }
-  .di .mine li:has([data-get]) { padding: 0; }
-  .di .mine [data-get] { display: block; width: 100%; height: 100%; min-height: 0; padding: 16%; border: 0; background: none; color: inherit; clip-path: none; }
-  .di .mine [data-get]:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+  .di .mine li:has(button) { padding: 0; }
+  .di .mine button b { position: absolute; right: 4px; bottom: 4px; font: 500 0.7rem/1 var(--mono); }
+  .di #di-people-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+  .di .mine button { position: relative; display: block; width: 100%; height: 100%; min-height: 0; padding: 16%; border: 0; background: none; color: inherit; clip-path: none; }
+  .di .mine button:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
   .di #di-people-note:empty { display: none; }
   .di #di-zip-people { margin-bottom: 12px; }
   .di .wide { width: 100%; }

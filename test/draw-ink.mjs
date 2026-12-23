@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { PLAIN, close, coach, corners, evenly, hasInk, iconSvg, isColored, isSparkle, pensOrNone, resample, toIcon, zip, fewer } from '../site/src/lib/draw-ink.mjs';
+import { PLAIN, close, coach, corners, evenly, hasInk, oddness, iconSvg, isColored, isSparkle, pensOrNone, resample, toIcon, zip, fewer } from '../site/src/lib/draw-ink.mjs';
 
 const line = (a, b, n = 30) => Array.from({ length: n + 1 }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]);
 const shaky = (s, by = 5) => s.map(([x, y], i) => [x + Math.sin(i * 2.3) * by, y + Math.cos(i * 1.7) * by]);
@@ -29,6 +29,12 @@ for (const inner of [90, 130]) assert.equal(isSparkle([shaky(star(4, inner), 8)]
 assert.equal(isSparkle([star(5, 150)]), false);
 for (const s of [box, ring(300)]) assert.equal(isSparkle([s]), false);
 assert.equal(isSparkle([line([500, 100], [500, 900]), line([100, 500], [900, 500])]), false, 'a plus sign');
+
+// of many drawings the crowd picks a typical one, whatever its size, and the stray one stands out
+const odd = oddness([[ring(300)], [shaky(ring(280))], [shaky(ring(120), 3)], [line([100, 100], [900, 900])], [shaky(ring(310), 9)]]);
+assert.equal(odd.indexOf(Math.max(...odd)), 3);
+assert.ok(odd[3] > 2 * Math.min(...odd));
+assert.deepEqual(oddness([[ring(300)]]), [0]);
 
 // every set fills rows of three, and names each file once
 const { PACKS } = await import('../site/src/data/draw-packs.ts').catch(() => ({ PACKS: [] })); // Node 22.6+ reads .ts

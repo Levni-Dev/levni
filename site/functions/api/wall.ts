@@ -2,10 +2,14 @@
 // They are an open set: whoever sends one gives it away under CC0, and the page says so next to the button.
 // POST { license: 'CC0-1.0', drawings: [{ item, strokes, pens, peeked }] } keeps them until someone has checked them
 // (api/wall-check.ts) and returns a receipt for each. Without the license (a page from before the set was open) nothing is kept.
-// GET returns the checked ones, newest first, 240 at a time; ?before=<id> goes on from there. DELETE { receipts: [{ id, receipt }] } removes your own.
+// GET returns the things people drew, one drawing for each and how many versions it has. ?item=<id> returns the versions of one
+// thing, ?all every drawing; both newest first, 240 at a time, and &before=<id> goes on from there. Answers are kept for five minutes.
+// `face` marks the version that stands for its thing on the big wall. It is set by hand after a check (tools/draw-wall.mjs), once
+// a thing has five versions, so the wall changes slowly and never because of one drawing. DELETE { receipts: [{ id, receipt }] } removes your own.
 // Kept with a drawing: what it is, its strokes and pens, the day. No name, IP address, user agent or visitor id.
 // CREATE TABLE draw_wall (id INTEGER PRIMARY KEY AUTOINCREMENT, item TEXT NOT NULL, strokes TEXT NOT NULL,
-//   peeked INTEGER NOT NULL DEFAULT 0, status INTEGER NOT NULL DEFAULT 0, day TEXT NOT NULL, receipt TEXT NOT NULL, pens TEXT, license TEXT);
+//   peeked INTEGER NOT NULL DEFAULT 0, status INTEGER NOT NULL DEFAULT 0, day TEXT NOT NULL, receipt TEXT NOT NULL, pens TEXT, license TEXT,
+//   face INTEGER NOT NULL DEFAULT 0);
 // CREATE INDEX draw_wall_status ON draw_wall (status, id);  -- status: 0 waiting, 1 on the wall
 import { OURS, WALL_IDS, cleanPens, cleanStrokes } from '../../src/lib/draw-ids';
 interface Env { JOIN_DB: D1Database }
@@ -22,12 +26,29 @@ async function read(request: Request): Promise<any> {
   try { return JSON.parse(text); } catch { return null; }
 }
 
-export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
-  const before = Number(new URL(request.url).searchParams.get('before') ?? Number.MAX_SAFE_INTEGER);
-  if (!Number.isSafeInteger(before) || before < 1) return say({ ok: false }, 400);
-  const { results } = await env.JOIN_DB.prepare('SELECT id, item, strokes, pens FROM draw_wall WHERE status = 1 AND license = ?1 AND id < ?2 ORDER BY id DESC LIMIT ?3').bind(LICENSE, before, PAGE).all<{ id: number; item: string; strokes: string; pens: string | null }>();
-  const total = await env.JOIN_DB.prepare('SELECT COUNT(*) AS n FROM draw_wall WHERE status = 1 AND license = ?1').bind(LICENSE).first<number>('n');
-  return Response.json({ license: LICENSE, total: total ?? 0, more: results.length === PAGE, drawings: results.map((r) => ({ id: r.id, item: r.item, strokes: JSON.parse(r.strokes), ...(r.pens ? { pens: JSON.parse(r.pens) } : {}) })) }, { headers: { 'cache-control': 'public, max-age=30' } });
+type Row = { id: number; item: string; strokes: string; pens: string | null; n?: number; face?: number };
+const drawing = ({ strokes, pens, ...r }: Row) => ({ ...r, strokes: JSON.parse(strokes), ...(pens ? { pens: JSON.parse(pens) } : {}) });
+
+export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
+  const q = new URL(request.url).searchParams, item = q.get('item'), before = Number(q.get('before') ?? Number.MAX_SAFE_INTEGER);
+  if (!Number.isSafeInteger(before) || before < 1 || (item !== null && !WALL_IDS.has(item))) return say({ ok: false }, 400);
+  const list = item !== null || q.has('all');
+  const kept = typeof caches === 'undefined' ? undefined : (caches as unknown as { default: Cache }).default;
+  const name = `https://levni.dev/api/wall?v=2&${list ? `item=${encodeURIComponent(item ?? '')}&before=${before}` : 'things'}`;
+  const hit = await kept?.match(name);
+  if (hit) return hit;
+  let data: object;
+  if (list) {
+    const { results } = await env.JOIN_DB.prepare('SELECT id, item, strokes, pens FROM draw_wall WHERE status = 1 AND license = ?1 AND id < ?2 AND (?3 IS NULL OR item = ?3) ORDER BY id DESC LIMIT ?4').bind(LICENSE, before, item, PAGE).all<Row>();
+    data = { license: LICENSE, more: results.length === PAGE, drawings: results.map(drawing) };
+  } else {
+    const { results } = await env.JOIN_DB.prepare('SELECT id, item, strokes, pens, face, n FROM (SELECT *, COUNT(*) OVER (PARTITION BY item) AS n, ROW_NUMBER() OVER (PARTITION BY item ORDER BY face DESC, id DESC) AS place FROM draw_wall WHERE status = 1 AND license = ?1) WHERE place = 1 ORDER BY n DESC, id DESC LIMIT ?2').bind(LICENSE, PAGE).all<Row>();
+    const total = await env.JOIN_DB.prepare('SELECT COUNT(*) AS n FROM draw_wall WHERE status = 1 AND license = ?1').bind(LICENSE).first<number>('n');
+    data = { license: LICENSE, total: total ?? 0, things: results.map(drawing) };
+  }
+  const answer = Response.json(data, { headers: { 'cache-control': 'public, max-age=300' } });
+  if (kept) waitUntil(kept.put(name, answer.clone()));
+  return answer;
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {

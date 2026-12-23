@@ -82,3 +82,8 @@ export const wordsOf = (t: Theme): Word[] => t.words.split('|').map((raw) => {
   const word = raw.replace(/^[-=]/, '');
   return { id: slug(word), ask: raw[0] === '-' ? 'Draw' : raw[0] === '=' ? 'Draw the' : `Draw ${article(word)}`, word };
 });
+
+/** Asked before anything else, so that the same words come up for everyone and their versions pile up. */
+export const FIRST = new Set(`cat|dog|rabbit|snail|duck|fish|whale|octopus|apple|banana|carrot|mushroom|slice of pizza|fried egg|ice cream cone|cupcake
+cup of coffee|teapot|light bulb|key|chair|clock|umbrella|sock|crown|pair of glasses|smile|eye|hand|tree|cactus|leaf|mountain|cloud|rainbow|lightning bolt
+rocket|planet|car|bus|bicycle|sailing boat|house|castle|phone|camera|pencil|envelope|guitar|bell|balloon|friendly ghost|present|skull|boot|hammer|anchor|die`.split(/[|\n]/).map((w) => slug(w.replace(/^[-=]/, ''))));
