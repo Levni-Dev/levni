@@ -7,7 +7,8 @@ import { SITE } from '../site';
 const faq = [
   { q: 'Is it free?', a: 'Yes. No account, no key, no limit. The banner is drawn in your browser by Levni itself, the same engine as the npm package, so nothing is uploaded and there is no server to pay for.' },
   { q: 'How does it pick the drawing?', a: 'It reads the repo’s topics, name, description and language and searches the 1,600 drawings of the Levni Folio by their tags. No AI model. If the first pick is wrong, choose another one under the preview or search the Folio.' },
-  { q: 'Where do I put the banner?', a: 'Save the PNG in your repo as .github/banner.png and paste the Markdown snippet at the top of your README. For link previews on social media, upload the same PNG in your repo’s Settings → General → Social preview (GitHub wants 1280 × 640, which is this size).' },
+  { q: 'What size should a GitHub README banner be?', a: 'This maker draws 1280 × 640 pixels. A README has no fixed banner size: GitHub scales the image down to the page. 1280 × 640 is the size GitHub recommends for the social preview, so one picture does both jobs.' },
+  { q: 'Where do I put the banner?', a: 'Save the PNG in your repo as .github/banner.png and paste the Markdown snippet at the top of your README. For link previews on social media, upload the same PNG in your repo’s Settings → General → Social preview (GitHub recommends 1280 × 640, which is this size, in a file under 1 MB).' },
   { q: 'Can I change the design?', a: 'Pick a palette, another drawing or a new seed here. For full control, copy the scene JSON and edit it: it is a normal Levni scene, so npx @levni/levni render scene.json banner.png draws the same picture.' },
 ];
 const jsonld = [
@@ -15,12 +16,12 @@ const jsonld = [
   { '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<Base og="/og/banner.png" title="Free README banner maker for GitHub repos" description="Paste a GitHub repo link and get a hand-inked 1280 × 640 banner for your README and social preview. Free, no sign-up, drawn in your browser by Levni." jsonld={jsonld}>
+<Base og="/og/banner.png" title="GitHub README banner maker: free, 1280 × 640" description="Free GitHub README banner generator: paste a repo link, get a 1280 × 640 PNG or animated GIF and the Markdown to add it. No sign-up, made in your browser." jsonld={jsonld}>
   <article class="wrap page bn">
     <header class="brand-hero">
     <p class="eyebrow">Free tool</p>
-    <h1>A README banner for your repo</h1>
-    <p class="lede">Paste a GitHub link. Levni reads the repo, picks a drawing from its Folio and inks a 1280 × 640 banner for your README and social preview. Free, no sign-up, drawn right here in your browser.</p>
+    <h1>GitHub README banner maker</h1>
+    <p class="lede">Paste a GitHub link. Levni reads the repo, picks a drawing from its Folio and inks a 1280 × 640 banner for your README and social preview, still or moving. Free, no sign-up, drawn right here in your browser.</p>
       <HeroArt items={[{"src": "/features/motion-banner-still.webp", "w": 1280, "h": 640, "loop": "/features/motion-banner.webp"}]} />
     </header>
     <MotionNav />
@@ -84,6 +85,7 @@ const jsonld = [
     <section class="bn-faq">
       <h2>Questions</h2>
       {faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <p class="bn-more">Size, dark mode and Markdown, step by step: <a href="/blog/animated-readme-banner/">the README banner guide</a>.</p>
       <p class="bn-more">Want posters, brand boards or covers too? <a href="/mcp/">Give your agent Levni</a> or run <code>npx @levni/levni</code>.</p>
     </section>
   </article>

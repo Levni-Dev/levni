@@ -1,11 +1,14 @@
 ---
-title: "Make an Animated README Banner for GitHub, Free"
-description: "Make a README banner that moves: the repo name types itself and the drawing floats. One click in the free banner maker, or a few lines of code and a GIF."
+title: "GitHub README Banner: Size, Markdown and How to Animate It"
+description: "What size a GitHub README banner should be, the Markdown to add it, a dark mode version, and how to make one that moves. Free, with code to copy."
 date: 2026-11-28
+updated: 2026-12-24
 category: agents
 kind: Guide
 coverAlt: "A coral board with a README window: a blue banner reads tiny-queue next to a box in a yellow circle, with grey text lines below, and a cream strip on the right with three blue frames typing t, tiny and tiny-queue"
 faq:
+  - q: "What size should a GitHub README banner be?"
+    a: "There is no required size: GitHub scales a wide image down to the README column. 1280 by 640 pixels is a good default, because GitHub recommends the same size for the social preview card, where the file has to be under 1 MB."
   - q: "Why a GIF and not a video or WebP?"
     a: "A GIF plays wherever an image does, including a GitHub README, chat and email, so you can reference it with plain Markdown. Animated WebP plays in browsers and is the better choice for a web page. Levni writes both."
   - q: "How big is the file?"
@@ -18,15 +21,41 @@ faq:
     a: "Yes. The `render_animation` tool in the Levni MCP server takes a scene, writes a .gif or .webp and returns a strip of four frames for the agent to check."
 ---
 
-A README banner is the first thing people see on a repository. A still one is fine. One that moves, where the name types itself and the drawing floats in, catches the eye for a second longer, and it still works as an ordinary image in Markdown.
+A README banner is the first thing people see on a repository. This guide covers the size, the Markdown and the dark mode version first, then how to make one that moves.
+
+A still banner is fine. One that moves, where the name types itself and the drawing floats in, catches the eye for a second longer, and it still works as an ordinary image in Markdown.
 
 This guide makes one two ways with **Levni**, an open-source illustration engine. The first way is one click in the free banner maker at [levni.dev/banner](/banner/). The second is a few lines of code and one command, for when you want the banner in a script or a CI job, or want an agent to make it. Both draw locally. There is no image model, no account and no cost per image.
 
 The repositories here are made up: **tiny-queue**, a small job queue, and **moonlog**, a log viewer. For the still version of the same banner, see [the online editor tour](/blog/free-online-design-editor/#make-a-readme-banner-from-a-repo-link).
 
-Motion arrived in Levni 0.5.0. When I wrote this, `npm view @levni/levni version` still printed 0.4.0, which has no `animate` command. Until 0.5.0 is on npm, install the repository version with `npm install github:Levni-Dev/levni`. The banner maker on the website already has the new button.
+Motion needs Levni 0.5.0 or newer, which is on npm: `npx @levni/levni` and `npm install @levni/levni` both work.
 
-**Update, 29 November 2026:** this is on npm now, in Levni 0.6.0. `npx @levni/levni` and `npm install @levni/levni` work, so the repository install above is no longer needed.
+## Size, format and Markdown in short
+
+| Where it shows | Size | Format |
+|---|---|---|
+| Top of the README | 1280 × 640 works well; GitHub scales it to the column | PNG for a still, GIF for a moving one |
+| Social preview (the link card) | 1280 × 640 recommended, at least 640 × 320 | PNG, JPG or GIF under 1 MB |
+
+The social preview numbers come from [GitHub's own docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview). A README has no fixed banner size, so a shorter banner is fine too if you want the first paragraph to show without scrolling.
+
+Save the image in the repository and link to it with a relative path, so it also works in forks and clones:
+
+```markdown
+![tiny-queue: a small job queue for Node](./.github/banner.png)
+```
+
+To show a different banner in dark mode, use `<picture>`. GitHub picks the file that matches the reader's theme:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/banner-dark.png">
+  <img alt="tiny-queue: a small job queue for Node" src="./.github/banner.png">
+</picture>
+```
+
+No banner yet? The [README banner maker](/banner/) draws one from your repo link. The Night palette gives you the dark one.
 
 ## What the banner does
 
@@ -150,7 +179,7 @@ The Levni MCP server has a `render_animation` tool. It takes a scene and an `out
 claude mcp add levni -- npx -y @levni/levni mcp
 ```
 
-Until 0.5.0 is on npm, use `npx -y github:Levni-Dev/levni mcp` in that line instead, because `render_animation` is new in 0.5.0. Then paste a prompt like this into Claude Code or Codex, inside your repository: (On npm since 0.6.0, so the plain line works now.)
+Then paste a prompt like this into Claude Code or Codex, inside your repository:
 
 ```text
 Read package.json and the README. Write a script that builds a

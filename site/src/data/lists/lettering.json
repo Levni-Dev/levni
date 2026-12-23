@@ -1,6 +1,6 @@
 {
  "list": "awesome-lettering",
- "updated": "2026-11-26",
+ "updated": "2026-12-24",
  "entries": [
   {
    "name": "FontForge",
@@ -8,8 +8,8 @@
    "repo": "fontforge/fontforge",
    "desc": "The long-running libre font editor for Windows, macOS and Linux, with Python scripting",
    "license": "GPL-3.0",
-   "stars": 8101,
-   "pushed": "2026-11-23",
+   "stars": 8158,
+   "pushed": "2026-12-23",
    "category": "Font editors"
   },
   {
@@ -18,8 +18,8 @@
    "repo": "fontra/fontra",
    "desc": "Browser-based font editor with variable-font design spaces, built on a Python backend",
    "license": "GPL-3.0",
-   "stars": 866,
-   "pushed": "2026-11-24",
+   "stars": 882,
+   "pushed": "2026-12-23",
    "category": "Font editors"
   },
   {
@@ -28,8 +28,8 @@
    "repo": "fontra/fontra-pak",
    "desc": "Packaged desktop build of Fontra that runs a local server, so there is nothing to host",
    "license": "GPL-3.0",
-   "stars": 92,
-   "pushed": "2026-11-24",
+   "stars": 95,
+   "pushed": "2026-12-21",
    "category": "Font editors"
   },
   {
@@ -38,7 +38,7 @@
    "repo": "johanmattssonm/birdfont",
    "desc": "Small desktop editor for drawing glyphs and exporting TTF, EOT and SVG fonts",
    "license": "GPL-3.0",
-   "stars": 565,
+   "stars": 566,
    "pushed": "2025-11-23",
    "category": "Font editors"
   },
@@ -58,8 +58,8 @@
    "repo": "typemytype/drawbot",
    "desc": "Python scripting app for macOS that draws 2D type, shapes and animations to PDF, PNG or video",
    "license": "MIT-style",
-   "stars": 456,
-   "pushed": "2026-07-24",
+   "stars": 458,
+   "pushed": "2026-12-08",
    "category": "Font editors"
   },
   {
@@ -68,8 +68,28 @@
    "repo": "molarmanful/bited",
    "desc": "Bitmap font editor and build pipeline that outputs bitmap and scalable font formats",
    "license": "MIT",
-   "stars": 89,
-   "pushed": "2026-11-25",
+   "stars": 90,
+   "pushed": "2026-12-14",
+   "category": "Font editors"
+  },
+  {
+   "name": "draw-your-font",
+   "url": "https://github.com/danilo-znamerovszkij/draw-your-font",
+   "repo": "danilo-znamerovszkij/draw-your-font",
+   "desc": "Turns a photo of your handwritten alphabet into a TTF or WOFF2 font, on your own machine",
+   "license": "MIT",
+   "stars": 911,
+   "pushed": "2026-12-22",
+   "category": "Font editors"
+  },
+  {
+   "name": "Handwrite",
+   "url": "https://github.com/yashlamba/handwrite",
+   "repo": "yashlamba/handwrite",
+   "desc": "Python tool that makes a font from a filled-in handwriting sample sheet",
+   "license": "MIT",
+   "stars": 563,
+   "pushed": "2026-08-28",
    "category": "Font editors"
   },
   {
@@ -78,8 +98,8 @@
    "repo": "fonttools/fonttools",
    "desc": "Python library and CLI for reading, editing, subsetting and merging font files; the base of most font tooling",
    "license": "MIT",
-   "stars": 5339,
-   "pushed": "2026-11-25",
+   "stars": 5376,
+   "pushed": "2026-12-23",
    "category": "Font engineering and build tools"
   },
   {
@@ -88,7 +108,7 @@
    "repo": "googlefonts/fontmake",
    "desc": "Compiles UFO and Glyphs sources into static or variable OTF and TTF",
    "license": "Apache-2.0",
-   "stars": 900,
+   "stars": 907,
    "pushed": "2026-10-09",
    "category": "Font engineering and build tools"
   },
@@ -98,8 +118,8 @@
    "repo": "googlefonts/fontc",
    "desc": "Rust font compiler aiming to replace fontmake with much faster builds",
    "license": "Apache-2.0",
-   "stars": 196,
-   "pushed": "2026-11-25",
+   "stars": 197,
+   "pushed": "2026-12-22",
    "category": "Font engineering and build tools"
   },
   {
@@ -108,8 +128,8 @@
    "repo": "googlefonts/fontations",
    "desc": "Rust crates for reading and writing font files (read-fonts, skrifa, write-fonts)",
    "license": "Apache-2.0",
-   "stars": 857,
-   "pushed": "2026-11-25",
+   "stars": 875,
+   "pushed": "2026-12-23",
    "category": "Font engineering and build tools"
   },
   {
@@ -118,7 +138,7 @@
    "repo": "googlefonts/glyphsLib",
    "desc": "Converts Glyphs source files to UFO and back, so Glyphs projects build with open tools",
    "license": "Apache-2.0",
-   "stars": 207,
+   "stars": 210,
    "pushed": "2026-11-23",
    "category": "Font engineering and build tools"
   },
@@ -128,7 +148,7 @@
    "repo": "googlefonts/ufo2ft",
    "desc": "Turns UFO sources into fontTools objects; the compile step inside fontmake",
    "license": "MIT",
-   "stars": 177,
+   "stars": 178,
    "pushed": "2026-11-23",
    "category": "Font engineering and build tools"
   },
@@ -139,7 +159,7 @@
    "desc": "Typed Python library for reading and writing UFO font sources",
    "license": "Apache-2.0",
    "stars": 34,
-   "pushed": "2026-11-23",
+   "pushed": "2026-12-22",
    "category": "Font engineering and build tools"
   },
   {
@@ -159,7 +179,7 @@
    "desc": "Scripting API for font objects, the open successor to RoboFab",
    "license": "MIT",
    "stars": 153,
-   "pushed": "2026-07-09",
+   "pushed": "2026-12-08",
    "category": "Font engineering and build tools"
   },
   {
@@ -168,7 +188,7 @@
    "repo": "adobe-type-tools/afdko",
    "desc": "Adobe's command-line font development kit: feature compiler, CFF tools, checks",
    "license": "Apache-2.0",
-   "stars": 1191,
+   "stars": 1195,
    "pushed": "2026-11-23",
    "category": "Font engineering and build tools"
   },
@@ -178,8 +198,8 @@
    "repo": "googlefonts/gftools",
    "desc": "Google Fonts' scripts for packaging, fixing and onboarding font families",
    "license": "Apache-2.0",
-   "stars": 287,
-   "pushed": "2026-11-07",
+   "stars": 289,
+   "pushed": "2026-12-18",
    "category": "Font engineering and build tools"
   },
   {
@@ -188,7 +208,7 @@
    "repo": "googlefonts/nanoemoji",
    "desc": "Builds color fonts (COLR, SVG, bitmap) from SVG artwork",
    "license": "Apache-2.0",
-   "stars": 331,
+   "stars": 337,
    "pushed": "2026-11-10",
    "category": "Font engineering and build tools"
   },
@@ -198,7 +218,7 @@
    "repo": "googlefonts/googlefonts-project-template",
    "desc": "Demo repo layout for an open typeface: sources, build config, docs and QA in place",
    "license": "OFL-1.1",
-   "stars": 202,
+   "stars": 203,
    "pushed": "2026-11-13",
    "category": "Font engineering and build tools"
   },
@@ -208,7 +228,7 @@
    "repo": "fonttools/fontbakery",
    "desc": "Runs hundreds of automated quality checks on font files before release",
    "license": "Apache-2.0",
-   "stars": 713,
+   "stars": 720,
    "pushed": "2025-11-04",
    "category": "Font QA, specimens and testing"
   },
@@ -218,8 +238,8 @@
    "repo": "fonttools/fontspector",
    "desc": "Rust successor to Font Bakery that runs the same checks much faster",
    "license": "Apache-2.0",
-   "stars": 123,
-   "pushed": "2026-11-25",
+   "stars": 126,
+   "pushed": "2026-12-22",
    "category": "Font QA, specimens and testing"
   },
   {
@@ -229,7 +249,7 @@
    "desc": "Compares two font versions and reports glyph, kerning and metrics differences as HTML",
    "license": "Apache-2.0",
    "stars": 71,
-   "pushed": "2026-11-06",
+   "pushed": "2026-12-10",
    "category": "Font QA, specimens and testing"
   },
   {
@@ -238,7 +258,7 @@
    "repo": "googlefonts/shaperglot",
    "desc": "Tests whether a font supports a given language, including correct shaping",
    "license": "Apache-2.0",
-   "stars": 58,
+   "stars": 59,
    "pushed": "2026-11-17",
    "category": "Font QA, specimens and testing"
   },
@@ -248,7 +268,7 @@
    "repo": "googlefonts/glyphsets",
    "desc": "Google Fonts' curated glyph set definitions for checking character coverage",
    "license": "Apache-2.0",
-   "stars": 120,
+   "stars": 121,
    "pushed": "2026-10-15",
    "category": "Font QA, specimens and testing"
   },
@@ -259,7 +279,7 @@
    "desc": "The open engine behind wakamaifondue.com, which lists a font's features, axes and glyphs",
    "license": "Apache-2.0",
    "stars": 79,
-   "pushed": "2026-11-25",
+   "pushed": "2026-12-08",
    "category": "Font QA, specimens and testing"
   },
   {
@@ -278,7 +298,7 @@
    "repo": "googlefonts/axisregistry",
    "desc": "Python access to the registry of variable font axes and their allowed ranges",
    "license": "Apache-2.0",
-   "stars": 44,
+   "stars": 47,
    "pushed": "2026-11-23",
    "category": "Font QA, specimens and testing"
   },
@@ -293,13 +313,23 @@
    "category": "Font QA, specimens and testing"
   },
   {
+   "name": "Samsa",
+   "url": "https://lorp.github.io/samsa/",
+   "repo": "Lorp/samsa",
+   "desc": "Web app that opens a variable font and shows how its outlines move across the designspace",
+   "license": "Apache-2.0",
+   "stars": 265,
+   "pushed": "2026-12-13",
+   "category": "Font QA, specimens and testing"
+  },
+  {
    "name": "Google Fonts (font repo)",
    "url": "https://github.com/google/fonts",
    "repo": "google/fonts",
    "desc": "Source repository of every family served by Google Fonts, plus the public issue tracker",
    "license": "Mixed (mostly OFL-1.1)",
-   "stars": 20804,
-   "pushed": "2026-11-25",
+   "stars": 20957,
+   "pushed": "2026-12-23",
    "category": "Open foundries and font libraries"
   },
   {
@@ -308,8 +338,8 @@
    "repo": "fontsource/fontsource",
    "desc": "Open fonts packaged as npm modules for self-hosting, with variable font support",
    "license": "MIT",
-   "stars": 6301,
-   "pushed": "2026-11-09",
+   "stars": 6363,
+   "pushed": "2026-12-21",
    "category": "Open foundries and font libraries"
   },
   {
@@ -348,7 +378,7 @@
    "repo": "rsms/inter",
    "desc": "Screen-first sans with a large OpenType feature set and variable build",
    "license": "OFL-1.1",
-   "stars": 20120,
+   "stars": 20219,
    "pushed": "2024-11-19",
    "category": "Notable open typefaces"
   },
@@ -358,8 +388,8 @@
    "repo": "IBM/plex",
    "desc": "IBM's sans, serif and mono family with many scripts",
    "license": "OFL-1.1",
-   "stars": 11792,
-   "pushed": "2026-11-24",
+   "stars": 11859,
+   "pushed": "2026-12-21",
    "category": "Notable open typefaces"
   },
   {
@@ -368,8 +398,8 @@
    "repo": "be5invis/Iosevka",
    "desc": "Narrow coding typeface you can customise and build from a config file",
    "license": "OFL-1.1",
-   "stars": 23319,
-   "pushed": "2026-11-21",
+   "stars": 23564,
+   "pushed": "2026-12-21",
    "category": "Notable open typefaces"
   },
   {
@@ -378,8 +408,8 @@
    "repo": "adobe-fonts/source-serif",
    "desc": "Adobe's text serif with optical sizes, built to pair with Source Sans",
    "license": "OFL-1.1",
-   "stars": 2408,
-   "pushed": "2026-10-06",
+   "stars": 2418,
+   "pushed": "2026-12-23",
    "category": "Notable open typefaces"
   },
   {
@@ -388,8 +418,8 @@
    "repo": "vercel/geist-font",
    "desc": "Sans and mono family with variable weights",
    "license": "OFL-1.1",
-   "stars": 3794,
-   "pushed": "2026-11-06",
+   "stars": 3859,
+   "pushed": "2026-12-10",
    "category": "Notable open typefaces"
   },
   {
@@ -398,7 +428,7 @@
    "repo": "githubnext/monaspace",
    "desc": "Five matching monospace styles with texture healing via contextual alternates",
    "license": "OFL-1.1",
-   "stars": 19851,
+   "stars": 19991,
    "pushed": "2026-03-27",
    "category": "Notable open typefaces"
   },
@@ -408,7 +438,7 @@
    "repo": "microsoft/cascadia-code",
    "desc": "Microsoft's monospace font with programming ligatures",
    "license": "OFL-1.1",
-   "stars": 27971,
+   "stars": 27985,
    "pushed": "2025-03-06",
    "category": "Notable open typefaces"
   },
@@ -418,7 +448,7 @@
    "repo": "uswds/public-sans",
    "desc": "Neutral sans derived from Libre Franklin, made for US government sites",
    "license": "OFL-1.1",
-   "stars": 4762,
+   "stars": 4763,
    "pushed": "2026-10-01",
    "category": "Notable open typefaces"
   },
@@ -428,7 +458,7 @@
    "repo": "georgd/EB-Garamond",
    "desc": "Revival of Claude Garamont's roman and italic with small caps and ligatures",
    "license": "OFL-1.1",
-   "stars": 1082,
+   "stars": 1088,
    "pushed": "2024-03-16",
    "category": "Notable open typefaces"
   },
@@ -438,8 +468,48 @@
    "repo": "Instrument/instrument-serif",
    "desc": "Condensed display serif with an italic, free for any use",
    "license": "OFL-1.1",
-   "stars": 380,
+   "stars": 388,
    "pushed": "2023-04-26",
+   "category": "Notable open typefaces"
+  },
+  {
+   "name": "Mona Sans",
+   "url": "https://github.com/github/mona-sans",
+   "repo": "github/mona-sans",
+   "desc": "GitHub's variable grotesque for product, web and print",
+   "license": "OFL-1.1",
+   "stars": 4251,
+   "pushed": "2026-12-11",
+   "category": "Notable open typefaces"
+  },
+  {
+   "name": "Cal Sans",
+   "url": "https://github.com/calcom/sans",
+   "repo": "calcom/sans",
+   "desc": "Variable sans from Cal.com that adapts from small interface text to large headlines",
+   "license": "OFL-1.1",
+   "stars": 1789,
+   "pushed": "2026-12-21",
+   "category": "Notable open typefaces"
+  },
+  {
+   "name": "Open Runde",
+   "url": "https://github.com/lauridskern/open-runde",
+   "repo": "lauridskern/open-runde",
+   "desc": "Soft, rounded variant of Inter",
+   "license": "OFL-1.1",
+   "stars": 1635,
+   "pushed": "2026-12-19",
+   "category": "Notable open typefaces"
+  },
+  {
+   "name": "Annotation Mono",
+   "url": "https://github.com/qwerasd205/AnnotationMono",
+   "repo": "qwerasd205/AnnotationMono",
+   "desc": "Handwriting-style monospace with variable weights, for code, labels and notes",
+   "license": "OFL-1.1",
+   "stars": 556,
+   "pushed": "2026-07-28",
    "category": "Notable open typefaces"
   },
   {
@@ -448,7 +518,7 @@
    "repo": "undercasetype/Fraunces",
    "desc": "Old-style soft-serif variable font with wonk, softness and optical size axes",
    "license": "OFL-1.1",
-   "stars": 790,
+   "stars": 800,
    "pushed": "2026-02-11",
    "category": "Variable fonts and web delivery"
   },
@@ -458,7 +528,7 @@
    "repo": "arrowtype/recursive",
    "desc": "Variable family with mono, casual and slant axes in one file",
    "license": "OFL-1.1",
-   "stars": 3927,
+   "stars": 3949,
    "pushed": "2025-10-02",
    "category": "Variable fonts and web delivery"
   },
@@ -468,7 +538,7 @@
    "repo": "ateliertriay/bricolage",
    "desc": "Variable grotesque with optical size, width and weight axes",
    "license": "OFL-1.1",
-   "stars": 485,
+   "stars": 497,
    "pushed": "2023-10-09",
    "category": "Variable fonts and web delivery"
   },
@@ -478,8 +548,8 @@
    "repo": "seek-oss/capsize",
    "desc": "Trims font metrics so text boxes align to cap height and baseline in CSS",
    "license": "MIT",
-   "stars": 1735,
-   "pushed": "2026-11-17",
+   "stars": 1741,
+   "pushed": "2026-12-17",
    "category": "Variable fonts and web delivery"
   },
   {
@@ -488,8 +558,8 @@
    "repo": "made-in-common/fontaine",
    "desc": "Generates fallback font metrics to reduce layout shift while web fonts load",
    "license": "MIT",
-   "stars": 2017,
-   "pushed": "2026-11-25",
+   "stars": 2028,
+   "pushed": "2026-12-23",
    "category": "Variable fonts and web delivery"
   },
   {
@@ -498,8 +568,8 @@
    "repo": "zachleat/glyphhanger",
    "desc": "CLI that finds the unicode range a page uses and subsets web fonts to it",
    "license": "MIT",
-   "stars": 909,
-   "pushed": "2026-11-02",
+   "stars": 908,
+   "pushed": "2026-12-21",
    "category": "Variable fonts and web delivery"
   },
   {
@@ -508,18 +578,8 @@
    "repo": "Munter/subfont",
    "desc": "Rewrites a site's HTML and CSS to use minimal font subsets",
    "license": "MIT",
-   "stars": 1637,
+   "stars": 1638,
    "pushed": "2026-09-20",
-   "category": "Variable fonts and web delivery"
-  },
-  {
-   "name": "FontFaceObserver",
-   "url": "https://github.com/bramstein/fontfaceobserver",
-   "repo": "bramstein/fontfaceobserver",
-   "desc": "Tiny script that tells you when a web font has loaded",
-   "license": "BSD-2-Clause",
-   "stars": 4327,
-   "pushed": "2025-02-18",
    "category": "Variable fonts and web delivery"
   },
   {
@@ -528,8 +588,8 @@
    "repo": "opentypejs/opentype.js",
    "desc": "Parses and writes OpenType and TrueType in JavaScript and extracts glyph paths",
    "license": "MIT",
-   "stars": 5051,
-   "pushed": "2026-08-08",
+   "stars": 5071,
+   "pushed": "2026-12-21",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -538,8 +598,8 @@
    "repo": "foliojs/fontkit",
    "desc": "Font engine for Node and the browser with layout, subsetting and variation support",
    "license": "MIT",
-   "stars": 1690,
-   "pushed": "2026-11-24",
+   "stars": 1693,
+   "pushed": "2026-12-23",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -548,8 +608,8 @@
    "repo": "harfbuzz/harfbuzz",
    "desc": "The text shaping engine used by browsers, Android and most open type tools",
    "license": "Old MIT",
-   "stars": 6255,
-   "pushed": "2026-11-25",
+   "stars": 6319,
+   "pushed": "2026-12-21",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -558,8 +618,8 @@
    "repo": "harfbuzz/harfbuzzjs",
    "desc": "HarfBuzz compiled to WebAssembly for shaping and glyph outlines in JS",
    "license": "MIT",
-   "stars": 297,
-   "pushed": "2026-11-21",
+   "stars": 303,
+   "pushed": "2026-12-16",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -578,8 +638,8 @@
    "repo": "vercel/satori",
    "desc": "Converts HTML and CSS to SVG with text rendered as paths from supplied fonts",
    "license": "MPL-2.0",
-   "stars": 14218,
-   "pushed": "2026-11-25",
+   "stars": 14317,
+   "pushed": "2026-12-18",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -588,8 +648,8 @@
    "repo": "pop-os/cosmic-text",
    "desc": "Pure Rust multi-line text layout, shaping and fallback",
    "license": "Apache-2.0",
-   "stars": 2196,
-   "pushed": "2026-10-27",
+   "stars": 2214,
+   "pushed": "2026-12-15",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -598,7 +658,7 @@
    "repo": "mooman219/fontdue",
    "desc": "Fast no_std Rust font rasteriser and layout",
    "license": "Apache-2.0",
-   "stars": 1723,
+   "stars": 1731,
    "pushed": "2026-10-19",
    "category": "Text shaping, parsing and rendering libraries"
   },
@@ -608,8 +668,8 @@
    "repo": "dfrg/swash",
    "desc": "Rust font introspection, complex shaping and glyph scaling",
    "license": "Apache-2.0",
-   "stars": 885,
-   "pushed": "2026-11-13",
+   "stars": 892,
+   "pushed": "2026-12-14",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -618,8 +678,8 @@
    "repo": "linebender/parley",
    "desc": "Rich text layout library in Rust from the Linebender project",
    "license": "Apache-2.0",
-   "stars": 843,
-   "pushed": "2026-11-25",
+   "stars": 872,
+   "pushed": "2026-12-23",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -628,8 +688,8 @@
    "repo": "typst/typst",
    "desc": "Markup-based typesetting system that compiles to PDF, SVG and PNG",
    "license": "Apache-2.0",
-   "stars": 57418,
-   "pushed": "2026-11-24",
+   "stars": 58057,
+   "pushed": "2026-12-23",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -638,8 +698,8 @@
    "repo": "Levni-Dev/levni",
    "desc": "Design engine for agents; its type element draws bundled OFL fonts as vector paths from JSON",
    "license": "MIT",
-   "stars": 0,
-   "pushed": "2026-11-25",
+   "stars": 1,
+   "pushed": "2026-12-23",
    "category": "Text shaping, parsing and rendering libraries"
   },
   {
@@ -648,7 +708,7 @@
    "repo": "shshaw/Splitting",
    "desc": "Splits text into chars and words and exposes indexes as CSS variables for animation",
    "license": "MIT",
-   "stars": 1757,
+   "stars": 1790,
    "pushed": "2024-06-19",
    "category": "Kinetic and generative type"
   },
@@ -658,8 +718,8 @@
    "repo": "juliangarnier/anime",
    "desc": "Lightweight animation engine for CSS, SVG and DOM, commonly used for per-letter motion",
    "license": "MIT",
-   "stars": 75070,
-   "pushed": "2026-11-02",
+   "stars": 76413,
+   "pushed": "2026-12-16",
    "category": "Kinetic and generative type"
   },
   {
@@ -668,8 +728,8 @@
    "repo": "rikschennink/fitty",
    "desc": "Scales text to fill its container width",
    "license": "MIT",
-   "stars": 3850,
-   "pushed": "2025-05-15",
+   "stars": 3847,
+   "pushed": "2026-12-17",
    "category": "Kinetic and generative type"
   },
   {
@@ -678,8 +738,8 @@
    "repo": "processing/p5.js",
    "desc": "Creative coding library with text, textToPoints and font loading for generative type",
    "license": "LGPL-2.1",
-   "stars": 24432,
-   "pushed": "2026-11-24",
+   "stars": 24593,
+   "pushed": "2026-12-21",
    "category": "Kinetic and generative type"
   },
   {
@@ -688,8 +748,8 @@
    "repo": "paperjs/paper.js",
    "desc": "Vector graphics scripting with path boolean operations, useful for warping letterforms",
    "license": "MIT",
-   "stars": 15213,
-   "pushed": "2026-11-25",
+   "stars": 15274,
+   "pushed": "2026-12-23",
    "category": "Kinetic and generative type"
   },
   {
@@ -698,8 +758,28 @@
    "repo": "rough-stuff/rough",
    "desc": "Draws shapes and paths with a hand-sketched look",
    "license": "MIT",
-   "stars": 21468,
-   "pushed": "2024-07-28",
+   "stars": 21676,
+   "pushed": "2026-12-15",
+   "category": "Kinetic and generative type"
+  },
+  {
+   "name": "Tegaki",
+   "url": "https://tegaki.ink",
+   "repo": "gkurt/tegaki",
+   "desc": "Animates any font as if it were being written by hand, for the web",
+   "license": "MIT",
+   "stars": 3530,
+   "pushed": "2026-11-05",
+   "category": "Kinetic and generative type"
+  },
+  {
+   "name": "svg-text-animate",
+   "url": "https://github.com/oubenruing/svg-text-animate",
+   "repo": "oubenruing/svg-text-animate",
+   "desc": "Turns text in a font file into an SVG stroke animation in the browser",
+   "license": "MIT",
+   "stars": 281,
+   "pushed": "2026-12-05",
    "category": "Kinetic and generative type"
   },
   {
@@ -708,7 +788,7 @@
    "repo": "steveruizok/perfect-freehand",
    "desc": "Turns pointer input into pressure-sensitive ink strokes with smooth outlines",
    "license": "MIT",
-   "stars": 5828,
+   "stars": 5909,
    "pushed": "2026-04-13",
    "category": "Hand lettering, calligraphy and stroke data"
   },
@@ -718,8 +798,8 @@
    "repo": "szimek/signature_pad",
    "desc": "Canvas drawing with velocity-based stroke width, exportable as SVG",
    "license": "MIT",
-   "stars": 12081,
-   "pushed": "2026-11-24",
+   "stars": 12089,
+   "pushed": "2026-12-23",
    "category": "Hand lettering, calligraphy and stroke data"
   },
   {
@@ -728,8 +808,8 @@
    "repo": "excalidraw/excalidraw",
    "desc": "Whiteboard with a hand-drawn look and bundled handwriting fonts",
    "license": "MIT",
-   "stars": 136301,
-   "pushed": "2026-11-25",
+   "stars": 137946,
+   "pushed": "2026-12-23",
    "category": "Hand lettering, calligraphy and stroke data"
   },
   {
@@ -738,7 +818,7 @@
    "repo": "googlefonts/caveat",
    "desc": "Casual brush-script handwriting font in a variable build",
    "license": "OFL-1.1",
-   "stars": 40,
+   "stars": 42,
    "pushed": "2026-11-10",
    "category": "Hand lettering, calligraphy and stroke data"
   },
@@ -748,7 +828,7 @@
    "repo": "isdat-type/Relief-SingleLine",
    "desc": "Single-line (monoline) font for plotters, engraving and CNC lettering",
    "license": "OFL-1.1",
-   "stars": 262,
+   "stars": 268,
    "pushed": "2025-02-18",
    "category": "Hand lettering, calligraphy and stroke data"
   },
@@ -758,7 +838,7 @@
    "repo": "chanind/hanzi-writer",
    "desc": "Animates Chinese character stroke order and runs handwriting quizzes in the browser",
    "license": "MIT",
-   "stars": 5083,
+   "stars": 5104,
    "pushed": "2025-12-31",
    "category": "Hand lettering, calligraphy and stroke data"
   },
@@ -768,7 +848,7 @@
    "repo": "chanind/hanzi-writer-data",
    "desc": "Per-character stroke JSON that Hanzi Writer reads",
    "license": "Arphic",
-   "stars": 777,
+   "stars": 789,
    "pushed": "2024-04-05",
    "category": "Hand lettering, calligraphy and stroke data"
   },
@@ -778,8 +858,8 @@
    "repo": "KanjiVG/kanjivg",
    "desc": "SVG stroke outlines and stroke order for Japanese kanji",
    "license": "CC BY-SA 3.0",
-   "stars": 1418,
-   "pushed": "2026-11-18",
+   "stars": 1441,
+   "pushed": "2026-11-28",
    "category": "Hand lettering, calligraphy and stroke data"
   },
   {
@@ -788,7 +868,7 @@
    "repo": "skishore/makemeahanzi",
    "desc": "Open Chinese character outlines, medians and dictionary data",
    "license": "LGPL-3.0 + Arphic",
-   "stars": 2771,
+   "stars": 2812,
    "pushed": "2026-03-08",
    "category": "Hand lettering, calligraphy and stroke data"
   },
@@ -798,7 +878,7 @@
    "repo": "the-moonwitch/Cozette",
    "desc": "11px bitmap programming font with wide symbol coverage",
    "license": "MIT",
-   "stars": 3888,
+   "stars": 3923,
    "pushed": "2026-08-14",
    "category": "Pixel and bitmap fonts"
   },
@@ -808,8 +888,8 @@
    "repo": "TakWolf/ark-pixel-font",
    "desc": "Pixel font covering Latin and CJK in several sizes and styles",
    "license": "OFL-1.1",
-   "stars": 5016,
-   "pushed": "2026-11-25",
+   "stars": 5111,
+   "pushed": "2026-12-19",
    "category": "Pixel and bitmap fonts"
   },
   {
@@ -818,8 +898,8 @@
    "repo": "TakWolf/fusion-pixel-font",
    "desc": "Pixel font merged from several open pixel sources for wide CJK coverage",
    "license": "OFL-1.1",
-   "stars": 3524,
-   "pushed": "2026-11-25",
+   "stars": 3632,
+   "pushed": "2026-12-19",
    "category": "Pixel and bitmap fonts"
   },
   {
@@ -829,7 +909,7 @@
    "desc": "Python library that builds OTF, TTF, WOFF2 and BDF fonts from pixel glyph data",
    "license": "MIT",
    "stars": 35,
-   "pushed": "2026-11-25",
+   "pushed": "2026-12-11",
    "category": "Pixel and bitmap fonts"
   },
   {
@@ -838,8 +918,8 @@
    "repo": "fcambus/spleen",
    "desc": "Monospaced bitmap font family in several sizes, from 5x8 to 32x64",
    "license": "BSD-2-Clause",
-   "stars": 1432,
-   "pushed": "2026-11-23",
+   "stars": 1448,
+   "pushed": "2026-12-20",
    "category": "Pixel and bitmap fonts"
   },
   {
@@ -848,7 +928,7 @@
    "repo": "IdreesInc/Monocraft",
    "desc": "Monospace font in the style of Minecraft's blocky lettering",
    "license": "OFL-1.1",
-   "stars": 11492,
+   "stars": 11666,
    "pushed": "2026-05-27",
    "category": "Pixel and bitmap fonts"
   },
@@ -858,8 +938,28 @@
    "repo": "rektdeckard/departure-mono",
    "desc": "Pixel-style monospace that stays crisp at 11px multiples",
    "license": "OFL-1.1",
-   "stars": 3669,
+   "stars": 3759,
    "pushed": "2026-09-13",
+   "category": "Pixel and bitmap fonts"
+  },
+  {
+   "name": "Tiny5",
+   "url": "https://github.com/Gissio/font_Tiny5",
+   "repo": "Gissio/font_Tiny5",
+   "desc": "Variable font family that stays readable at five pixels tall",
+   "license": "OFL-1.1",
+   "stars": 213,
+   "pushed": "2026-12-16",
+   "category": "Pixel and bitmap fonts"
+  },
+  {
+   "name": "Retro Pixel Font",
+   "url": "https://github.com/TakWolf/retro-pixel-font",
+   "repo": "TakWolf/retro-pixel-font",
+   "desc": "Set of pixel fonts with an old game feel, in several sizes",
+   "license": "OFL-1.1",
+   "stars": 207,
+   "pushed": "2026-12-07",
    "category": "Pixel and bitmap fonts"
   }
  ],

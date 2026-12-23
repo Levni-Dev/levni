@@ -1,6 +1,6 @@
 {
  "list": "awesome-open-design",
- "updated": "2026-11-26",
+ "updated": "2026-12-24",
  "entries": [
   {
    "name": "Penpot",
@@ -8,8 +8,8 @@
    "repo": "penpot/penpot",
    "desc": "Self-hostable vector design and prototyping tool built on SVG and CSS, with real-time collaboration",
    "license": "MPL-2.0",
-   "stars": 62738,
-   "pushed": "2026-11-25",
+   "stars": 63710,
+   "pushed": "2026-12-23",
    "category": "Design & prototyping tools"
   },
   {
@@ -28,8 +28,8 @@
    "repo": "KDE/krita",
    "desc": "Painting and illustration app with brush engines, layers and animation, built for artists",
    "license": "GPL-3.0",
-   "stars": 10809,
-   "pushed": "2026-11-25",
+   "stars": 11041,
+   "pushed": "2026-12-23",
    "category": "Design & prototyping tools"
   },
   {
@@ -38,8 +38,8 @@
    "repo": "GNOME/gimp",
    "desc": "Long-running raster photo editor with layers, masks, filters and a plug-in system",
    "license": "GPL-3.0",
-   "stars": 6624,
-   "pushed": "2026-11-25",
+   "stars": 6683,
+   "pushed": "2026-12-23",
    "category": "Design & prototyping tools"
   },
   {
@@ -48,8 +48,8 @@
    "repo": "blender/blender",
    "desc": "3D modelling, sculpting, rendering and animation suite; also good for product mockups and motion",
    "license": "GPL-2.0",
-   "stars": 22542,
-   "pushed": "2026-11-25",
+   "stars": 24151,
+   "pushed": "2026-12-23",
    "category": "Design & prototyping tools"
   },
   {
@@ -58,8 +58,8 @@
    "repo": "excalidraw/excalidraw",
    "desc": "Hand-drawn style whiteboard that runs in the browser and embeds as a React component",
    "license": "MIT",
-   "stars": 136301,
-   "pushed": "2026-11-25",
+   "stars": 137946,
+   "pushed": "2026-12-23",
    "category": "Design & prototyping tools"
   },
   {
@@ -68,8 +68,8 @@
    "repo": "GraphiteEditor/Graphite",
    "desc": "Rust-built vector and raster editor with a node-based, non-destructive workflow",
    "license": "Apache-2.0",
-   "stars": 28031,
-   "pushed": "2026-11-25",
+   "stars": 28353,
+   "pushed": "2026-12-23",
    "category": "Design & prototyping tools"
   },
   {
@@ -78,8 +78,8 @@
    "repo": "jgraph/drawio",
    "desc": "Diagram editor that works offline and self-hosts, with a large shape library",
    "license": "Apache-2.0",
-   "stars": 9581,
-   "pushed": "2026-11-25",
+   "stars": 10017,
+   "pushed": "2026-12-23",
    "category": "Design & prototyping tools"
   },
   {
@@ -88,18 +88,18 @@
    "repo": "mermaid-js/mermaid",
    "desc": "Draws flowcharts, sequence and other diagrams from plain text definitions",
    "license": "MIT",
-   "stars": 91253,
-   "pushed": "2026-11-25",
+   "stars": 91639,
+   "pushed": "2026-12-23",
    "category": "Design & prototyping tools"
   },
   {
    "name": "D2",
    "url": "https://d2lang.com",
-   "repo": "terrastruct/d2",
+   "repo": "d2lang/d2",
    "desc": "Declarative diagram language that compiles text into SVG with several layout engines",
    "license": "MPL-2.0",
-   "stars": 25915,
-   "pushed": "2026-11-25",
+   "stars": 26299,
+   "pushed": "2026-12-22",
    "category": "Design & prototyping tools"
   },
   {
@@ -108,8 +108,8 @@
    "repo": "drawdb-io/drawdb",
    "desc": "Browser database schema designer that exports SQL, no sign-up needed",
    "license": "AGPL-3.0",
-   "stars": 40434,
-   "pushed": "2026-11-25",
+   "stars": 40529,
+   "pushed": "2026-12-19",
    "category": "Design & prototyping tools"
   },
   {
@@ -118,8 +118,8 @@
    "repo": "mypaint/mypaint",
    "desc": "Lightweight painting app with an infinite canvas and pressure-sensitive brushes",
    "license": "GPL-2.0",
-   "stars": 3005,
-   "pushed": "2026-10-20",
+   "stars": 3035,
+   "pushed": "2026-12-20",
    "category": "Design & prototyping tools"
   },
   {
@@ -128,8 +128,18 @@
    "repo": "scribusproject/scribus",
    "desc": "Desktop publishing for print layouts, with CMYK colour and PDF export",
    "license": "GPL-2.0",
-   "stars": 659,
-   "pushed": "2026-11-23",
+   "stars": 673,
+   "pushed": "2026-12-23",
+   "category": "Design & prototyping tools"
+  },
+  {
+   "name": "LibreSprite",
+   "url": "https://libresprite.github.io",
+   "repo": "LibreSprite/LibreSprite",
+   "desc": "Pixel art and sprite animation editor, forked from the last GPL version of Aseprite",
+   "license": "GPL-2.0",
+   "stars": 9073,
+   "pushed": "2026-12-23",
    "category": "Design & prototyping tools"
   },
   {
@@ -168,8 +178,8 @@
    "repo": "Levni-Dev/levni",
    "desc": "1,600+ drawings usable as SVG in several style packs; credit \"drawings by Ortak Alan\"",
    "license": "CC BY 4.0",
-   "stars": 0,
-   "pushed": "2026-11-25",
+   "stars": 1,
+   "pushed": "2026-12-23",
    "category": "Open illustration libraries"
   },
   {
@@ -188,8 +198,8 @@
    "repo": "hfg-gmuend/openmoji",
    "desc": "Open-source emoji and icon set drawn on one consistent grid",
    "license": "CC BY-SA 4.0",
-   "stars": 4590,
-   "pushed": "2026-11-25",
+   "stars": 4605,
+   "pushed": "2026-12-14",
    "category": "Open illustration libraries"
   },
   {
@@ -198,7 +208,7 @@
    "repo": "jdecked/twemoji",
    "desc": "Maintained fork of Twitter's emoji set as SVG and PNG",
    "license": "MIT + CC BY 4.0",
-   "stars": 1934,
+   "stars": 1974,
    "pushed": "2026-06-01",
    "category": "Open illustration libraries"
   },
@@ -208,8 +218,8 @@
    "repo": "googlefonts/noto-emoji",
    "desc": "Google's emoji artwork and colour emoji font sources",
    "license": "OFL-1.1",
-   "stars": 5159,
-   "pushed": "2026-10-26",
+   "stars": 5222,
+   "pushed": "2026-12-14",
    "category": "Open illustration libraries"
   },
   {
@@ -218,8 +228,8 @@
    "repo": "lucide-icons/lucide",
    "desc": "Community fork of Feather with 1,500+ consistent stroke icons and packages for most frameworks",
    "license": "ISC",
-   "stars": 26002,
-   "pushed": "2026-11-25",
+   "stars": 26708,
+   "pushed": "2026-12-23",
    "category": "Open icon sets"
   },
   {
@@ -228,7 +238,7 @@
    "repo": "phosphor-icons/core",
    "desc": "Flexible icon family in six weights, from thin to duotone",
    "license": "MIT",
-   "stars": 408,
+   "stars": 435,
    "pushed": "2026-01-06",
    "category": "Open icon sets"
   },
@@ -238,8 +248,8 @@
    "repo": "tabler/tabler-icons",
    "desc": "Several thousand editable 24px stroke icons, delivered as SVG, font or React",
    "license": "MIT",
-   "stars": 22819,
-   "pushed": "2026-11-25",
+   "stars": 23107,
+   "pushed": "2026-12-23",
    "category": "Open icon sets"
   },
   {
@@ -248,7 +258,7 @@
    "repo": "tailwindlabs/heroicons",
    "desc": "Hand-crafted SVG icons by the Tailwind team in outline, solid and mini styles",
    "license": "MIT",
-   "stars": 23922,
+   "stars": 23969,
    "pushed": "2026-05-12",
    "category": "Open icon sets"
   },
@@ -258,8 +268,8 @@
    "repo": "iconoir-icons/iconoir",
    "desc": "Free icon library of 1,600+ SVG icons with packages for React, Vue and Flutter",
    "license": "MIT",
-   "stars": 4691,
-   "pushed": "2026-11-21",
+   "stars": 4762,
+   "pushed": "2026-12-17",
    "category": "Open icon sets"
   },
   {
@@ -268,8 +278,8 @@
    "repo": "iconify/iconify",
    "desc": "One API and tooling over 200+ open icon sets; each set keeps its own licence",
    "license": "MIT",
-   "stars": 6416,
-   "pushed": "2026-11-25",
+   "stars": 6457,
+   "pushed": "2026-12-23",
    "category": "Open icon sets"
   },
   {
@@ -278,7 +288,7 @@
    "repo": "radix-ui/icons",
    "desc": "Crisp 15x15 icon set made for dense interfaces",
    "license": "MIT",
-   "stars": 2713,
+   "stars": 2721,
    "pushed": "2026-04-02",
    "category": "Open icon sets"
   },
@@ -288,8 +298,8 @@
    "repo": "twbs/icons",
    "desc": "2,000+ SVG icons, usable as sprite, font or inline SVG",
    "license": "MIT",
-   "stars": 8193,
-   "pushed": "2026-11-23",
+   "stars": 8203,
+   "pushed": "2026-12-07",
    "category": "Open icon sets"
   },
   {
@@ -298,7 +308,7 @@
    "repo": "google/material-design-icons",
    "desc": "Google's Material Symbols and legacy icons as SVG and variable font",
    "license": "Apache-2.0",
-   "stars": 54369,
+   "stars": 54560,
    "pushed": "2026-10-23",
    "category": "Open icon sets"
   },
@@ -308,7 +318,7 @@
    "repo": "ionic-team/ionicons",
    "desc": "Outline, filled and sharp icons for web, iOS and Android",
    "license": "MIT",
-   "stars": 18267,
+   "stars": 18299,
    "pushed": "2026-11-19",
    "category": "Open icon sets"
   },
@@ -318,8 +328,8 @@
    "repo": "simple-icons/simple-icons",
    "desc": "Single-colour SVG logos of popular brands; brand marks stay trademarks of their owners",
    "license": "CC0-1.0",
-   "stars": 26268,
-   "pushed": "2026-11-24",
+   "stars": 26404,
+   "pushed": "2026-12-22",
    "category": "Open icon sets"
   },
   {
@@ -328,8 +338,88 @@
    "repo": "game-icons/icons",
    "desc": "4,000+ one-colour icons for games and illustrations, recolourable online",
    "license": "CC BY 3.0",
-   "stars": 1373,
+   "stars": 1382,
    "pushed": "2026-04-23",
+   "category": "Open icon sets"
+  },
+  {
+   "name": "Boxicons",
+   "url": "https://boxicons.com",
+   "repo": "box-icons/boxicons",
+   "desc": "Web icons on a 24px grid with brand logos; the free packs are open, a paid tier adds more styles",
+   "license": "MIT",
+   "stars": 3180,
+   "pushed": "2026-12-09",
+   "category": "Open icon sets"
+  },
+  {
+   "name": "coolicons",
+   "url": "https://coolicons.cool",
+   "repo": "krystonschwarze/coolicons",
+   "desc": "2,000+ icons in five styles with sharp, regular or round corners, for code and Figma",
+   "license": "MIT",
+   "stars": 520,
+   "pushed": "2026-12-20",
+   "category": "Open icon sets"
+  },
+  {
+   "name": "Octicons",
+   "url": "https://primer.style/octicons/",
+   "repo": "primer/octicons",
+   "desc": "GitHub's own interface icons as SVG, with packages for several frameworks",
+   "license": "MIT",
+   "stars": 8802,
+   "pushed": "2026-12-17",
+   "category": "Open icon sets"
+  },
+  {
+   "name": "AnimateIcons",
+   "url": "https://animateicons.in",
+   "repo": "Avijit07x/animateicons",
+   "desc": "1,500 animated icons for React, Vue, Angular and plain JavaScript, each tuned by hand",
+   "license": "MIT",
+   "stars": 1594,
+   "pushed": "2026-12-03",
+   "category": "Open icon sets"
+  },
+  {
+   "name": "Its Hover",
+   "url": "https://itshover.com",
+   "repo": "itshover/itshover",
+   "desc": "React icons that animate on interaction; copy the source and change the motion",
+   "license": "Apache-2.0",
+   "stars": 2759,
+   "pushed": "2026-12-20",
+   "category": "Open icon sets"
+  },
+  {
+   "name": "Devicon",
+   "url": "https://devicon.dev",
+   "repo": "devicons/devicon",
+   "desc": "Logos of programming languages and developer tools as SVG and font; marks belong to their owners",
+   "license": "MIT",
+   "stars": 11897,
+   "pushed": "2026-12-23",
+   "category": "Open icon sets"
+  },
+  {
+   "name": "SVGL",
+   "url": "https://svgl.app",
+   "repo": "pheralb/svgl",
+   "desc": "Searchable library of brand logos as SVG; marks belong to their owners",
+   "license": "MIT",
+   "stars": 6457,
+   "pushed": "2026-12-06",
+   "category": "Open icon sets"
+  },
+  {
+   "name": "Lobe Icons",
+   "url": "https://icons.lobehub.com",
+   "repo": "lobehub/lobe-icons",
+   "desc": "Logos of AI models and providers for React or as static files; marks belong to their owners",
+   "license": "MIT",
+   "stars": 2830,
+   "pushed": "2026-12-11",
    "category": "Open icon sets"
   },
   {
@@ -338,8 +428,8 @@
    "repo": "google/fonts",
    "desc": "Large catalogue of web and print fonts, all downloadable and self-hostable",
    "license": "OFL-1.1",
-   "stars": 20804,
-   "pushed": "2026-11-25",
+   "stars": 20957,
+   "pushed": "2026-12-23",
    "category": "Open fonts & type"
   },
   {
@@ -348,8 +438,8 @@
    "repo": "fontsource/fontsource",
    "desc": "Open fonts packaged as npm modules for self-hosting without a font CDN",
    "license": "MIT",
-   "stars": 6301,
-   "pushed": "2026-11-09",
+   "stars": 6363,
+   "pushed": "2026-12-21",
    "category": "Open fonts & type"
   },
   {
@@ -368,8 +458,8 @@
    "repo": "fonttools/fonttools",
    "desc": "Python library and CLI to read, subset, convert and edit font files",
    "license": "MIT",
-   "stars": 5339,
-   "pushed": "2026-11-25",
+   "stars": 5376,
+   "pushed": "2026-12-23",
    "category": "Open fonts & type"
   },
   {
@@ -378,8 +468,8 @@
    "repo": "fontforge/fontforge",
    "desc": "Font editor for drawing glyphs and generating OpenType and web fonts",
    "license": "GPL-3.0",
-   "stars": 8101,
-   "pushed": "2026-11-23",
+   "stars": 8158,
+   "pushed": "2026-12-23",
    "category": "Open fonts & type"
   },
   {
@@ -388,8 +478,8 @@
    "repo": "color-js/color.js",
    "desc": "Colour library with CSS Color 4 spaces, OKLCH, gamut mapping and contrast maths",
    "license": "MIT",
-   "stars": 2329,
-   "pushed": "2026-11-24",
+   "stars": 2338,
+   "pushed": "2026-12-21",
    "category": "Colour & palette tools"
   },
   {
@@ -398,7 +488,7 @@
    "repo": "gka/chroma.js",
    "desc": "Small JS library for colour conversion, scales and palette interpolation",
    "license": "BSD-3-Clause",
-   "stars": 10604,
+   "stars": 10645,
    "pushed": "2026-11-16",
    "category": "Colour & palette tools"
   },
@@ -408,7 +498,7 @@
    "repo": "meodai/poline",
    "desc": "Generates palettes by walking a line through colour space between anchor points",
    "license": "MIT",
-   "stars": 1270,
+   "stars": 1281,
    "pushed": "2026-06-28",
    "category": "Colour & palette tools"
   },
@@ -418,7 +508,7 @@
    "repo": "adobe/leonardo",
    "desc": "Builds contrast-targeted colour scales for accessible design systems",
    "license": "Apache-2.0",
-   "stars": 2196,
+   "stars": 2228,
    "pushed": "2026-07-08",
    "category": "Colour & palette tools"
   },
@@ -428,7 +518,7 @@
    "repo": "radix-ui/colors",
    "desc": "12-step colour scales with matching dark mode, designed for UI",
    "license": "MIT",
-   "stars": 1750,
+   "stars": 1781,
    "pushed": "2025-12-17",
    "category": "Colour & palette tools"
   },
@@ -438,7 +528,7 @@
    "repo": "axismaps/colorbrewer",
    "desc": "Classic cartographic palettes, sequential, diverging and qualitative, with colour-blind flags",
    "license": "Apache-2.0",
-   "stars": 1121,
+   "stars": 1122,
    "pushed": "2026-02-25",
    "category": "Colour & palette tools"
   },
@@ -448,7 +538,7 @@
    "repo": "catppuccin/catppuccin",
    "desc": "Pastel colour scheme in four flavours with ports for hundreds of tools",
    "license": "MIT",
-   "stars": 19979,
+   "stars": 20050,
    "pushed": "2026-07-25",
    "category": "Colour & palette tools"
   },
@@ -458,8 +548,8 @@
    "repo": "meodai/color-names",
    "desc": "Large list of human-readable colour names, with an API for naming any hex",
    "license": "MIT",
-   "stars": 3116,
-   "pushed": "2026-11-19",
+   "stars": 3130,
+   "pushed": "2026-12-23",
    "category": "Colour & palette tools"
   },
   {
@@ -468,7 +558,7 @@
    "repo": "ghosh/uiGradients",
    "desc": "Curated gradient collection with JSON data and CSS output",
    "license": "MIT",
-   "stars": 6031,
+   "stars": 6041,
    "pushed": "2026-03-16",
    "category": "Colour & palette tools"
   },
@@ -478,8 +568,8 @@
    "repo": "processing/p5.js",
    "desc": "Processing's friendly JavaScript sketching library for the browser",
    "license": "LGPL-2.1",
-   "stars": 24432,
-   "pushed": "2026-11-24",
+   "stars": 24593,
+   "pushed": "2026-12-21",
    "category": "Generative & creative coding"
   },
   {
@@ -488,8 +578,8 @@
    "repo": "processing/processing4",
    "desc": "The original Java sketchbook for learning to code visual art",
    "license": "GPL-2.0",
-   "stars": 549,
-   "pushed": "2026-11-24",
+   "stars": 561,
+   "pushed": "2026-12-15",
    "category": "Generative & creative coding"
   },
   {
@@ -498,8 +588,8 @@
    "repo": "mrdoob/three.js",
    "desc": "Standard WebGL and WebGPU 3D library for the web",
    "license": "MIT",
-   "stars": 119390,
-   "pushed": "2026-11-25",
+   "stars": 122250,
+   "pushed": "2026-12-23",
    "category": "Generative & creative coding"
   },
   {
@@ -508,8 +598,8 @@
    "repo": "paperjs/paper.js",
    "desc": "Vector graphics scripting framework on top of canvas, with a clean path API",
    "license": "MIT",
-   "stars": 15213,
-   "pushed": "2026-11-25",
+   "stars": 15274,
+   "pushed": "2026-12-23",
    "category": "Generative & creative coding"
   },
   {
@@ -518,8 +608,8 @@
    "repo": "jonobr1/two.js",
    "desc": "Renderer-agnostic 2D drawing API for SVG, canvas and WebGL",
    "license": "MIT",
-   "stars": 8769,
-   "pushed": "2026-11-25",
+   "stars": 9165,
+   "pushed": "2026-12-22",
    "category": "Generative & creative coding"
   },
   {
@@ -528,7 +618,7 @@
    "repo": "mattdesl/canvas-sketch",
    "desc": "Framework for print-ready generative sketches with hot reload and PNG, SVG and video export",
    "license": "MIT",
-   "stars": 5333,
+   "stars": 5344,
    "pushed": "2026-06-02",
    "category": "Generative & creative coding"
   },
@@ -538,8 +628,8 @@
    "repo": "openrndr/openrndr",
    "desc": "Kotlin framework for creative coding, live-coding and real-time graphics",
    "license": "BSD-2-Clause",
-   "stars": 989,
-   "pushed": "2026-11-24",
+   "stars": 994,
+   "pushed": "2026-12-22",
    "category": "Generative & creative coding"
   },
   {
@@ -548,8 +638,8 @@
    "repo": "nannou-org/nannou",
    "desc": "Creative coding framework for Rust, with Processing-style sketches and GPU rendering",
    "license": "MIT",
-   "stars": 6793,
-   "pushed": "2026-11-09",
+   "stars": 6799,
+   "pushed": "2026-12-02",
    "category": "Generative & creative coding"
   },
   {
@@ -558,17 +648,17 @@
    "repo": "nodebox/nodebox",
    "desc": "Node-based generative design app that outputs vectors",
    "license": "GPL-2.0",
-   "stars": 794,
-   "pushed": "2026-11-04",
+   "stars": 796,
+   "pushed": "2026-12-21",
    "category": "Generative & creative coding"
   },
   {
    "name": "Shader Park",
-   "url": "https://shader-park.com",
+   "url": "https://shaderpark.com",
    "repo": "shader-park/shader-park-core",
    "desc": "Write 3D shapes in JavaScript-like code that compiles to GLSL",
    "license": "MIT",
-   "stars": 833,
+   "stars": 834,
    "pushed": "2026-10-05",
    "category": "Generative & creative coding"
   },
@@ -578,7 +668,7 @@
    "repo": "motion-canvas/motion-canvas",
    "desc": "Code animated vector graphics in TypeScript with a live editor and video export",
    "license": "MIT",
-   "stars": 20232,
+   "stars": 21580,
    "pushed": "2026-07-02",
    "category": "Generative & creative coding"
   },
@@ -588,8 +678,28 @@
    "repo": "airbnb/lottie-web",
    "desc": "Plays After Effects animations exported as JSON in the browser",
    "license": "MIT",
-   "stars": 32586,
+   "stars": 33356,
    "pushed": "2025-09-01",
+   "category": "Generative & creative coding"
+  },
+  {
+   "name": "css-doodle",
+   "url": "https://css-doodle.com",
+   "repo": "css-doodle/css-doodle",
+   "desc": "Web component that draws generative patterns from CSS rules on a grid",
+   "license": "MPL-2.0",
+   "stars": 6144,
+   "pushed": "2026-12-23",
+   "category": "Generative & creative coding"
+  },
+  {
+   "name": "prettymaps",
+   "url": "https://github.com/marceloprates/prettymaps",
+   "repo": "marceloprates/prettymaps",
+   "desc": "Python library that draws poster-like maps from OpenStreetMap data",
+   "license": "AGPL-3.0",
+   "stars": 14407,
+   "pushed": "2026-07-30",
    "category": "Generative & creative coding"
   },
   {
@@ -598,8 +708,8 @@
    "repo": "carbon-design-system/carbon",
    "desc": "IBM's design system with React and web components, tokens and guidelines",
    "license": "Apache-2.0",
-   "stars": 9646,
-   "pushed": "2026-11-25",
+   "stars": 9717,
+   "pushed": "2026-12-23",
    "category": "Design systems & UI kits"
   },
   {
@@ -608,8 +718,8 @@
    "repo": "alphagov/govuk-frontend",
    "desc": "UK government components and styles; code is MIT, the crown logo and font are restricted",
    "license": "MIT",
-   "stars": 1483,
-   "pushed": "2026-11-25",
+   "stars": 1493,
+   "pushed": "2026-12-23",
    "category": "Design systems & UI kits"
   },
   {
@@ -618,8 +728,8 @@
    "repo": "primer/react",
    "desc": "GitHub's React component library and design system",
    "license": "MIT",
-   "stars": 3941,
-   "pushed": "2026-11-25",
+   "stars": 3959,
+   "pushed": "2026-12-23",
    "category": "Design systems & UI kits"
   },
   {
@@ -628,8 +738,8 @@
    "repo": "patternfly/patternfly",
    "desc": "Red Hat's enterprise design system with components and guidelines",
    "license": "MIT",
-   "stars": 825,
-   "pushed": "2026-11-25",
+   "stars": 827,
+   "pushed": "2026-12-23",
    "category": "Design systems & UI kits"
   },
   {
@@ -638,8 +748,8 @@
    "repo": "shadcn-ui/ui",
    "desc": "Copy-paste React components built on Radix and Tailwind that you own and edit",
    "license": "MIT",
-   "stars": 129079,
-   "pushed": "2026-11-25",
+   "stars": 131410,
+   "pushed": "2026-12-23",
    "category": "Design systems & UI kits"
   },
   {
@@ -648,8 +758,8 @@
    "repo": "radix-ui/primitives",
    "desc": "Unstyled, accessible React building blocks for dialogs, menus and more",
    "license": "MIT",
-   "stars": 19580,
-   "pushed": "2026-10-14",
+   "stars": 19857,
+   "pushed": "2026-12-23",
    "category": "Design systems & UI kits"
   },
   {
@@ -658,8 +768,8 @@
    "repo": "saadeghi/daisyui",
    "desc": "Tailwind plugin that adds themed component classes such as btn and card",
    "license": "MIT",
-   "stars": 42995,
-   "pushed": "2026-11-20",
+   "stars": 43240,
+   "pushed": "2026-12-10",
    "category": "Design systems & UI kits"
   },
   {
@@ -668,7 +778,7 @@
    "repo": "argyleink/open-props",
    "desc": "Ready-made CSS custom properties for colours, easings, shadows and sizes",
    "license": "MIT",
-   "stars": 5587,
+   "stars": 5634,
    "pushed": "2026-10-11",
    "category": "Design systems & UI kits"
   },
@@ -678,8 +788,8 @@
    "repo": "material-components/material-web",
    "desc": "Material 3 components as framework-free web components",
    "license": "Apache-2.0",
-   "stars": 11475,
-   "pushed": "2026-11-25",
+   "stars": 11566,
+   "pushed": "2026-12-18",
    "category": "Design systems & UI kits"
   },
   {
@@ -688,8 +798,18 @@
    "repo": "tailwindlabs/tailwindcss",
    "desc": "Utility-first CSS framework, used here as a design-token base",
    "license": "MIT",
-   "stars": 98829,
-   "pushed": "2026-11-25",
+   "stars": 99195,
+   "pushed": "2026-12-09",
+   "category": "Design systems & UI kits"
+  },
+  {
+   "name": "Style Dictionary",
+   "url": "https://styledictionary.com",
+   "repo": "style-dictionary/style-dictionary",
+   "desc": "Builds one set of design tokens into code for web, iOS, Android and more",
+   "license": "Apache-2.0",
+   "stars": 4955,
+   "pushed": "2026-12-16",
    "category": "Design systems & UI kits"
   },
   {
@@ -738,8 +858,8 @@
    "repo": "lovell/sharp",
    "desc": "Fast Node.js image resizing and conversion built on libvips",
    "license": "Apache-2.0",
-   "stars": 32869,
-   "pushed": "2026-11-24",
+   "stars": 32953,
+   "pushed": "2026-12-22",
    "category": "Image processing & export"
   },
   {
@@ -748,8 +868,8 @@
    "repo": "GoogleChromeLabs/squoosh",
    "desc": "In-browser image compressor with side-by-side codec comparison and a CLI",
    "license": "Apache-2.0",
-   "stars": 26227,
-   "pushed": "2026-10-22",
+   "stars": 26324,
+   "pushed": "2026-12-15",
    "category": "Image processing & export"
   },
   {
@@ -758,8 +878,8 @@
    "repo": "svg/svgo",
    "desc": "Node tool that optimises SVG files by stripping metadata and redundant markup",
    "license": "MIT",
-   "stars": 22838,
-   "pushed": "2026-11-08",
+   "stars": 22883,
+   "pushed": "2026-12-06",
    "category": "Image processing & export"
   },
   {
@@ -768,8 +888,8 @@
    "repo": "libvips/libvips",
    "desc": "Streaming image library that processes large files with low memory",
    "license": "LGPL-2.1",
-   "stars": 11837,
-   "pushed": "2026-11-25",
+   "stars": 11908,
+   "pushed": "2026-12-23",
    "category": "Image processing & export"
   },
   {
@@ -778,8 +898,8 @@
    "repo": "linebender/resvg",
    "desc": "Small, accurate SVG renderer that turns SVG into PNG from the CLI or as a library",
    "license": "Apache-2.0",
-   "stars": 4218,
-   "pushed": "2026-11-25",
+   "stars": 4291,
+   "pushed": "2026-12-13",
    "category": "Image processing & export"
   },
   {
@@ -788,18 +908,18 @@
    "repo": "visioncortex/vtracer",
    "desc": "Converts raster images into SVG, including full-colour ones",
    "license": "MIT",
-   "stars": 7610,
-   "pushed": "2026-11-23",
+   "stars": 7843,
+   "pushed": "2026-12-23",
    "category": "Image processing & export"
   },
   {
    "name": "oxipng",
-   "url": "https://github.com/shssoichiro/oxipng",
-   "repo": "shssoichiro/oxipng",
+   "url": "https://github.com/oxipng/oxipng",
+   "repo": "oxipng/oxipng",
    "desc": "Multithreaded lossless PNG optimiser written in Rust",
    "license": "MIT",
-   "stars": 4337,
-   "pushed": "2026-11-13",
+   "stars": 4397,
+   "pushed": "2026-12-20",
    "category": "Image processing & export"
   },
   {
@@ -808,8 +928,8 @@
    "repo": "danielgatis/rembg",
    "desc": "Removes image backgrounds locally via CLI, library or server; model weights carry their own terms",
    "license": "MIT",
-   "stars": 25681,
-   "pushed": "2026-11-24",
+   "stars": 26342,
+   "pushed": "2026-12-23",
    "category": "Image processing & export"
   },
   {
@@ -818,8 +938,8 @@
    "repo": "libjxl/libjxl",
    "desc": "Reference encoder and decoder for JPEG XL",
    "license": "BSD-3-Clause",
-   "stars": 3870,
-   "pushed": "2026-11-25",
+   "stars": 3912,
+   "pushed": "2026-12-23",
    "category": "Image processing & export"
   },
   {
@@ -828,8 +948,8 @@
    "repo": "FFmpeg/FFmpeg",
    "desc": "Command-line tool for converting, cutting and filtering video, audio and image sequences",
    "license": "LGPL-2.1",
-   "stars": 68187,
-   "pushed": "2026-11-25",
+   "stars": 70270,
+   "pushed": "2026-12-23",
    "category": "Image processing & export"
   },
   {
@@ -838,8 +958,8 @@
    "repo": "vercel/satori",
    "desc": "Turns HTML and CSS into SVG, commonly used to render social cards without a browser",
    "license": "MPL-2.0",
-   "stars": 14218,
-   "pushed": "2026-11-25",
+   "stars": 14317,
+   "pushed": "2026-12-18",
    "category": "Image processing & export"
   },
   {
@@ -858,7 +978,7 @@
    "repo": "makew0rld/didder",
    "desc": "Command-line image dithering with many error-diffusion and ordered methods and custom palettes",
    "license": "GPL-3.0",
-   "stars": 533,
+   "stars": 541,
    "pushed": "2026-02-04",
    "category": "Print, riso & dithering"
   },
@@ -868,7 +988,7 @@
    "repo": "Tezumie/Image-to-Pixel",
    "desc": "Editor and JS API that converts images to pixel art with dithering and palette control",
    "license": "MIT",
-   "stars": 571,
+   "stars": 589,
    "pushed": "2026-11-11",
    "category": "Print, riso & dithering"
   },
@@ -878,7 +998,7 @@
    "repo": "robertkist/ditherista",
    "desc": "Desktop dithering app for Windows, Linux and macOS with many algorithms",
    "license": "MIT",
-   "stars": 315,
+   "stars": 329,
    "pushed": "2025-10-16",
    "category": "Print, riso & dithering"
   },
@@ -888,7 +1008,7 @@
    "repo": "niccolofanton/dithering-shader",
    "desc": "Real-time Bayer dithering post-effect for React Three Fiber scenes",
    "license": "MIT",
-   "stars": 298,
+   "stars": 302,
    "pushed": "2026-09-20",
    "category": "Print, riso & dithering"
   },
@@ -898,7 +1018,7 @@
    "repo": "sevenevesai/riso-windowseat",
    "desc": "Procedural risograph-style animated films, each in a single HTML file",
    "license": "MIT",
-   "stars": 326,
+   "stars": 332,
    "pushed": "2026-10-28",
    "category": "Print, riso & dithering"
   },
@@ -908,7 +1028,7 @@
    "repo": "yanliudesign/mono-color-skill",
    "desc": "Agent skill for one-ink editorial images with halftone photography and warm paper tones",
    "license": "MIT",
-   "stars": 3736,
+   "stars": 3900,
    "pushed": "2026-09-02",
    "category": "Print, riso & dithering"
   },
@@ -918,8 +1038,8 @@
    "repo": "typst/typst",
    "desc": "Markup-based typesetting system that compiles fast to PDF, an alternative to LaTeX",
    "license": "Apache-2.0",
-   "stars": 57418,
-   "pushed": "2026-11-24",
+   "stars": 58057,
+   "pushed": "2026-12-23",
    "category": "Print, riso & dithering"
   },
   {
@@ -928,8 +1048,8 @@
    "repo": "Kozea/WeasyPrint",
    "desc": "Renders HTML and CSS to print-ready PDF without a browser",
    "license": "BSD-3-Clause",
-   "stars": 9810,
-   "pushed": "2026-11-24",
+   "stars": 9869,
+   "pushed": "2026-12-20",
    "category": "Print, riso & dithering"
   },
   {
@@ -938,7 +1058,7 @@
    "repo": "marp-team/marp",
    "desc": "Markdown to slide decks and PDF, with CLI and editor integration",
    "license": "MIT",
-   "stars": 12789,
+   "stars": 12857,
    "pushed": "2026-11-07",
    "category": "Print, riso & dithering"
   },
@@ -948,8 +1068,8 @@
    "repo": "slidevjs/slidev",
    "desc": "Developer-oriented slides written in Markdown and Vue, exportable to PDF and PNG",
    "license": "MIT",
-   "stars": 49635,
-   "pushed": "2026-11-05",
+   "stars": 49914,
+   "pushed": "2026-12-21",
    "category": "Print, riso & dithering"
   },
   {
@@ -958,8 +1078,8 @@
    "repo": "Levni-Dev/levni",
    "desc": "Design engine for agents: draws covers, icons and posters from JSON, with MCP and CLI, no image model",
    "license": "MIT + CC BY 4.0",
-   "stars": 0,
-   "pushed": "2026-11-25",
+   "stars": 1,
+   "pushed": "2026-12-23",
    "category": "Design for agents"
   },
   {
@@ -968,8 +1088,8 @@
    "repo": "pbakaus/impeccable",
    "desc": "Design vocabulary and commands for coding agents to steer, critique and audit front-end work",
    "license": "Apache-2.0",
-   "stars": 116841,
-   "pushed": "2026-11-25",
+   "stars": 130143,
+   "pushed": "2026-12-23",
    "category": "Design for agents"
   },
   {
@@ -978,8 +1098,8 @@
    "repo": "anthropics/skills",
    "desc": "Reference skills including frontend-design, canvas-design and algorithmic-art for agents",
    "license": "Apache-2.0",
-   "stars": 200471,
-   "pushed": "2026-11-16",
+   "stars": 211274,
+   "pushed": "2026-12-22",
    "category": "Design for agents"
   },
   {
@@ -988,7 +1108,7 @@
    "repo": "cloveric/claude-drawing-skill",
    "desc": "Skill for procedural illustration in 83 styles with numpy and Pillow on CPU, no image model",
    "license": "MIT",
-   "stars": 409,
+   "stars": 734,
    "pushed": "2026-11-08",
    "category": "Design for agents"
   },
@@ -998,8 +1118,8 @@
    "repo": "onlook-dev/onlook",
    "desc": "Open-source visual editor where you design on a live React app and AI edits the code",
    "license": "Apache-2.0",
-   "stars": 27941,
-   "pushed": "2026-11-25",
+   "stars": 28576,
+   "pushed": "2026-12-23",
    "category": "Design for agents"
   },
   {
@@ -1008,8 +1128,8 @@
    "repo": "mermaid-js/mermaid-cli",
    "desc": "Command-line renderer from Mermaid text to SVG, PNG or PDF, handy for agent output",
    "license": "MIT",
-   "stars": 5196,
-   "pushed": "2026-11-23",
+   "stars": 5238,
+   "pushed": "2026-12-22",
    "category": "Design for agents"
   },
   {
@@ -1018,8 +1138,8 @@
    "repo": "microsoft/playwright",
    "desc": "Browser automation that agents use to screenshot HTML designs and check layouts",
    "license": "Apache-2.0",
-   "stars": 101068,
-   "pushed": "2026-11-25",
+   "stars": 103274,
+   "pushed": "2026-12-23",
    "category": "Design for agents"
   }
  ],

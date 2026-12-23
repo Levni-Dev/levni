@@ -23,13 +23,13 @@ const total = props.reduce((n, p) => n + p.variants.length, 0);
 const PER = 120;
 const first = props.slice(0, PER);
 const pages = Math.ceil(props.length / PER);
-const title = 'Library';
+const title = 'Free SVG icons and hand-inked drawings';
 const description = `Browse all ${props.length.toLocaleString("en")} drawings in the Levni Folio: icons, objects and spot illustrations in one hand-inked style, free under CC BY 4.0.`;
 ---
 <Base og="/og/library.png" title={title} description={description}>
   <section class="wrap lib-head brand-hero">
     <p class="eyebrow">The Levni Folio · CC BY 4.0</p>
-    <h1>Library</h1>
+    <h1>Free SVG icons and drawings</h1>
     <p class="lede">
       {props.length.toLocaleString("en")} drawn objects, {total.toLocaleString("en")} variants. Every one can be placed in a scene by name, recoloured by a style pack,
       and used anywhere with credit “drawings by Ortak Alan”. <a href="/library/in-use/">See them in use</a>.

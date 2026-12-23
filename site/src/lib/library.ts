@@ -11,6 +11,10 @@ export const CATS = CATEGORIES as Record<string, string>;
 // "coffee-cup" -> "Coffee cup"; the pixel set reads "Pixel arrow up"
 export const human = (name: string) => { const s = name.replace(/-/g, ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
 
+// what people type for it: the pixel set and the redrawn line set are icons, the rest are drawings
+export const isPixel = (p: Prop) => p.name.startsWith('pixel-');
+export const heading = (p: Prop) => `${human(p.name)} ${isPixel(p) || sourceOf(p) ? 'icon' : 'drawing'}`;
+
 // the variant note without the source line ("…, line icon redrawn from Tabler Icons (MIT)"); pixel icons keep their weight
 export const cleanNote = (note: string) => {
   const px = /,? ?(regular|thin|solid|glyph) pixel icon/i.exec(note);

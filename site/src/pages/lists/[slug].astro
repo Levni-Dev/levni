@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LISTS, groupByCategory } from '../../data/lists';
+import { LISTS, checked, groupByCategory } from '../../data/lists';
 import { SITE } from '../../site';
 
 export function getStaticPaths() {
@@ -19,7 +19,7 @@ const jsonld = [{
   itemListElement: list.entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.name, url: e.url, description: e.desc })),
 }];
 ---
-<Base og={`/og/list-${list.slug}.png`} title={`${list.title}: ${list.entries.length} open-source picks`} description={list.description} jsonld={jsonld}>
+<Base og={`/og/list-${list.slug}.png`} title={`${list.entries.length} ${list.search}`} description={list.description} jsonld={jsonld}>
   <header class="wrap brand-hero">
     <p class="eyebrow">No FOMO lists · {list.entries.length} entries</p>
     <h1>{list.title}</h1>
@@ -50,7 +50,7 @@ const jsonld = [{
       <section class="more" aria-label="More lists">
         <h2>More No FOMO lists</h2>
         <ul class="more-l">{others.map((l) => <li><a href={`/lists/${l.slug}/`}><b>{l.title}</b> <span>{l.short}</span></a></li>)}</ul>
-        <p class="note">Data from <a href={`https://github.com/${list.repo}/blob/main/data/entries.json`}>data/entries.json</a> (CC0). Last checked 26 November 2026. Levni appears in these lists once, as an ordinary entry.</p>
+        <p class="note">Data from <a href={`https://github.com/${list.repo}/blob/main/data/entries.json`}>data/entries.json</a> (CC0). Last checked {checked}. Levni appears in these lists once, as an ordinary entry.</p>
       </section>
     </div>
   </div>

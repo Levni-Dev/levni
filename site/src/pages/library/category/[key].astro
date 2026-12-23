@@ -15,9 +15,9 @@ const label = CATS[key];
 const n = items.length;
 const url = `${SITE.url}/library/category/${key}/`;
 const examples = items.filter((p) => !p.name.startsWith('pixel-')).slice(0, 6).map((p) => human(p.name).toLowerCase());
-const title = `${n} free ${label.toLowerCase()} illustrations`;
+const title = `${label}: ${n} free SVG icons and drawings`;
 const description = (() => {
-  const base = `${n} free ${label.toLowerCase()} illustrations in one hand-inked style, as SVG. CC BY 4.0.`;
+  const base = `${n} free ${label.toLowerCase()} icons and drawings in one hand-inked style, as SVG. CC BY 4.0.`;
   const ex = examples.slice(0, 4).join(', ');
   return ex && base.length + ex.length + 14 <= 158 ? `${base} Includes ${ex}.` : base;
 })();

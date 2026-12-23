@@ -24,8 +24,18 @@ const LOOKS = [
   { id: 'red', name: 'Red', dot: '#ff3a44' },
   { id: 'ink', name: 'Ink', dot: '#1b1340' },
 ];
+const faq = [
+  { q: 'How do I draw my own icons?', a: 'Pick a set or press Surprise me. You get one thing to draw at a time, with a faint line to go over if you want it. After three drawings you have a small icon set, and you can keep going.' },
+  { q: 'I cannot draw. Will it work?', a: 'Yes. Everything it asks for takes a few lines: a fish, a sock, a key. Your lines are tidied a little, and a slider sets how much, from your raw hand to neat.' },
+  { q: 'What do I get at the end?', a: 'Your icons as SVG files and a poster to share. The SVGs open in Figma, Illustrator or any code editor. There is no account and no price.' },
+  { q: 'Who owns what I draw?', a: 'You do. Your drawings stay on your device unless you add them to the wall. The ones you add are checked first, then anyone can use them without credit (CC0).' },
+];
+const jsonld = [
+  { '@type': 'WebApplication', name: 'Levni Draw', applicationCategory: 'DesignApplication', operatingSystem: 'Any (web browser)', url: 'https://levni.dev/draw/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
 ---
-<Base bare og="/og/draw.png" title="Draw your icons" description="Three quick drawings with your finger. They become your own icon set. Your turn.">
+<Base bare og="/og/draw.png" title="Draw your own icons online, free" description="Draw your own icons with a finger or a mouse: three quick drawings become a matching SVG icon set. Easy things to draw, with lines to follow. Free, no sign-up." jsonld={jsonld}>
   <div class="di" id="di" data-packs={JSON.stringify(PACKS)} data-themes={JSON.stringify(themes)}>
     <section class="wall" id="view-wall" hidden>
       <div class="side">
@@ -76,6 +86,11 @@ const LOOKS = [
         <p>A design studio that draws. People draw with a finger here; AI agents draw with a little JSON. Covers, brand kits, posters and motion come out in one hand-inked style. Free and open source.</p>
         <a href="/">See what Levni makes →</a>
       </aside>
+      <section class="ask" aria-labelledby="di-faq">
+        <h2 id="di-faq">Questions</h2>
+        {faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        <p class="fine">Need one now? <a href="/library/">Free SVG icons and drawings</a>, or <a href="/lists/open-design/#open-icon-sets">other open icon sets</a>.</p>
+      </section>
     </section>
 
     <section class="cover" id="view-place" hidden>
@@ -1260,6 +1275,10 @@ const LOOKS = [
   .di .about p { margin: 12px 0 16px; line-height: 1.45; }
   .di .about a { display: inline-block; padding: 12px 0; color: var(--indigo); font: 600 0.88rem/1.2 var(--mono); }
   .di .about a:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+  .di .ask h2 { font-size: 2.1rem; margin-bottom: 14px; }
+  .di .ask details { border-top: 1px solid rgb(255 255 255 / 0.25); }
+  .di .ask summary { cursor: pointer; padding: 14px 0; font-weight: 500; font-size: 1.05rem; }
+  .di .ask details p { padding: 0 0 16px; line-height: 1.45; }
   .di .lede { color: var(--mute-indigo); font-size: 1.1rem; margin: 14px 0 22px; max-width: 32ch; }
   .di .brand { margin-bottom: 26px; }
   .di [data-back]:not(.go) { min-height: 44px; padding: 0 12px; text-transform: none; letter-spacing: 0; }

@@ -4,7 +4,7 @@
 // arriving from an image search land on the drawing itself; the Library grid stays the place to browse.
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../site';
-import { PROPS, CATS, human, cleanNote, sourceOf, englishTags, related, sceneLine, datesOf, fmtDate, faqOf, type Prop } from '../../lib/library';
+import { PROPS, CATS, human, heading, isPixel, cleanNote, sourceOf, related, sceneLine, datesOf, fmtDate, faqOf, type Prop } from '../../lib/library';
 import { DRAW_STYLES } from '../../lib/draw-styles';
 
 export function getStaticPaths() {
@@ -13,22 +13,20 @@ export function getStaticPaths() {
 const { prop } = Astro.props as { prop: Prop };
 const name = prop.name, title = human(name), cat = CATS[prop.category] || 'Other';
 const n = prop.variants.length;
-const words = englishTags(prop).filter((t) => t.toLowerCase() !== name.replace(/-/g, ' ') && t !== 'pixel').slice(0, 4);
 const rel = related(prop);
 const url = `${SITE.url}/library/${name}/`;
-const pageTitle = `${title} illustration: free SVG`;
-// ~150 characters, so search results show it whole: what it is, the variants, the formats, the licence
-const description = (() => {
-  const base = `Free ${title.toLowerCase()} illustration${n > 1 ? `, ${n} variants` : ''}: download the SVG, recolour it, or draw it as dots, ASCII or 3D. Hand-inked, CC BY 4.0.`;
-  const tags = words.length ? ` Also: ${words.slice(0, 3).join(', ')}.` : '';
-  return base.length + tags.length <= 158 ? base + tags : base;
-})();
+const what = heading(prop);
+const icon = what.endsWith(' icon');
+// "Cat drawing: free SVG icon", "Pixel heart icon: free pixel art SVG"
+const pageTitle = isPixel(prop) ? `${what}: free pixel art SVG` : icon ? `${what}: free SVG, hand-inked` : `${what}: free SVG icon`;
+// under 160 characters, so search results show it whole. The tags stay out: many are Turkish, the page is English.
+const description = `Free ${what.toLowerCase()}${n > 1 ? `, ${n} variants` : ''}: download the SVG, recolour it, or draw it as dots, ASCII or 3D. Hand-inked, CC BY 4.0.`;
 const credit = 'drawings by Ortak Alan';
 const dates = datesOf(name);
 const faq = faqOf(prop, rel);
 const prompt = `Make a 1200 × 673 blog cover with the Levni "${name}" drawing on a coral panel, and a short title on the left.`;
 const jsonld = [
-  { '@type': 'ImageObject', name: `${title} illustration`, contentUrl: `${SITE.url}/props-svg/${name}-0.svg`, thumbnailUrl: `${SITE.url}/props/${name}-0.webp`, url,
+  { '@type': 'ImageObject', name: what, contentUrl: `${SITE.url}/props-svg/${name}-0.svg`, thumbnailUrl: `${SITE.url}/props/${name}-0.webp`, url,
     license: 'https://creativecommons.org/licenses/by/4.0/', acquireLicensePage: url, creditText: credit, copyrightNotice: 'Ortak Alan',
     creator: { '@type': 'Organization', name: 'Ortak Alan', url: SITE.ortakAlan }, keywords: [name, ...prop.tags].join(', ') },
   { '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -43,9 +41,9 @@ const jsonld = [
   <article class="dp" data-name={name}>
     <header class="wrap dp-head">
       <p class="crumbs"><a href="/library/">Library</a> / <a href={`/library/category/${prop.category}/`}>{cat}</a></p>
-      <h1>{title}</h1>
+      <h1>{what}</h1>
       <p class="lede">
-        A free {title.toLowerCase()} drawing from the Levni Folio{n > 1 ? `, in ${n} variants` : ''}. Hand-inked in one style with the other {(PROPS.length - 1).toLocaleString('en')} drawings,
+        A free {what.toLowerCase()} from the Levni Folio{n > 1 ? `, in ${n} variants` : ''}. Hand-inked in one style with the other {(PROPS.length - 1).toLocaleString('en')} drawings,
         so it sits next to them on a cover, a slide or a doc. Use it anywhere with credit “{credit}”.
       </p>
       {dates && <p class="dates">Added {fmtDate(dates.added)}{dates.updated !== dates.added && <> · updated {fmtDate(dates.updated)}</>} · CC BY 4.0</p>}
